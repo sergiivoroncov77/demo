@@ -104,9 +104,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .site-head { position: sticky; top: var(--demo-bar); z-index: 50; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .site-head .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
-.logo-mark { width: 38px; height: 38px; border-radius: var(--radius); display: grid; place-items: center; background: var(--accent); color: #fff; font: var(--head-w) 14px var(--font-head); flex: none; }
-.logo-name { font: var(--head-w) 18px/1.1 var(--font-head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.logo-kind { font-size: 12px; color: var(--muted); }
+.logo-img { width: auto; max-width: 100px; height: 40px; object-fit: contain; flex: none; }
+.logo-name { min-width: 0; font: var(--head-w) 18px/1.1 var(--font-head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .site-nav { display: none; gap: 2px; margin-left: auto; }
 .site-nav a { text-decoration: none; padding: 8px 12px; font-size: 15px; color: var(--ink); }
 .site-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -322,8 +321,10 @@ h2, h3 { text-wrap: balance; }
 
 .contacts { display: grid; gap: 20px; }
 .contact-list { display: grid; gap: 14px; }
-.contact-item { display: flex; gap: 12px; align-items: flex-start; }
+.contact-item { display: flex; gap: 12px; align-items: flex-start; overflow-wrap: anywhere; }
 .contact-item .ic { color: var(--accent); margin-top: 3px; }
+.contact-values { display: grid; gap: 4px; min-width: 0; }
+.contact-channels { display: flex; flex-wrap: wrap; gap: 8px; }
 .map { width: 100%; min-height: 320px; border: 0; border-radius: var(--radius); background: var(--hover); }
 @media (min-width: 900px) { .contacts { grid-template-columns: .8fr 1.2fr; } }
 
@@ -374,7 +375,8 @@ h2, h3 { text-wrap: balance; }
 .tg-cap { display: flex; align-items: center; gap: 6px; font: 600 13px var(--font-ui); color: #2b5278; margin-bottom: 10px; }
 .tg-cap .ic { width: 14px; height: 14px; }
 .tg-chat { display: flex; gap: 8px; align-items: flex-end; }
-.tg-ava { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--accent); color: #fff; font: 700 11px var(--font-ui); }
+.tg-ava { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; overflow: hidden; background: #fff; color: #475569; }
+.tg-ava .logo-img { width: 100%; height: 100%; }
 .tg-msg { position: relative; background: #fff; border-radius: 14px 14px 14px 4px; padding: 8px 12px 18px; font: 14px/1.45 system-ui, sans-serif; color: #111; box-shadow: 0 1px 1px rgba(0, 0, 0, .12); min-width: 0; }
 .tg-msg b { display: block; color: #3a7bd5; font-size: 13px; margin-bottom: 2px; }
 .tg-time { position: absolute; right: 10px; bottom: 4px; font-size: 11px; color: #7aa36b; }
@@ -646,7 +648,7 @@ p .ic, .small .ic { display: inline-block; vertical-align: -3px; width: 15px; he
 .mode-seg .ic { width: 16px; height: 16px; }
 .sbar.hourly { top: 14px; height: 28px; z-index: 2; background: #7C5CC4; padding: 2px 6px; font-size: 10px; }
 </style>
-<script>window.DEMO_CONFIG = {"meta": {"slug": "dobraya-banka-35864", "madeFor": "Баня и сауна «Добрая Банька»", "date": "11.12.2026", "sample": false, "pricesExample": true, "source2gis": "https://2gis.ru/firm/70000001045835864"}, "brand": {"name": "Добрая Банька", "kind": "Баня и сауна", "logoText": "ДБ", "style": "warm", "accent": "#B4532A"}, "business": {"city": "Новосибирск", "address": "Новосибирск, 12-й Порт-Артурский переулок, 16", "lat": 54.989642, "lon": 82.788472, "hours": "Круглосуточно", "open": 0, "close": 24, "closedDays": [], "phone": "+7 913 912-72-72", "whatsapp": "https://wa.me/79139127272", "telegram": "https://t.me/+79139127272", "vk": "https://vk.ru/dobraya_banika_nsk", "max": "", "rating": 5.0, "reviews": 336, "url2gis": "https://2gis.ru/firm/70000001045835864"}, "niche": {"id": "bani", "booking": "slots", "resource": {"one": "Зал", "many": "Залы", "pick": "Выберите зал"}, "step": 60, "buffer": 30, "clientWord": "гость", "clientWords": "гости"}, "hero": {"title": "«Добрая Банька» в Новосибирске", "subtitle": "Выберите зал и свободное время. Бронь подтвердится сразу.", "bullets": ["Открыто круглосуточно", "Предоплата 30%", "Напоминание за день"]}, "services": [{"id": "rus", "name": "Русская баня", "desc": "Для тех, кто любит влажный пар.", "price": 3000, "from": true, "priceNote": "за 2 часа", "duration": 120, "resources": ["r1", "r2"], "icon": "flame"}, {"id": "fin", "name": "Финская сауна", "desc": "Парная с сухим жаром.", "price": 3500, "from": true, "priceNote": "за 2 часа", "duration": 120, "resources": ["r1", "r2"], "icon": "waves"}, {"id": "chan", "name": "Банный чан", "desc": "Купание в тёплой воде.", "price": 2500, "from": true, "priceNote": "за 1,5 часа", "duration": 90, "resources": ["r1", "r2"], "icon": "cloud-sun"}, {"id": "master", "name": "Парение с банщиком", "desc": "Сеанс длится один час.", "price": 1500, "from": true, "priceNote": "за сеанс", "duration": 60, "resources": ["r1", "r2"], "icon": "leaf"}], "resources": [{"id": "r1", "name": "Зал 1", "note": ""}, {"id": "r2", "name": "Зал 2", "note": ""}], "prepay": {"enabled": true, "percent": 30, "cancelHours": 24}, "payments": {"provider": "ЮKassa", "endpoint": "", "others": ["Robokassa", "CloudPayments", "Т-Касса", "эквайринг Сбера", "СБП"]}, "features": [], "gallery": [], "reviews": [], "promos": [], "faq": [{"q": "Как перенести или отменить бронь?", "a": "В разделе «Мои записи» по номеру телефона — в пару нажатий, без звонка."}, {"q": "Зачем предоплата?", "a": "Чтобы время точно держали для вас. При отмене заранее она возвращается полностью."}, {"q": "Можно забронировать по телефону?", "a": "Да, звоните или пишите в мессенджер — администратор запишет вас в тот же календарь."}], "leadTexts": ["Сколько стоит русская баня? Нас будет шестеро", "Есть время сегодня вечером?", "Можно забронировать на субботу?", "Что входит в «русская баня»?", "Нужен подарочный сертификат", "Можно перенести бронь на завтра?"], "pipeline": [{"id": "new", "name": "Новая", "color": "#3B82F6"}, {"id": "contact", "name": "Связались", "color": "#8B5CF6"}, {"id": "booked", "name": "Забронировал", "color": "#F59E0B"}, {"id": "done", "name": "Пришёл", "color": "#10B981"}, {"id": "lost", "name": "Отказ", "color": "#94A3B8"}], "extras": [], "media": {}};</script>
+<script>window.DEMO_CONFIG = {"meta": {"slug": "dobraya-banka-35864", "madeFor": "Баня и сауна «Добрая Банька»", "date": "11.12.2026", "sample": false, "pricesExample": true, "source2gis": "https://2gis.ru/firm/70000001045835864", "photoNote": "фото из вашей карточки 2ГИС"}, "brand": {"name": "Добрая Банька", "kind": "Баня и сауна", "logoText": "ДБ", "style": "warm", "accent": "#B4532A"}, "business": {"city": "Новосибирск", "address": "Новосибирск, 12-й Порт-Артурский переулок, 16", "lat": 54.989642, "lon": 82.788472, "hours": "Круглосуточно", "open": 0, "close": 24, "closedDays": [], "phone": "+7 913 912-72-72", "whatsapp": "https://wa.me/79139127272", "telegram": "https://t.me/+79139127272", "vk": "https://vk.ru/dobraya_banika_nsk", "max": "", "rating": 5.0, "reviews": 336, "url2gis": "https://2gis.ru/firm/70000001045835864", "phones": ["+7 913 912-72-72", "+7 383 214-72-72"], "email": ["db2147272@gmail.com"], "websites": []}, "niche": {"id": "bani", "booking": "slots", "resource": {"one": "Зал", "many": "Залы", "pick": "Выберите зал"}, "step": 60, "buffer": 30, "clientWord": "гость", "clientWords": "гости"}, "hero": {"title": "«Добрая Банька» в Новосибирске", "subtitle": "Выберите зал и свободное время. Бронь подтвердится сразу.", "bullets": ["Открыто круглосуточно", "Предоплата 30%", "Напоминание за день"]}, "services": [{"id": "rus", "name": "Русская баня", "desc": "Для тех, кто любит влажный пар.", "price": 3000, "from": true, "priceNote": "за 2 часа", "duration": 120, "resources": ["r1", "r2"], "icon": "flame"}, {"id": "fin", "name": "Финская сауна", "desc": "Парная с сухим жаром.", "price": 3500, "from": true, "priceNote": "за 2 часа", "duration": 120, "resources": ["r1", "r2"], "icon": "waves"}, {"id": "chan", "name": "Банный чан", "desc": "Купание в тёплой воде.", "price": 2500, "from": true, "priceNote": "за 1,5 часа", "duration": 90, "resources": ["r1", "r2"], "icon": "cloud-sun"}, {"id": "master", "name": "Парение с банщиком", "desc": "Сеанс длится один час.", "price": 1500, "from": true, "priceNote": "за сеанс", "duration": 60, "resources": ["r1", "r2"], "icon": "leaf"}], "resources": [{"id": "r1", "name": "Зал 1", "note": ""}, {"id": "r2", "name": "Зал 2", "note": ""}], "prepay": {"enabled": true, "percent": 30, "cancelHours": 24}, "payments": {"provider": "ЮKassa", "endpoint": "", "others": ["Robokassa", "CloudPayments", "Т-Касса", "эквайринг Сбера", "СБП"]}, "features": [], "gallery": [], "reviews": [], "promos": [], "faq": [{"q": "Как перенести или отменить бронь?", "a": "В разделе «Мои записи» по номеру телефона — в пару нажатий, без звонка."}, {"q": "Зачем предоплата?", "a": "Чтобы время точно держали для вас. При отмене заранее она возвращается полностью."}, {"q": "Можно забронировать по телефону?", "a": "Да, звоните или пишите в мессенджер — администратор запишет вас в тот же календарь."}], "leadTexts": ["Сколько стоит русская баня? Нас будет шестеро", "Есть время сегодня вечером?", "Можно забронировать на субботу?", "Что входит в «русская баня»?", "Нужен подарочный сертификат", "Можно перенести бронь на завтра?"], "pipeline": [{"id": "new", "name": "Новая", "color": "#3B82F6"}, {"id": "contact", "name": "Связались", "color": "#8B5CF6"}, {"id": "booked", "name": "Забронировал", "color": "#F59E0B"}, {"id": "done", "name": "Пришёл", "color": "#10B981"}, {"id": "lost", "name": "Отказ", "color": "#94A3B8"}], "extras": [], "media": {"g1": "photos/g1.webp", "g2": "photos/g2.webp", "g3": "photos/g3.webp", "g4": "photos/g4.webp", "g5": "photos/g5.webp", "g6": "photos/g6.webp", "hero": "photos/hero.webp"}};</script>
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
@@ -1108,6 +1110,14 @@ const Seed = {
 /* Сайт для клиентов бизнеса: главная, услуги, запись с предоплатой, «Мои записи». */
 const B = CFG.business;
 const stars = (n) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
+const brandImage = () => CFG.media?.logo ? `<img class="logo-img" src="${esc(CFG.media.logo)}" alt="${esc(CFG.brand.name)}">` : '';
+const brandLogo = () => `${brandImage()}<span class="logo-name">${esc(CFG.brand.name)}</span>`;
+const messengerAvatar = () => `<span class="tg-ava" aria-hidden="true">${brandImage() || icon('home')}</span>`;
+const telHref = (phone) => {
+  const [number, ext] = phone.split(/\s*(?:доб\.?\s*|;ext=)(?=\d)/i);
+  const digits = number.replace(/[^\d+]/g, '');
+  return /\d/.test(digits) ? `tel:${digits}${ext ? ';ext=' + ext.replace(/\D/g, '') : ''}` : '';
+};
 
 /* ---------- Свободное время ---------- */
 const bookable = (start) => start.getTime() > Date.now() + 30 * 6e4;
@@ -1203,12 +1213,16 @@ function slotBoard() {
 const Site = {
   render(root) {
     const st = Store.state;
-    const msgr = [
-      safeUrl(B.whatsapp) && { href: safeUrl(B.whatsapp), ic: 'message-circle', t: 'WhatsApp' },
-      safeUrl(B.telegram) && { href: safeUrl(B.telegram), ic: 'send', t: 'Telegram' },
-      safeUrl(B.vk) && { href: safeUrl(B.vk), ic: 'users', t: 'ВКонтакте' },
-      safeUrl(B.max) && { href: safeUrl(B.max), ic: 'message-square', t: 'MAX' },
-    ].filter(Boolean);
+    const channels = [['WhatsApp', B.whatsapp], ['Telegram', B.telegram], ['MAX', B.max], ['ВКонтакте', B.vk]]
+      .map(([name, url]) => ({ name, href: safeUrl(url) })).filter((x) => x.href);
+    const phones = (B.phones || []).map((name) => ({ name, href: telHref(name) })).filter((x) => x.href);
+    const mainPhone = phones[0] || { name: B.phone, href: telHref(B.phone || '') };
+    if (!phones.length && mainPhone.href) phones.push(mainPhone);
+    const emails = (B.email || []).map((name) => name.trim()).filter(Boolean)
+      .map((name) => ({ name, href: 'mailto:' + encodeURIComponent(name).replace(/%40/g, '@') }));
+    const sites = (B.websites || []).map(safeUrl).filter(Boolean)
+      .map((href) => ({ name: href.replace(/^https?:\/\//i, '').replace(/\/$/, ''), href }));
+    const contactLinks = (ic, links, external = false) => links.length ? `<div class="contact-item">${icon(ic)}<div class="contact-values">${links.map(({ href, name }) => `<a href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(name)}</a>`).join('')}</div></div>` : '';
     const gis = safeUrl(B.url2gis);
     const pricesNote = CFG.meta.pricesExample ? 'Цены примерные — в рабочей версии подставим ваш прайс.'
       : CFG.services.some((x) => x.from) ? 'Итоговая цена зависит от автомобиля и объёма работ — уточним при записи.'
@@ -1217,10 +1231,10 @@ const Site = {
     const RW = CFG.niche.resource;
     const sample = CFG.meta.sample;
     const M = CFG.media || {};
+    const photoNote = CFG.meta.photoNote || (sample ? 'фото для примера — заменим на ваши' : '');
     const showHalls = CFG.resources.length > 1 || CFG.resources.some((r) => r.capacity || r.perks?.length || M['r-' + r.id]);
     const holiday = holidayDays();
-    /* в галерее — только настоящие кадры, без заглушек */
-    const shots = CFG.gallery.map((g, i) => ({ label: g.label, src: M['g' + (i + 1)] })).filter((g) => g.src);
+    const shots = Array.from({ length: 6 }, (_, i) => ({ label: CFG.gallery[i]?.label, src: M['g' + (i + 1)] })).filter((g) => g.src);
     /* каталог: коттеджи — крупные карточки с фото, бани и квартиры — строки, как в прейскуранте */
     const catalog = ['rows', 'cards'].includes(CFG.niche.catalog) ? CFG.niche.catalog : DATES && !HOURLY && CFG.resources.some((r) => M['r-' + r.id]) ? 'cards' : 'rows';
     /* одна строка «ближайшее свободное» под кнопкой вместо карточек и плашек */
@@ -1228,8 +1242,7 @@ const Site = {
       : nf[0] && { text: `Ближайшее свободное: ${D.key(nf[0].day) === D.key(D.day()) ? 'сегодня' : esc(D.human(nf[0].day))}, ${nf[0].t.label} · ${esc(Store.resource(nf[0].rid).name)}`, attrs: `data-book data-svc="${esc(nf[0].s.id)}" data-res="${esc(nf[0].rid)}" data-day="${D.key(nf[0].day)}" data-m="${nf[0].t.m}"` };
     root.innerHTML = `
     <header class="site-head"><div class="wrap">
-      <a class="logo" href="#/" aria-label="${esc(CFG.brand.name)}"><span class="logo-mark">${esc(CFG.brand.logoText)}</span>
-        <span><span class="logo-name">${esc(CFG.brand.name)}</span><br><span class="logo-kind">${esc(CFG.brand.kind)}</span></span></a>
+      <a class="logo" href="#/" aria-label="${esc(CFG.brand.name)}">${brandLogo()}</a>
       <nav class="site-nav">
         <a href="#" data-scroll="${showHalls ? 'halls' : 'services'}">${esc(CFG.niche.resource.many)}</a>${DATES ? '' : '<a href="#" data-scroll="services">Цены</a>'}${shots.length ? '<a href="#" data-scroll="gallery">Фото</a>' : ''}
         <a href="#" data-scroll="reviews">Отзывы</a><a href="#" data-scroll="contacts">Контакты</a>
@@ -1245,12 +1258,12 @@ const Site = {
         <p class="lead">${esc(CFG.hero.subtitle)}</p>
         <div class="hero-actions">
           <button class="btn btn-primary btn-lg" data-book>${DATES ? 'Выбрать даты' : 'Выбрать время'}</button>
-          <a class="hero-phone" href="tel:${esc(B.phone.replace(/[^\d+]/g, ''))}">${icon('phone')}${esc(B.phone)}</a>
+          ${mainPhone.href ? `<a class="hero-phone" href="${esc(mainPhone.href)}">${icon('phone')}${esc(mainPhone.name)}</a>` : ''}
         </div>
         ${next ? `<button class="hero-next" ${next.attrs}>${next.text} ${icon('arrow-right')}</button>` : ''}
       </div>
       ${M.hero || DATES ? '' : slotBoard()}
-    </div>${M.hero && sample ? '<span class="photo-note">фото для примера</span>' : ''}</section>
+    </div>${M.hero && photoNote ? `<span class="photo-note">${esc(photoNote)}</span>` : ''}</section>
 
     ${showHalls ? `<section class="section" id="halls"><div class="wrap">
       <div class="section-head"><h2>${esc(RW.many)}</h2>${HOURLY ? `<div class="mode-entry"><button class="btn btn-ghost btn-sm" data-book data-mode="night">${icon('moon')}Посуточно</button><button class="btn btn-ghost btn-sm" data-book data-mode="hour">${icon('clock')}По часам</button></div>` : ''}</div>
@@ -1284,8 +1297,8 @@ const Site = {
     </div></section>
 
     ${shots.length ? `<section class="section" id="gallery"><div class="wrap">
-      <div class="section-head"><h2>Фото</h2>${sample ? '<p>Фото для примера — в рабочей версии здесь ваши.</p>' : ''}${shots.length > 1 ? `<div class="strip-nav"><button class="icon-btn" data-strip="-1" aria-label="Назад">${icon('chevron-left')}</button><button class="icon-btn" data-strip="1" aria-label="Вперёд">${icon('chevron-right')}</button></div>` : ''}</div>
-      <div class="strip">${shots.map((g) => `<figure class="shot"><div style="background-image:url('${esc(g.src)}')"></div><figcaption>${esc(g.label)}</figcaption></figure>`).join('')}</div>
+      <div class="section-head"><h2>Фото</h2>${photoNote ? `<p class="small">${esc(photoNote)}</p>` : ''}${shots.length > 1 ? `<div class="strip-nav"><button class="icon-btn" data-strip="-1" aria-label="Назад">${icon('chevron-left')}</button><button class="icon-btn" data-strip="1" aria-label="Вперёд">${icon('chevron-right')}</button></div>` : ''}</div>
+      <div class="strip">${shots.map((g) => `<figure class="shot"><div style="background-image:url('${esc(g.src)}')"></div>${g.label ? `<figcaption>${esc(g.label)}</figcaption>` : ''}</figure>`).join('')}</div>
     </div></section>` : ''}
 
     ${CFG.certificate ? `<section class="section"><div class="wrap">
@@ -1318,24 +1331,26 @@ const Site = {
       <div>
         <div class="section-head"><div><h2>Как нас найти</h2></div></div>
         <div class="contact-list">
-          <div class="contact-item">${icon('map-pin')}<div><b>${esc(B.address)}</b></div></div>
-          <div class="contact-item">${icon('clock')}<div>${esc(B.hours)}</div></div>
-          <div class="contact-item">${icon('phone')}<div><a href="tel:${esc(B.phone.replace(/[^\d+]/g, ''))}">${esc(B.phone)}</a></div></div>
-          ${msgr.length ? `<div class="contact-item">${icon('message-circle')}<div style="display:flex;flex-wrap:wrap;gap:8px">${msgr.map((m) => `<a class="btn btn-ghost btn-sm" href="${esc(m.href)}" target="_blank" rel="noopener">${esc(m.t)}</a>`).join('')}</div></div>` : ''}
+          ${B.address?.trim() ? `<div class="contact-item">${icon('map-pin')}<div><b>${esc(B.address)}</b></div></div>` : ''}
+          ${B.hours?.trim() ? `<div class="contact-item">${icon('clock')}<div>${esc(B.hours)}</div></div>` : ''}
+          ${contactLinks('phone', phones)}
+          ${contactLinks('mail', emails)}
+          ${contactLinks('globe', sites, true)}
+          ${channels.length ? `<div class="contact-item">${icon('message-circle')}<div class="contact-channels">${channels.map(({ href, name }) => `<a class="btn btn-ghost btn-sm" href="${esc(href)}" target="_blank" rel="noopener">${esc(name)}</a>`).join('')}</div></div>` : ''}
         </div>
         <button class="btn btn-primary" style="margin-top:22px" data-book>${icon('calendar-check')}Забронировать онлайн</button>
       </div>
-      <iframe class="map" title="Карта" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=${+B.lon}%2C${+B.lat}&z=16&pt=${+B.lon}%2C${+B.lat}%2Cpm2rdm"></iframe>
+      ${sample || B.lat || B.lon ? `<iframe class="map" title="Карта" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=${+B.lon}%2C${+B.lat}&z=16&pt=${+B.lon}%2C${+B.lat}%2Cpm2rdm"></iframe>` : ''}
     </div></section>
 
     <footer class="site-foot"><div class="wrap">
-      <div class="logo"><span class="logo-mark">${esc(CFG.brand.logoText)}</span><span class="logo-name">${esc(CFG.brand.name)}</span></div>
+      <div class="logo">${brandLogo()}</div>
       <div class="foot-links"><a href="#" data-doc="policy">Политика обработки персональных данных</a><a href="#" data-doc="consent">Согласие на обработку данных</a><a href="#" data-doc="offer">Правила бронирования и отмены</a><a href="#" data-my>Мои записи</a><a href="#" data-install>Установить на телефон</a></div>
       <div class="pay-note">${icon('shield-check')}<span>Оплата через ${esc(CFG.payments.provider)}. Также подключаем: ${esc((CFG.payments.others || []).join(', '))}.</span></div>
       <div>© ${new Date().getFullYear()} ${esc(CFG.brand.name)}. Реквизиты: ИП / ООО, ИНН — указываются в рабочей версии.</div>
     </div></footer>
 
-    <div class="mobile-cta"><button class="btn btn-primary btn-block" data-book>${DATES ? 'Выбрать даты' : 'Выбрать время'}</button><a class="btn btn-ghost" href="tel:${esc(B.phone.replace(/[^\d+]/g, ''))}" aria-label="Позвонить">${icon('phone')}</a></div>
+    <div class="mobile-cta"><button class="btn btn-primary btn-block" data-book>${DATES ? 'Выбрать даты' : 'Выбрать время'}</button>${mainPhone.href ? `<a class="btn btn-ghost" href="${esc(mainPhone.href)}" aria-label="Позвонить">${icon('phone')}</a>` : ''}</div>
     ${(() => { try { return localStorage.getItem('demo:cookie'); } catch { return 1; } })() ? '' : `<div class="cookie"><div>Сайт использует только технически необходимые cookie. <a href="#" data-doc="policy">Подробнее</a></div><button class="btn btn-sm" style="background:#fff;color:#0b1220" data-cookie>Понятно</button></div>`}`;
 
     root.onclick = (e) => {
@@ -1462,7 +1477,7 @@ const Booking = {
           <div class="summary">${s.paid ? `<div class="row"><span>Предоплата</span><b class="up">${money(s.paid)} оплачено</b></div><div class="row"><span>Остаток на месте</span><b>${x.from ? 'от ' : ''}${money(total() - s.paid)}</b></div>` : `<div class="row"><span>Оплата</span><b>на месте, ${x.from ? 'от ' : ''}${money(total())}</b></div>`}</div>
           <p class="muted small" style="text-align:center">Напомним за день в мессенджер. Перенести или отменить — в «Моих записях».</p>
           ${s.replaces ? '' : `<div class="tg-demo"><div class="tg-cap">${icon('send')}<span>Так эта бронь придёт владельцу в</span><span class="tg-tabs"><button type="button" class="on" data-msgr="tg">Telegram</button><button type="button" data-msgr="max">MAX</button></span></div>
-            <div class="tg-chat"><span class="tg-ava">${esc(CFG.brand.logoText)}</span><div class="tg-msg"><b>${esc(CFG.brand.name)} · бот записи</b>
+            <div class="tg-chat">${messengerAvatar()}<div class="tg-msg"><b>${esc(CFG.brand.name)} · бот записи</b>
             🔔 Новая бронь с сайта<br>👤 ${esc(s.name)}, ${esc(fmtPhone(s.phone))}<br>📍 ${esc(x.name)} · ${esc(Store.resource(s.resourceId).name)}<br>🗓 ${esc(D.full(s.day))}, ${D.time(startDate())}
             ${extrasList().length ? `<br>➕ ${esc(extrasList().map((e) => e.name).join(', '))}` : ''}<br>💳 ${s.paid ? `предоплата ${money(s.paid)} получена` : 'оплата на месте'}${s.comment ? `<br>💬 ${esc(s.comment)}` : ''}
             <span class="tg-time">${D.time(new Date())} ✓✓</span></div></div>
@@ -1684,7 +1699,7 @@ const Stay = {
           <div class="summary">${s.paid ? `<div class="row"><span>Предоплата</span><b class="up">${money(s.paid)} оплачено</b></div><div class="row"><span>Остаток при заезде</span><b>${money(total() - s.paid)}</b></div>` : `<div class="row"><span>Оплата</span><b>при заезде, ${money(total())}</b></div>`}</div>
           <p class="muted small" style="text-align:center">За день до заезда пришлём адрес, схему проезда и инструкцию по заселению.</p>
           <div class="tg-demo"><div class="tg-cap">${icon('send')}<span>Так эта бронь придёт владельцу в</span><span class="tg-tabs"><button type="button" class="on" data-msgr="tg">Telegram</button><button type="button" data-msgr="max">MAX</button></span></div>
-            <div class="tg-chat"><span class="tg-ava">${esc(CFG.brand.logoText)}</span><div class="tg-msg"><b>${esc(CFG.brand.name)} · бот брони</b>
+            <div class="tg-chat">${messengerAvatar()}<div class="tg-msg"><b>${esc(CFG.brand.name)} · бот брони</b>
             🔔 Новая бронь с сайта<br>👤 ${esc(s.name)}, ${esc(fmtPhone(s.phone))}<br>🏠 ${esc(r.name)}, ${s.guests} ${plural(s.guests, 'гость', 'гостя', 'гостей')}<br>🗓 ${range()}${extrasList().length ? `<br>➕ ${esc(extrasList().map((e) => e.name).join(', '))}` : ''}
             <br>💳 ${s.paid ? `предоплата ${money(s.paid)} получена` : 'оплата при заезде'}${s.comment ? `<br>💬 ${esc(s.comment)}` : ''}<span class="tg-time">${D.time(new Date())} ✓✓</span></div></div>
             <p class="muted small">В демо сообщение не отправляется — это пример. В рабочей версии бот в Telegram или MAX присылает брони, переносы и отмены, а гостю — инструкцию по заселению.</p></div>`;
@@ -1890,7 +1905,7 @@ const Install = {
     if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; return; }
     openModal({
       title: 'Приложение на телефон', size: 'md',
-      body: `<p>Сайт ставится на телефон как приложение — с иконкой «${esc(CFG.brand.logoText)}» на рабочем столе, без магазинов приложений.</p>
+      body: `<p>Установите сайт как приложение, чтобы открывать его с главного экрана телефона.</p>
         <div class="card" style="margin-bottom:10px"><b>iPhone</b><p class="muted small" style="margin:6px 0 0">Откройте сайт в Safari → кнопка «Поделиться» → «На экран „Домой“».</p></div>
         <div class="card"><b>Android</b><p class="muted small" style="margin:6px 0 0">Откройте сайт в Chrome → меню ⋮ → «Установить приложение».</p></div>`,
     });
@@ -1963,7 +1978,7 @@ const Panel = {
     const link = ([id, t, ic, n]) => `<a class="nav-a ${view === id ? 'on' : ''}" href="#/admin/${id}">${icon(ic)}${t}${n ? `<span class="count">${n}</span>` : ''}</a>`;
     root.innerHTML = `<div class="panel">
       <aside class="side">
-        <a class="logo" href="#/admin/today"><span class="logo-mark">${esc(CFG.brand.logoText)}</span><span><span class="logo-name">${esc(CFG.brand.name)}</span><br><span class="logo-kind">Кабинет владельца</span></span></a>
+        <a class="logo" href="#/admin/today" aria-label="${esc(CFG.brand.name)}">${brandLogo()}</a>
         ${nav.map(link).join('')}
         <div class="spacer"></div>
         ${link(['import', 'Перенести данные', 'arrow-left-right'])}
@@ -3101,7 +3116,7 @@ const App = {
     this.root.classList.toggle('site', m === 'site');
     const cnt = Store.state.notifications.filter((n) => !n.read).length;
     this.bar.innerHTML = `<span class="badge" style="background:#f59e0b;color:#111">ДЕМО</span>
-      <span class="who"><b>${esc(CFG.meta.madeFor)}</b><span class="long"> · пример от ${esc(CFG.meta.date)}</span></span>
+      <span class="who"><b>${esc(CFG.meta.madeFor)}</b></span>
       <div class="seg" role="tablist">
         <button class="${m === 'site' ? 'on' : ''}" data-mode="#/">${icon('globe')}<span class="lbl-long">Сайт для клиентов</span><span class="lbl-short">Сайт</span></button>
         <button class="${m === 'admin' ? 'on' : ''}" data-mode="#/admin/today">${icon('layout-dashboard')}<span class="lbl-long">Кабинет владельца</span><span class="lbl-short">Кабинет</span>${cnt && m === 'site' ? ` <span class="badge" style="background:var(--accent);color:#fff;height:18px;padding:0 6px">${cnt}</span>` : ''}</button>
