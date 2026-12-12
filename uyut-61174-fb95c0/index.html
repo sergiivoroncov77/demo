@@ -114,6 +114,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 759px) { .site-head .cta { display: none; } }
 .site .btn, .modal .btn { border-radius: var(--radius); }
 .site .btn-primary, .modal .btn-primary { box-shadow: none; }
+.guest-head .wrap { height: auto; min-height: 64px; padding-block: 12px; flex-wrap: wrap; }
+.guest-head .logo { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.guest-page { max-width: 760px; padding-block: 32px; display: grid; gap: 24px; overflow-wrap: anywhere; }
+.guest-page .card, .guest-list { display: grid; gap: 12px; min-width: 0; }
+.guest-page h1, .guest-page h2, .guest-page p { margin: 0; }
+.guest-row, .guest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.guest-row { justify-content: space-between; }
+.guest-page .btn { max-width: 100%; white-space: normal; height: auto; min-height: 34px; padding-block: 8px; }
 h1, h2 { font-weight: var(--head-w); }
 [data-style="warm"] h1, [data-style="warm"] h2, [data-style="warm"] .logo-name { letter-spacing: .005em; }
 
@@ -648,7 +656,7 @@ p .ic, .small .ic { display: inline-block; vertical-align: -3px; width: 15px; he
 .mode-seg .ic { width: 16px; height: 16px; }
 .sbar.hourly { top: 14px; height: 28px; z-index: 2; background: #7C5CC4; padding: 2px 6px; font-size: 10px; }
 </style>
-<script>window.DEMO_CONFIG = {"meta": {"slug": "uyut-61174", "madeFor": "Оздоровительный комплекс «Уют»", "date": "11.12.2026", "sample": false, "pricesExample": true, "source2gis": "https://2gis.ru/firm/141265769361174", "photoNote": "фото из вашей карточки 2ГИС"}, "brand": {"name": "Уют", "kind": "Оздоровительный комплекс", "logoText": "У", "style": "warm", "accent": "#B4532A"}, "business": {"city": "Новосибирск", "address": "Новосибирск, улица Забалуева, 70а", "lat": 54.989023, "lon": 82.809131, "hours": "Круглосуточно", "open": 0, "close": 24, "closedDays": [], "phone": "+7 383 341-21-34", "whatsapp": "", "telegram": "", "vk": "", "max": "", "rating": 4.7, "reviews": 128, "url2gis": "https://2gis.ru/firm/141265769361174", "phones": ["+7 383 341-21-34", "+7 923 112-77-57", "+7 923 170-61-73"], "email": ["uyt341@mail.ru"], "websites": []}, "niche": {"id": "bani", "booking": "slots", "resource": {"one": "Зал", "many": "Залы", "pick": "Выберите зал"}, "step": 60, "buffer": 30, "clientWord": "гость", "clientWords": "гости"}, "hero": {"title": "Баня и сауна в комплексе «Уют»", "subtitle": "Выберите зал, день и время. Бронь подтвердится сразу.", "bullets": ["Онлайн-бронь 24/7", "Предоплата 30% онлайн", "Напоминание за день"]}, "services": [{"id": "rus", "name": "Русская баня", "desc": "", "price": 3000, "from": true, "priceNote": "за 2 часа", "duration": 120, "resources": ["r1", "r2"], "icon": "flame"}, {"id": "fin", "name": "Финская сауна", "desc": "", "price": 3500, "from": true, "priceNote": "за 2 часа", "duration": 120, "resources": ["r1", "r2"], "icon": "waves"}, {"id": "chan", "name": "Банный чан", "desc": "Пример услуги для демо-брони.", "price": 2500, "from": true, "priceNote": "", "duration": 120, "resources": ["r1", "r2"], "icon": "cloud-sun"}, {"id": "master", "name": "Парение с банщиком", "desc": "Пример услуги для демо-брони.", "price": 1500, "from": true, "priceNote": "за сеанс", "duration": 120, "resources": ["r1", "r2"], "icon": "leaf"}], "resources": [{"id": "r1", "name": "Зал 1", "note": ""}, {"id": "r2", "name": "Зал 2", "note": ""}], "prepay": {"enabled": true, "percent": 30, "cancelHours": 24}, "payments": {"provider": "ЮKassa", "endpoint": "", "others": ["Robokassa", "CloudPayments", "Т-Касса", "эквайринг Сбера", "СБП"]}, "features": [], "gallery": [], "reviews": [], "promos": [], "faq": [{"q": "Как перенести или отменить бронь?", "a": "В разделе «Мои записи» по номеру телефона — в пару нажатий, без звонка."}, {"q": "Зачем предоплата?", "a": "Чтобы время точно держали для вас. При отмене заранее она возвращается полностью."}, {"q": "Можно забронировать по телефону?", "a": "Да, звоните или пишите в мессенджер — администратор запишет вас в тот же календарь."}], "leadTexts": ["Сколько стоит русская баня? Нас будет шестеро", "Есть время сегодня вечером?", "Можно забронировать на субботу?", "Что входит в «русская баня»?", "Нужен подарочный сертификат", "Можно перенести бронь на завтра?"], "pipeline": [{"id": "new", "name": "Новая", "color": "#3B82F6"}, {"id": "contact", "name": "Связались", "color": "#8B5CF6"}, {"id": "booked", "name": "Забронировал", "color": "#F59E0B"}, {"id": "done", "name": "Пришёл", "color": "#10B981"}, {"id": "lost", "name": "Отказ", "color": "#94A3B8"}], "extras": [], "media": {"g1": "photos/g1.webp", "g2": "photos/g2.webp", "g3": "photos/g3.webp", "g4": "photos/g4.webp", "g5": "photos/g5.webp", "g6": "photos/g6.webp"}};</script>
+<script>window.DEMO_CONFIG = {"meta": {"slug": "uyut-61174", "madeFor": "Оздоровительный комплекс «Уют»", "date": "11.12.2026", "sample": false, "pricesExample": true, "source2gis": "https://2gis.ru/firm/141265769361174", "photoNote": "иллюстрация — заменим на ваши фото", "missing": [{"field": "messengers", "label": "Мессенджеры", "why": "нет ссылок в карточке 2ГИС"}, {"field": "prices", "label": "Цены", "why": "примерный прайс — нужен ваш"}, {"field": "resources", "label": "Залы / объекты", "why": "состав и данные не подтверждены владельцем"}, {"field": "rules", "label": "Правила бронирования", "why": "базовые правила — настроим под ваши"}, {"field": "logo", "label": "Логотип", "why": "нет логотипа — пока показано название"}, {"field": "photos", "label": "Фото", "why": "главного фото нет — пока иллюстрация"}], "photosWeak": true, "rulesExample": true}, "brand": {"name": "Уют", "kind": "Оздоровительный комплекс", "logoText": "У", "style": "warm", "accent": "#B4532A"}, "business": {"city": "Новосибирск", "address": "Новосибирск, улица Забалуева, 70а", "lat": 54.989023, "lon": 82.809131, "hours": "Круглосуточно", "open": 0, "close": 24, "closedDays": [], "phone": "+7 383 341-21-34", "whatsapp": "", "telegram": "", "vk": "", "max": "", "rating": 4.7, "reviews": 128, "url2gis": "https://2gis.ru/firm/141265769361174", "phones": ["+7 383 341-21-34", "+7 923 112-77-57", "+7 923 170-61-73"], "email": ["uyt341@mail.ru"], "websites": [], "phonePlaceholder": false}, "niche": {"id": "bani", "booking": "slots", "resource": {"one": "Зал", "many": "Залы", "pick": "Выберите зал"}, "step": 60, "buffer": 30, "clientWord": "гость", "clientWords": "гости"}, "hero": {"title": "Баня и сауна в комплексе «Уют»", "subtitle": "Выберите зал, день и время. Бронь подтвердится сразу.", "bullets": ["Онлайн-бронь 24/7", "Предоплата 30% онлайн (пример)", "Напоминание за день"]}, "services": [{"id": "rus", "name": "Русская баня", "desc": "", "price": 3000, "from": true, "priceNote": "за 2 часа", "duration": 120, "resources": ["r1"], "icon": "flame"}, {"id": "fin", "name": "Финская сауна", "desc": "", "price": 3500, "from": true, "priceNote": "за 2 часа", "duration": 120, "resources": ["r1"], "icon": "waves"}, {"id": "chan", "name": "Банный чан", "desc": "Пример услуги для демо-брони.", "price": 2500, "from": true, "priceNote": "", "duration": 120, "resources": ["r1"], "icon": "cloud-sun"}, {"id": "master", "name": "Парение с банщиком", "desc": "Пример услуги для демо-брони.", "price": 1500, "from": true, "priceNote": "за сеанс", "duration": 120, "resources": ["r1"], "icon": "leaf"}], "resources": [{"id": "r1", "name": "Зал (пример)", "note": "", "placeholder": true}], "prepay": {"enabled": true, "percent": 30, "cancelHours": 24}, "payments": {"provider": "ЮKassa", "endpoint": "", "others": ["Robokassa", "CloudPayments", "Т-Касса", "эквайринг Сбера", "СБП"]}, "features": [], "gallery": [{"label": ""}, {"label": ""}, {"label": ""}, {"label": ""}, {"label": ""}, {"label": ""}], "reviews": [], "promos": [], "faq": [{"q": "Как перенести или отменить бронь?", "a": "В разделе «Мои записи» по номеру телефона — в пару нажатий, без звонка."}, {"q": "Зачем предоплата?", "a": "Чтобы время точно держали для вас. При отмене заранее она возвращается полностью."}, {"q": "Можно забронировать по телефону?", "a": "Да, звоните или пишите в мессенджер — администратор запишет вас в тот же календарь."}], "leadTexts": ["Сколько стоит русская баня? Нас будет шестеро", "Есть время сегодня вечером?", "Можно забронировать на субботу?", "Что входит в «русская баня»?", "Нужен подарочный сертификат", "Можно перенести бронь на завтра?"], "pipeline": [{"id": "new", "name": "Новая", "color": "#3B82F6"}, {"id": "contact", "name": "Связались", "color": "#8B5CF6"}, {"id": "booked", "name": "Забронировал", "color": "#F59E0B"}, {"id": "done", "name": "Пришёл", "color": "#10B981"}, {"id": "lost", "name": "Отказ", "color": "#94A3B8"}], "extras": [], "mediaIllustrations": ["hero"], "media": {"_candidates": "photos/_candidates.jpg", "hero": "photos/hero.webp", "g1": "photos/g1.webp", "g2": "photos/g2.webp", "g3": "photos/g3.webp", "g4": "photos/g4.webp", "g5": "photos/g5.webp", "g6": "photos/g6.webp"}};</script>
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
@@ -695,17 +703,39 @@ const D = {
 /* Рабочие часы на дату: null — выходной (business.closedDays: 0 = вс … 6 = сб). */
 function workHours(day) {
   const b = CFG.business;
-  if ((b.closedDays || []).includes(new Date(day).getDay())) return null;
-  return { open: Math.round(b.open * 60), close: Math.round(b.close * 60) };
+  const wd = new Date(day).getDay();
+  if ((b.closedDays || []).includes(wd)) return null;
+  const hours = b.schedule && Object.hasOwn(b.schedule, wd) ? b.schedule[wd] : b;
+  if (!hours) return null;
+  const open = Math.round(hours.open * 60);
+  let close = Math.round(hours.close * 60);
+  if (close <= open) close += 1440;
+  return { open, close };
+}
+/* После полуночи начало может принадлежать рабочему окну предыдущего дня. */
+function withinWorkHours(start, duration) {
+  const s = new Date(start), end = new Date(s.getTime() + duration * 6e4);
+  if (!Number.isFinite(+s) || !(duration > 0) || (CFG.business.closedDays || []).includes(s.getDay())) return false;
+  return [D.day(s), D.add(D.day(s), -1)].some((day) => {
+    const wh = workHours(day);
+    return wh && s >= D.at(day, wh.open) && end <= D.at(day, wh.close);
+  });
+}
+/* Один буфер между любыми бронями: ровно buffer минут уже достаточно. */
+const bookingBuffer = () => (CFG.niche.buffer ?? (CFG.niche.booking === 'dates' && CFG.niche.hourly ? 60 : 0)) * 6e4;
+function bookingClashes(resourceId, start, duration, ignoreId, bookings = Store.state.bookings) {
+  const s = +new Date(start), end = s + duration * 6e4, buf = bookingBuffer();
+  return bookings.filter((b) => b.resourceId === resourceId && b.status !== 'cancelled' && b.id !== ignoreId &&
+    +new Date(b.start) < end + buf && +new Date(b.start) + b.duration * 6e4 + buf > s);
+}
+function bookingFree(resourceId, start, duration, ignoreId, bookings) {
+  return Number.isFinite(+new Date(start)) && Number.isFinite(duration) && duration > 0 &&
+    !bookingClashes(resourceId, start, duration, ignoreId, bookings).length;
 }
 /* Можно ли поставить запись: рабочий день, в пределах часов, ресурс свободен
    с учётом уборки между бронями (niche.buffer, минуты). */
 function slotOk(resourceId, start, duration, ignoreId) {
-  const wh = workHours(start);
-  const m = D.minutes(start);
-  if (!wh || isNaN(m) || m < wh.open || m + duration > wh.close) return false;
-  const buf = (CFG.niche.buffer || 0) * 6e4;
-  return !Store.busy(resourceId, new Date(start.getTime() - buf), new Date(start.getTime() + duration * 6e4 + buf), ignoreId);
+  return withinWorkHours(start, duration) && bookingFree(resourceId, start, duration, ignoreId);
 }
 
 /* ---------- Посуточная бронь (niche.booking = 'dates') ----------
@@ -737,10 +767,10 @@ function minNights(r, inDay, nights = 1) {
   return hol ? Math.max(base, CFG.niche.holidayMinNights || base) : base;
 }
 /* Свободна ли ночь (объект занят между заездом этого дня и выездом следующего). */
-const nightFree = (rid, d, ignoreId) => !Store.busy(rid, stayStart(d), new Date(stayStart(d).getTime() + stayMinutes(1) * 6e4), ignoreId);
+const nightFree = (rid, d, ignoreId) => bookingFree(rid, stayStart(d), stayMinutes(1), ignoreId);
 function stayOk(rid, inDay, nights, ignoreId) {
-  if (nights < 1 || D.day(inDay) < D.day()) return false;
-  return !Store.busy(rid, stayStart(inDay), new Date(stayStart(inDay).getTime() + stayMinutes(nights) * 6e4), ignoreId);
+  if (!Number.isInteger(nights) || nights < 1 || D.day(inDay) < D.day()) return false;
+  return bookingFree(rid, stayStart(inDay), stayMinutes(nights), ignoreId);
 }
 
 /* Почасовая аренда в посуточном режиме (niche.hourly = {min, max}, resources[].hourPrice).
@@ -752,29 +782,44 @@ if (HOURLY && !CFG.services.some((s) => s.id === 'hours')) {
 }
 /* Свободно ли [start, start + hours]: будущее, в часах работы, без пересечений с учётом уборки. */
 function hourOk(rid, start, hours, ignoreId) {
-  const s = new Date(start), m = s.getHours() * 60 + s.getMinutes();
-  if (s < new Date() || m < CFG.business.open * 60 || m + hours * 60 > CFG.business.close * 60) return false;
-  const buf = HOUR.buf * 6e4;
-  return !Store.busy(rid, new Date(s.getTime() - buf), new Date(s.getTime() + hours * 36e5 + buf), ignoreId);
+  const s = new Date(start);
+  return s >= new Date() && withinWorkHours(s, hours * 60) && bookingFree(rid, s, hours * 60, ignoreId);
 }
 
 /* ---------- Хранилище ---------- */
+const Storage = {
+  memory: new Map(),
+  warn() {
+    if (!this.warned) { this.warned = true; setTimeout(() => toast('Браузер не даёт сохранять данные — демо работает до закрытия вкладки', 'warn'), 0); }
+  },
+  get(key) {
+    if (this.memory.has(key)) return this.memory.get(key);
+    try { return localStorage.getItem(key); } catch { this.warn(); return null; }
+  },
+  set(key, value) {
+    this.memory.set(key, String(value));
+    try { localStorage.setItem(key, String(value)); } catch { this.warn(); }
+  },
+  remove(key) {
+    this.memory.set(key, null);
+    try { localStorage.removeItem(key); } catch { this.warn(); }
+  },
+};
 const Store = {
   state: null,
   listeners: [],
   load() {
-    try { this.state = JSON.parse(localStorage.getItem(STORE_KEY)); } catch { this.state = null; }
+    try { this.state = JSON.parse(Storage.get(STORE_KEY)); } catch { this.state = null; }
     if (!this.state || this.state.v !== 1) { this.state = Seed.generate(); this.save(false); }
     else if (Seed.shiftToToday(this.state)) this.save(false);
+    if (Seed.markDemoContacts(this.state)) this.save(false);
     return this.state;
   },
   save(emit = true) {
-    /* Хранилище может быть запрещено (приватный режим, политика браузера): демо работает в памяти. */
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(this.state)); }
-    catch { if (!this.warned) { this.warned = true; setTimeout(() => toast('Браузер не даёт сохранять данные — демо работает до закрытия вкладки', 'warn'), 0); } }
+    Storage.set(STORE_KEY, JSON.stringify(this.state));
     if (emit) this.listeners.forEach((f) => f());
   },
-  reset() { localStorage.removeItem(STORE_KEY); this.load(); this.listeners.forEach((f) => f()); },
+  reset() { Storage.remove(STORE_KEY); this.load(); this.listeners.forEach((f) => f()); },
   on(f) { this.listeners.push(f); },
   client(id) { return this.state.clients.find((c) => c.id === id); },
   service(id) { return CFG.services.find((s) => s.id === id); },
@@ -942,6 +987,38 @@ function downloadCSV(filename, rows) {
 
 /* Демо-данные: правдоподобные клиенты, записи, оплаты и заявки по услугам и ресурсам из конфига. */
 const Seed = {
+  snapshot(x) { const { demoBaseline, ...data } = x; return JSON.stringify(data); },
+  unchanged(x) { return !!x.demoBaseline && x.demoBaseline === Seed.snapshot(x); },
+  isDemoBooking(b) { return b.demo === true || /^b\d+$/.test(b.id); },
+  /* Пользовательская оплата защищает даже неизменённую демо-бронь от замены. */
+  protectedBooking(b, state) {
+    return !Seed.isDemoBooking(b) || !Seed.unchanged(b) || state.payments.some((p) => p.bookingId === b.id && !Seed.unchanged(p));
+  },
+  identify(state) {
+    const ids = new Map();
+    for (const b of state.bookings) {
+      const old = b.id;
+      b.id = `demo-${state.seedDay}-booking-${old}`; b.demo = true;
+      ids.set(old, b.id);
+    }
+    for (const p of state.payments) { p.id = `demo-${state.seedDay}-payment-${p.id}`; p.bookingId = ids.get(p.bookingId); p.demo = true; }
+    for (const k of ['clients', 'bookings', 'payments', 'leads']) for (const x of state[k]) x.demoBaseline = Seed.snapshot(x);
+    return state;
+  },
+  demoPhone(i) { return fmtPhone('+7900000' + String(i).padStart(4, '0')); },
+  /* Обновляем и ранее сохранённый демонабор, не затрагивая введённых клиентов. */
+  markDemoContacts(state) {
+    let changed = false;
+    for (const c of state.clients) if (/^c\d+$/.test(c.id)) {
+      const phone = Seed.demoPhone(Number(c.id.slice(1)));
+      if (!c.demo || c.phone !== phone) { c.demo = true; c.phone = phone; changed = true; }
+    }
+    for (const l of state.leads) if (/^l\d+$/.test(l.id)) {
+      const phone = state.clients.find((c) => c.id === l.clientId)?.phone || Seed.demoPhone(90 + Number(l.id.slice(1)));
+      if (!l.demo || l.phone !== phone) { l.demo = true; l.phone = phone; changed = true; }
+    }
+    return changed;
+  },
   generate() {
     let a = [...CFG.meta.slug].reduce((h, c) => (Math.imul(h ^ c.charCodeAt(0), 2654435761) >>> 0), 1779033703);
     const rnd = () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -959,9 +1036,9 @@ const Seed = {
     for (let i = 0; i < 90; i++) {
       const f = rnd() < 0.5;
       const ln = pick(LN);
-      const phone = '+7 9' + Math.floor(rnd() * 90 + 10) + ' ' + String(Math.floor(rnd() * 1e7)).padStart(7, '0');
+      const phone = Seed.demoPhone(i);
       clients.push({
-        id: 'c' + i, name: `${f ? pick(FF) : pick(FM)} ${f ? ln + 'а' : ln}`, phone: fmtPhone(phone),
+        id: 'c' + i, demo: true, name: `${f ? pick(FF) : pick(FM)} ${f ? ln + 'а' : ln}`, phone,
         email: rnd() < 0.3 ? `client${i}@example.ru` : '', source: weighted(SOURCES), tags: [], notes: '',
         createdAt: D.add(today, -Math.floor(rnd() * 400 + 30)).toISOString(),
       });
@@ -985,6 +1062,7 @@ const Seed = {
           const c = pickClient();
           const start = stayStart(d), q = stayQuote(r, d, nights);
           const end = new Date(start.getTime() + stayMinutes(nights) * 6e4);
+          if (!bookingFree(r.id, start, stayMinutes(nights), null, bookings)) { d = D.add(d, 1); continue; }
           const source = rnd() < 0.5 ? c.source : weighted([['site', 35], ['avito', 30], ['phone', 20], ['whatsapp', 15]]);
           let status = 'booked';
           if (end <= now) status = weighted([['came', 90], ['noshow', 2], ['cancelled', 8]]);
@@ -1000,18 +1078,18 @@ const Seed = {
     }
     /* почасовая аренда: днём, в свободные промежутки между заездами */
     if (HOURLY) for (const r of CFG.resources.filter((x) => x.hourPrice)) {
-      const mine = bookings.filter((b) => b.resourceId === r.id);
-      const clash = (a, z) => mine.some((b) => { const s0 = new Date(b.start).getTime() - HOUR.buf * 6e4, e0 = s0 + (b.duration + 2 * HOUR.buf) * 6e4; return a < e0 && s0 < z; });
       for (let off = -25; off <= 14; off++) {
         if (rnd() > 0.3) continue;
         const day = D.add(today, off), h = weighted([[2, 4], [3, 3], [4, 2], [6, 1]]);
-        const sh = 12 + Math.floor(rnd() * Math.max(1, CFG.business.close - 12 - h));
-        const start = D.at(day, sh * 60), end = new Date(start.getTime() + h * 36e5);
-        if (clash(start.getTime(), end.getTime())) continue;
+        const wh = workHours(day);
+        if (!wh || wh.close - wh.open < h * 60) continue;
+        const m = wh.open + Math.floor(rnd() * (Math.floor((wh.close - wh.open - h * 60) / 60) + 1)) * 60;
+        const start = D.at(day, m), end = new Date(start.getTime() + h * 36e5);
+        if (!withinWorkHours(start, h * 60) || !bookingFree(r.id, start, h * 60, null, bookings)) continue;
         const c = pickClient(), price = r.hourPrice * h;
         const status = end <= now ? weighted([['came', 92], ['cancelled', 8]]) : 'booked';
         const b = { id: 'b' + bookings.length, clientId: c.id, serviceId: 'hours', resourceId: r.id, start: start.toISOString(), duration: h * 60, hours: h, guests: 2, status, price, prepaid: 0, source: weighted([['site', 40], ['avito', 30], ['phone', 30]]), createdAt: new Date(start.getTime() - rnd() * 3 * 864e5).toISOString(), note: '' };
-        bookings.push(b); mine.push(b);
+        bookings.push(b);
         if (status === 'came') payments.push({ id: 'p' + payments.length, bookingId: b.id, clientId: c.id, amount: price, method: weighted([['card', 40], ['sbp', 45], ['cash', 15]]), kind: 'pay', date: end.toISOString() });
       }
     }
@@ -1035,6 +1113,7 @@ const Seed = {
           if (c) {
             const start = D.at(day, t);
             const end = new Date(start.getTime() + s.duration * 6e4);
+            if (!withinWorkHours(start, s.duration) || !bookingFree(r.id, start, s.duration, null, bookings)) { t += step; continue; }
             const source = rnd() < 0.5 ? c.source : weighted(SOURCES);
             let status = 'booked';
             if (end <= now) status = weighted([['came', 86], ['noshow', 5], ['cancelled', 9]]);
@@ -1069,8 +1148,8 @@ const Seed = {
       const c = rnd() < 0.6 ? pick(clients) : null;
       const f = rnd() < 0.5;
       leads.push({
-        id: 'l' + i, clientId: c ? c.id : null,
-        name: c ? c.name : `${f ? pick(FF) : pick(FM)}`, phone: c ? c.phone : fmtPhone('+7 9' + Math.floor(rnd() * 9e8 + 1e8)),
+        id: 'l' + i, demo: true, clientId: c ? c.id : null,
+        name: c ? c.name : `${f ? pick(FF) : pick(FM)}`, phone: c ? c.phone : Seed.demoPhone(90 + i),
         stage: weighted([[stages[0], 4], [stages[1], 3], [stages[2], 3], [stages[3], 2], [stages[4], 1]]),
         source: weighted(SOURCES), text: pick(leadTexts)(), value: pick(CFG.services).price,
         createdAt: new Date(now.getTime() - rnd() * 5 * 864e5).toISOString(),
@@ -1082,23 +1161,41 @@ const Seed = {
       { id: uid(), kind: 'review', text: `Новый отзыв в 2ГИС: ${'★'.repeat((CFG.reviews?.find((r) => r.rating < 5) || CFG.reviews?.[0])?.rating || 5)}`, at: new Date(now.getTime() - 3 * 36e5).toISOString(), read: false },
     ];
 
-    return { v: 1, seedDay: D.key(today), createdAt: now.toISOString(), clients, bookings, payments, leads, notifications, my: { phone: '' } };
+    return Seed.identify({ v: 1, seedDay: D.key(today), createdAt: now.toISOString(), clients, bookings, payments, leads, notifications, my: { phone: '' } });
   },
 
-  /* Демо открыли в другой день: пересоздаём демонабор на сегодня, а то, что посетитель
-     сделал сам (записи, оплаты, клиенты, заявки с не-демо id), оставляем на своих датах. */
+  /* Старый набор без снимков сохраняем целиком: отличить ручную правку уже невозможно.
+     Старые b0… переименовываем вместе со ссылками оплат, только один раз. */
+  migrate(state) {
+    const ids = new Map();
+    for (const b of state.bookings) if (/^b\d+$/.test(b.id)) {
+      const old = b.id; b.id = `demo-${state.seedDay || D.key(state.createdAt)}-legacy-${old}`;
+      b.demo = true; ids.set(old, b.id);
+    }
+    for (const p of state.payments) {
+      if (ids.has(p.bookingId)) p.bookingId = ids.get(p.bookingId);
+      if (/^p\d+$/.test(p.id)) { p.id = `demo-${state.seedDay}-legacy-${p.id}`; p.demo = true; }
+    }
+    return ids.size > 0;
+  },
   shiftToToday(state) {
-    if (state.seedDay === D.key(D.day())) return false;
-    const own = (x) => !/^[bcpl]\d+$/.test(x.id);
+    const migrated = Seed.migrate(state);
+    if (state.seedDay === D.key(D.day())) return migrated;
     const fresh = Seed.generate();
-    /* демо-брони, которые пересекаются с бронями посетителя, убираем — чужая запись не встанет поверх его */
-    const mine = state.bookings.filter((b) => own(b) && b.status !== 'cancelled');
-    const buf = (CFG.niche.buffer || 0) * 6e4;
-    const clash = (b) => mine.some((m) => m.resourceId === b.resourceId && new Date(b.start) - buf < new Date(m.start).getTime() + m.duration * 6e4 && new Date(m.start).getTime() - buf < new Date(b.start).getTime() + b.duration * 6e4);
-    const drop = new Set(fresh.bookings.filter(clash).map((b) => b.id));
+    const kept = state.bookings.filter((b) => Seed.protectedBooking(b, state));
+    const keptIds = new Set(kept.map((b) => b.id));
+    const payments = state.payments.filter((p) => keptIds.has(p.bookingId) || !Seed.unchanged(p));
+    const leads = state.leads.filter((l) => !Seed.unchanged(l));
+    const clientIds = new Set([...kept, ...payments, ...leads].map((x) => x.clientId));
+    const clients = state.clients.filter((c) => clientIds.has(c.id) || !Seed.unchanged(c));
+    const drop = new Set(fresh.bookings.filter((b) => !bookingFree(b.resourceId, b.start, b.duration, null, kept)).map((b) => b.id));
     fresh.bookings = fresh.bookings.filter((b) => !drop.has(b.id));
     fresh.payments = fresh.payments.filter((p) => !drop.has(p.bookingId));
-    for (const k of ['clients', 'bookings', 'payments', 'leads']) fresh[k].push(...state[k].filter(own));
+    const preserved = { clients, bookings: kept, payments, leads };
+    for (const k of Object.keys(preserved)) {
+      const ids = new Set(preserved[k].map((x) => x.id));
+      fresh[k] = [...fresh[k].filter((x) => !ids.has(x.id)), ...preserved[k]];
+    }
     fresh.notifications = [...state.notifications.filter((n) => n.kind === 'cancel' || /Клиент|онлайн-бронь:/.test(n.text)), ...fresh.notifications].slice(0, 30);
     fresh.my = state.my;
     Object.keys(state).forEach((k) => delete state[k]);
@@ -1113,7 +1210,25 @@ const stars = (n) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆�
 const brandImage = () => CFG.media?.logo ? `<img class="logo-img" src="${esc(CFG.media.logo)}" alt="${esc(CFG.brand.name)}">` : '';
 const brandLogo = () => `${brandImage()}<span class="logo-name">${esc(CFG.brand.name)}</span>`;
 const messengerAvatar = () => `<span class="tg-ava" aria-hidden="true">${brandImage() || icon('home')}</span>`;
+const realLead = !CFG.meta.slug.startsWith('sample-');
+const guestResourceName = (r) => CFG.resources.length === 1 && r?.placeholder ? '' : r?.name || '';
+const guestResourceSuffix = (r) => guestResourceName(r) ? ' · ' + esc(guestResourceName(r)) : '';
+const illustrationNote = 'иллюстрация — заменим на ваши фото';
+const mediaPhotoNote = (key) => (CFG.mediaIllustrations || []).includes(key) ? illustrationNote
+  : CFG.mediaIllustrations ? 'фото из вашей карточки 2ГИС' : CFG.meta.photoNote || (CFG.meta.sample ? 'фото для примера — заменим на ваши' : '');
+const placeholderPhone = (phone) => {
+  const digits = String(phone || '').split(/доб\.?|;ext=/i)[0].replace(/\D/g, '');
+  return !digits || /0{6,}$/.test(digits) || (realLead && /1234567$/.test(digits));
+};
+const messengerHref = (url) => {
+  const href = safeUrl(url), target = href.match(/^https?:\/\/[^/]+\/\+?(\d+)(?:[/?#]|$)/i)?.[1];
+  return /example\.(ru|com|org)|заглуш|уточн/i.test(href) || (target && placeholderPhone(target)) ? '' : href;
+};
+const baseRulesNote = () => realLead && CFG.meta.rulesExample !== false ? 'базовые правила — настроим под ваши' : '';
+const baseRulesHtml = () => baseRulesNote() ? `<p class="muted small">${baseRulesNote()}</p>` : '';
+const cancellationHours = () => CFG.prepay.cancelHours ?? 24;
 const telHref = (phone) => {
+  if (placeholderPhone(phone)) return '';
   const [number, ext] = phone.split(/\s*(?:доб\.?\s*|;ext=)(?=\d)/i);
   const digits = number.replace(/[^\d+]/g, '');
   return /\d/.test(digits) ? `tel:${digits}${ext ? ';ext=' + ext.replace(/\D/g, '') : ''}` : '';
@@ -1121,6 +1236,14 @@ const telHref = (phone) => {
 
 /* ---------- Свободное время ---------- */
 const bookable = (start) => start.getTime() > Date.now() + 30 * 6e4;
+const mainService = () => CFG.services.find((s) => s.primary === true) || CFG.services[0];
+/* Все экраны получают доступность выбранной услуги; по умолчанию — основной. */
+function availability(day, service = mainService(), resourceId, ignoreId) {
+  if (!service) return [];
+  return service.resources.filter((rid) => !resourceId || rid === resourceId).map((rid) => ({
+    r: Store.resource(rid), sv: service, t: freeTimes(service, rid, day, ignoreId).filter((x) => x.free),
+  }));
+}
 function freeTimes(service, resourceId, day, ignoreId) {
   const out = [];
   const wh = workHours(day);
@@ -1132,30 +1255,20 @@ function freeTimes(service, resourceId, day, ignoreId) {
   }
   return out;
 }
-/* Ближайшие свободные окна: по первым услугам, сортировка по времени начала. */
+/* Ближайшие свободные окна основной услуги, сортировка по времени начала. */
 function nextFree(limit = 3) {
   for (let d = 0; d < 14; d++) {
     const day = D.add(D.day(), d), cand = [];
-    for (const s of CFG.services.slice(0, 3)) {
-      for (const rid of s.resources) {
-        const t = freeTimes(s, rid, day).find((x) => x.free);
-        if (t && !cand.some((c) => c.rid === rid && c.t.m === t.m)) cand.push({ day, rid, t, s });
-      }
-    }
+    for (const { r, sv, t } of availability(day)) if (t.length) cand.push({ day, rid: r.id, t: t[0], s: sv });
     if (cand.length) return cand.sort((a, b) => a.t.m - b.t.m).slice(0, limit);
   }
   return [];
 }
 
-/* Сколько свободных окон в день по всем ресурсам (по первой услуге каждого ресурса). */
+/* Сколько свободных окон основной услуги в день. */
 function freeCount(day) {
   if (DATES) return CFG.resources.filter((r) => D.day(day) >= D.day() && stayOk(r.id, D.day(day), minNights(r, D.day(day), 1))).length;
-  let n = 0;
-  for (const r of CFG.resources) {
-    const s = CFG.services.find((x) => x.resources.includes(r.id));
-    if (s) n += freeTimes(s, r.id, day).filter((t) => t.free).length;
-  }
-  return n;
+  return availability(day).reduce((n, row) => n + row.t.length, 0);
 }
 /* Цена «от» для карточки ресурса: resources[].price, иначе первая (основная) услуга этого ресурса. */
 const minPrice = (rid) => {
@@ -1163,10 +1276,10 @@ const minPrice = (rid) => {
   if (r?.price) return { price: r.price, priceNote: r.priceNote || (DATES ? 'за ночь' : '') };
   return CFG.services.find((s) => s.resources.includes(rid));
 };
-/* Первая услуга и зал, у которых в этот день есть свободное время. */
+/* Первый объект со свободным временем основной услуги. */
 function firstSlotOn(day) {
-  for (const sv of CFG.services) for (const rid of sv.resources) if (freeTimes(sv, rid, day).some((t) => t.free)) return { s: sv.id, r: rid };
-  return null;
+  const row = availability(day).find((x) => x.t.length);
+  return row ? { s: row.sv.id, r: row.r.id } : null;
 }
 /* С 1 декабря по 5 января — блок «Новогодние даты»: 30.12–03.01, только будущие дни. */
 function holidayDays() {
@@ -1176,8 +1289,23 @@ function holidayDays() {
   return [[11, 30], [11, 31], [0, 1], [0, 2], [0, 3]]
     .map(([mo, d]) => new Date(mo === 11 ? y : y + 1, mo, d))
     .filter((d) => d >= now && d - now <= 30 * 864e5)
-    .map((day) => ({ day, free: freeCount(day), at: DATES ? null : firstSlotOn(day) }));
+    .map((day) => { const at = DATES ? null : firstSlotOn(day); return { day, free: DATES ? freeCount(day) : Number(!!at), at }; });
 }
+
+/* В ленте всегда есть дата, с которой открыли форму, включая праздничные дни. */
+function bookingDays(selected) {
+  const days = Array.from({ length: 14 }, (_, i) => D.add(D.day(), i));
+  const day = D.day(selected);
+  if (!isNaN(+day) && !days.some((d) => +d === +day)) days.push(day);
+  return days.sort((a, b) => a - b);
+}
+const demoText = (text) => {
+  let t = String(text || '').replace(/на ближайшие семь дней/gi, 'на ближайшие дни');
+  // один условный «зал» гостю не показываем — и в текстах о нём не говорим
+  if (CFG.resources.length === 1 && CFG.resources[0]?.placeholder) t = t.replace(/,\s*(зал|зала) и\s+/gi, ' и ').replace(/\s*(зал|зала) и\s+/gi, ' ').replace(/\s*(зал|зала|залы),\s*/gi, ' ').replace(/  +/g, ' ');
+  return t;
+};
+const serviceDescription = (text) => /^Пример услуги для демо-брони[.!]?$/i.test(String(text || '').trim()) ? '' : demoText(text);
 
 /* Посуточно: первые выходные (из ближайших шести), где свободна хотя бы половина объектов.
    Ночей — столько, сколько потом подставит форма брони (с учётом праздничного минимума). */
@@ -1203,10 +1331,10 @@ function weekendList() {
 /* Без фото героя — «табло» свободного времени справа: оно и есть картинка первого экрана. */
 function slotBoard() {
   const day = (() => { for (let d = 0; d < 7; d++) { const x = D.add(D.day(), d); if (freeCount(x)) return x; } return D.day(); })();
-  const rows = CFG.resources.map((r) => { const sv = CFG.services.find((x) => x.resources.includes(r.id)); return { r, sv, t: sv ? freeTimes(sv, r.id, day).filter((x) => x.free).slice(0, 4) : [] }; }).filter((x) => x.sv);
+  const rows = availability(day).map((row) => ({ ...row, t: row.t.slice(0, 4) }));
   if (!rows.some((x) => x.t.length)) return `<div class="board"><div class="board-head"><b>На неделю всё занято</b></div><p class="muted">Посмотрите следующие дни или позвоните — подскажем, когда освободится.</p><button class="board-all" data-book>Выбрать дату ${icon('arrow-right')}</button></div>`;
   return `<div class="board"><div class="board-head"><b>Свободно ${D.key(day) === D.key(D.day()) ? 'сегодня' : esc(D.human(day))}</b><span>${D.short(day)}</span></div>
-    ${rows.map(({ r, sv, t }) => `<div class="board-row"><span>${esc(r.name)}</span><div>${t.length ? t.map((x) => `<button class="tchip" data-book data-svc="${esc(sv.id)}" data-res="${esc(r.id)}" data-day="${D.key(day)}" data-m="${x.m}" aria-label="${esc(r.name)}, ${x.label}">${x.label}</button>`).join('') : '<span class="muted">занято</span>'}</div></div>`).join('')}
+    ${rows.map(({ r, sv, t }) => `<div class="board-row"><span>${esc(guestResourceName(r))}</span><div>${t.length ? t.map((x) => `<button class="tchip" data-book data-svc="${esc(sv.id)}" data-res="${esc(r.id)}" data-day="${D.key(day)}" data-m="${x.m}" aria-label="${x.label}${guestResourceSuffix(r)}">${x.label}</button>`).join('') : '<span class="muted">занято</span>'}</div></div>`).join('')}
     <button class="board-all" data-book>Все дни и время ${icon('arrow-right')}</button></div>`;
 }
 /* ---------- Страница ---------- */
@@ -1214,11 +1342,11 @@ const Site = {
   render(root) {
     const st = Store.state;
     const channels = [['WhatsApp', B.whatsapp], ['Telegram', B.telegram], ['MAX', B.max], ['ВКонтакте', B.vk]]
-      .map(([name, url]) => ({ name, href: safeUrl(url) })).filter((x) => x.href);
+      .map(([name, url]) => ({ name, href: messengerHref(url) })).filter((x) => x.href);
     const phones = (B.phones || []).map((name) => ({ name, href: telHref(name) })).filter((x) => x.href);
     const mainPhone = phones[0] || { name: B.phone, href: telHref(B.phone || '') };
     if (!phones.length && mainPhone.href) phones.push(mainPhone);
-    const emails = (B.email || []).map((name) => name.trim()).filter(Boolean)
+    const emails = (B.email || []).map((name) => name.trim()).filter((name) => name && !/example\.(ru|com|org)|заглуш|уточн/i.test(name))
       .map((name) => ({ name, href: 'mailto:' + encodeURIComponent(name).replace(/%40/g, '@') }));
     const sites = (B.websites || []).map(safeUrl).filter(Boolean)
       .map((href) => ({ name: href.replace(/^https?:\/\//i, '').replace(/\/$/, ''), href }));
@@ -1231,34 +1359,35 @@ const Site = {
     const RW = CFG.niche.resource;
     const sample = CFG.meta.sample;
     const M = CFG.media || {};
-    const photoNote = CFG.meta.photoNote || (sample ? 'фото для примера — заменим на ваши' : '');
-    const showHalls = CFG.resources.length > 1 || CFG.resources.some((r) => r.capacity || r.perks?.length || M['r-' + r.id]);
+    const photoNote = mediaPhotoNote('hero');
+    const showHalls = CFG.resources.length > 1 || CFG.resources.some((r) => !r.placeholder && (r.confirmed || r.capacity || r.perks?.length || r.desc || r.note || M['r-' + r.id]));
     const holiday = holidayDays();
-    const shots = Array.from({ length: 6 }, (_, i) => ({ label: CFG.gallery[i]?.label, src: M['g' + (i + 1)] })).filter((g) => g.src);
+    const shots = Array.from({ length: 6 }, (_, i) => ({ label: (CFG.mediaIllustrations || []).includes('g' + (i + 1)) ? illustrationNote : CFG.gallery[i]?.label, src: M['g' + (i + 1)], illustrated: (CFG.mediaIllustrations || []).includes('g' + (i + 1)) })).filter((g) => g.src);
+    const galleryNote = shots.some((g) => g.illustrated) ? shots.every((g) => g.illustrated) ? illustrationNote : 'ваши фото из 2ГИС и иллюстрации' : mediaPhotoNote('g1');
     /* каталог: коттеджи — крупные карточки с фото, бани и квартиры — строки, как в прейскуранте */
     const catalog = ['rows', 'cards'].includes(CFG.niche.catalog) ? CFG.niche.catalog : DATES && !HOURLY && CFG.resources.some((r) => M['r-' + r.id]) ? 'cards' : 'rows';
     /* одна строка «ближайшее свободное» под кнопкой вместо карточек и плашек */
     const next = DATES ? (() => { const w = weekendPlan(), x = w.rows.find((r) => r.ok); return x && { text: `${w.near ? 'Эти выходные' : 'Выходные'} ${D.short(w.fri)}: свободно ${w.free} из ${w.rows.length}, ${esc(x.r.name)} — ${money(x.q.total)}`, attrs: `data-book data-res="${esc(x.r.id)}" data-day="${D.key(w.fri)}"` }; })()
-      : nf[0] && { text: `Ближайшее свободное: ${D.key(nf[0].day) === D.key(D.day()) ? 'сегодня' : esc(D.human(nf[0].day))}, ${nf[0].t.label} · ${esc(Store.resource(nf[0].rid).name)}`, attrs: `data-book data-svc="${esc(nf[0].s.id)}" data-res="${esc(nf[0].rid)}" data-day="${D.key(nf[0].day)}" data-m="${nf[0].t.m}"` };
+      : nf[0] && { text: `Ближайшее свободное: ${D.key(nf[0].day) === D.key(D.day()) ? 'сегодня' : esc(D.human(nf[0].day))}, ${nf[0].t.label}${guestResourceName(Store.resource(nf[0].rid)) ? guestResourceSuffix(Store.resource(nf[0].rid)) : nf[0].s?.name ? ' · ' + esc(nf[0].s.name) : ''}`, attrs: `data-book data-svc="${esc(nf[0].s.id)}" data-res="${esc(nf[0].rid)}" data-day="${D.key(nf[0].day)}" data-m="${nf[0].t.m}"` };
     root.innerHTML = `
     <header class="site-head"><div class="wrap">
       <a class="logo" href="#/" aria-label="${esc(CFG.brand.name)}">${brandLogo()}</a>
       <nav class="site-nav">
-        <a href="#" data-scroll="${showHalls ? 'halls' : 'services'}">${esc(CFG.niche.resource.many)}</a>${DATES ? '' : '<a href="#" data-scroll="services">Цены</a>'}${shots.length ? '<a href="#" data-scroll="gallery">Фото</a>' : ''}
+        ${showHalls ? `<a href="#" data-scroll="halls">${esc(CFG.niche.resource.many)}</a>` : ''}${DATES ? '' : '<a href="#" data-scroll="services">Цены</a>'}${shots.length ? '<a href="#" data-scroll="gallery">Фото</a>' : ''}
         <a href="#" data-scroll="reviews">Отзывы</a><a href="#" data-scroll="contacts">Контакты</a>
-        <a href="#" data-my>Мои записи</a>
       </nav>
+      <a class="btn btn-ghost btn-sm" href="#/my" data-my>Мои записи</a>
       <button class="btn btn-primary cta" data-book>Забронировать</button>
     </div></header>
 
     <section class="hero${M.hero ? ' hero-photo' : DATES ? ' hero-solo' : ''}" ${M.hero ? `style="--hero-img:url('${esc(M.hero)}')"` : ''}><div class="wrap">
       <div class="hero-main">
         <p class="hero-meta">${esc(B.city || '')}${B.city ? ' · ' : ''}<a href="${esc(gis)}" target="_blank" rel="noopener"><span class="stars">★</span> ${B.rating} · ${B.reviews} ${plural(B.reviews, 'отзыв', 'отзыва', 'отзывов')} в 2ГИС</a></p>
-        <h1>${esc(CFG.hero.title)}</h1>
-        <p class="lead">${esc(CFG.hero.subtitle)}</p>
+        <h1>${esc(demoText(CFG.hero.title))}</h1>
+        <p class="lead">${esc(demoText(CFG.hero.subtitle))}</p>
         <div class="hero-actions">
           <button class="btn btn-primary btn-lg" data-book>${DATES ? 'Выбрать даты' : 'Выбрать время'}</button>
-          ${mainPhone.href ? `<a class="hero-phone" href="${esc(mainPhone.href)}">${icon('phone')}${esc(mainPhone.name)}</a>` : ''}
+          ${mainPhone.href ? `<a class="hero-phone" href="${esc(mainPhone.href)}">${icon('phone')}${esc(mainPhone.name)}</a>` : B.phone ? `<span class="hero-phone">${icon('phone')}${esc(B.phone)} (номер-заглушка)</span>` : ''}
         </div>
         ${next ? `<button class="hero-next" ${next.attrs}>${next.text} ${icon('arrow-right')}</button>` : ''}
       </div>
@@ -1281,15 +1410,15 @@ const Site = {
     ${holiday.length ? `<section class="holiday"><div class="wrap">
       <div><h2>${DATES ? 'Новогодние ночи' : 'Новогодние дни'}</h2><p>${DATES ? `Праздничные ночи 30.12–02.01${CFG.niche.holidayMinNights ? ` — от ${CFG.niche.holidayMinNights} ${plural(CFG.niche.holidayMinNights, 'ночи', 'ночей', 'ночей')}` : ''}. Предоплата закрепляет даты за вами.` : 'Праздничные дни разбирают первыми. Предоплата закрепляет время за вами.'}</p></div>
       <div class="holiday-days">${holiday.map((h) => `<button class="hday${h.free ? '' : ' full'}" data-book ${h.at ? `data-svc="${esc(h.at.s)}" data-res="${esc(h.at.r)}"` : ''} data-day="${D.key(h.day)}" ${h.free ? '' : 'disabled'}>
-        <b>${h.day.getDate()} ${MONTHS_SHORT[h.day.getMonth()]}</b><span>${h.free ? (DATES ? `${h.free} из ${CFG.resources.length}` : `${h.free} ${plural(h.free, 'окно', 'окна', 'окон')}`) : 'занято'}</span></button>`).join('')}</div>
+        <b>${h.day.getDate()} ${MONTHS_SHORT[h.day.getMonth()]}</b><span>${DATES ? (h.free ? `${h.free} из ${CFG.resources.length}` : 'занято') : (h.at ? 'Есть время' : 'Мест нет')}</span></button>`).join('')}</div>
     </div></section>` : ''}
 
     <section class="section section-alt" id="services"><div class="wrap">
-      ${DATES ? `<div class="section-head"><h2>Правила</h2><p>Цена за ночь — в карточке. Выходные и праздники — по своему тарифу.</p></div>
+      ${DATES ? `<div class="section-head"><h2>Правила</h2><p>Цена за ночь — в карточке. Выходные и праздники — по своему тарифу. ${CFG.meta.pricesExample ? esc(pricesNote) : ''}</p></div>${baseRulesHtml()}
         ${CFG.niche.rules?.length ? `<dl class="rules">${CFG.niche.rules.map((r) => `<div><dt>${esc(r.t)}</dt><dd>${esc(r.v)}</dd></div>`).join('')}</dl>` : ''}` : `
       <div class="section-head"><h2>Цены</h2><p>${esc(pricesNote)}</p></div>`}
       ${DATES && CFG.services[0].id === 'stay' ? '' : `<div class="pricelist">${CFG.services.map((x) => `<div class="prow">
-          <div class="pmain"><b>${esc(x.name)}</b>${x.desc ? `<span>${esc(x.desc)}</span>` : ''}</div>
+          <div class="pmain"><b>${esc(x.name)}</b>${serviceDescription(x.desc) ? `<span>${esc(serviceDescription(x.desc))}</span>` : ''}</div>
           <div class="pprice"><b>${priceLabel(x)}</b><span>${esc(x.priceNote || '')}</span></div>
           <button class="btn btn-ghost btn-sm" data-book data-svc="${esc(x.id)}">Выбрать</button></div>`).join('')}</div>`}
       ${CFG.extras.length ? `<div class="extras"><h3>Можно добавить к брони</h3><div class="pricelist compact">${CFG.extras.map((x) => `<div class="prow"><div class="pmain"><b>${esc(x.name)}</b></div><div class="pprice"><b>${x.price ? '+' + money(x.price) : 'бесплатно'}</b></div></div>`).join('')}</div></div>` : ''}
@@ -1297,7 +1426,7 @@ const Site = {
     </div></section>
 
     ${shots.length ? `<section class="section" id="gallery"><div class="wrap">
-      <div class="section-head"><h2>Фото</h2>${photoNote ? `<p class="small">${esc(photoNote)}</p>` : ''}${shots.length > 1 ? `<div class="strip-nav"><button class="icon-btn" data-strip="-1" aria-label="Назад">${icon('chevron-left')}</button><button class="icon-btn" data-strip="1" aria-label="Вперёд">${icon('chevron-right')}</button></div>` : ''}</div>
+      <div class="section-head"><h2>Фото</h2>${galleryNote ? `<p class="small">${esc(galleryNote)}</p>` : ''}${shots.length > 1 ? `<div class="strip-nav"><button class="icon-btn" data-strip="-1" aria-label="Назад">${icon('chevron-left')}</button><button class="icon-btn" data-strip="1" aria-label="Вперёд">${icon('chevron-right')}</button></div>` : ''}</div>
       <div class="strip">${shots.map((g) => `<figure class="shot"><div style="background-image:url('${esc(g.src)}')"></div>${g.label ? `<figcaption>${esc(g.label)}</figcaption>` : ''}</figure>`).join('')}</div>
     </div></section>` : ''}
 
@@ -1324,6 +1453,7 @@ const Site = {
 
     ${CFG.faq?.length ? `<section class="section section-alt" id="faq"><div class="wrap" style="max-width:820px">
       <div class="section-head"><div><h2>Частые вопросы</h2></div></div>
+      ${baseRulesHtml()}
       <div class="faq">${CFG.faq.map((f) => `<details><summary>${esc(f.q)}${icon('plus')}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>
     </div></section>` : ''}
 
@@ -1334,6 +1464,7 @@ const Site = {
           ${B.address?.trim() ? `<div class="contact-item">${icon('map-pin')}<div><b>${esc(B.address)}</b></div></div>` : ''}
           ${B.hours?.trim() ? `<div class="contact-item">${icon('clock')}<div>${esc(B.hours)}</div></div>` : ''}
           ${contactLinks('phone', phones)}
+          ${!phones.length && B.phone ? `<div class="contact-item">${icon('phone')}<div>${esc(B.phone)} (номер-заглушка)</div></div>` : ''}
           ${contactLinks('mail', emails)}
           ${contactLinks('globe', sites, true)}
           ${channels.length ? `<div class="contact-item">${icon('message-circle')}<div class="contact-channels">${channels.map(({ href, name }) => `<a class="btn btn-ghost btn-sm" href="${esc(href)}" target="_blank" rel="noopener">${esc(name)}</a>`).join('')}</div></div>` : ''}
@@ -1345,13 +1476,13 @@ const Site = {
 
     <footer class="site-foot"><div class="wrap">
       <div class="logo">${brandLogo()}</div>
-      <div class="foot-links"><a href="#" data-doc="policy">Политика обработки персональных данных</a><a href="#" data-doc="consent">Согласие на обработку данных</a><a href="#" data-doc="offer">Правила бронирования и отмены</a><a href="#" data-my>Мои записи</a><a href="#" data-install>Установить на телефон</a></div>
+      <div class="foot-links"><a href="#" data-doc="policy">Политика обработки персональных данных</a><a href="#" data-doc="consent">Согласие на обработку данных</a><a href="#" data-doc="offer">Правила бронирования и отмены</a><a href="#/my" data-my>Мои записи</a><a href="#" data-install>Установить на телефон</a></div>
       <div class="pay-note">${icon('shield-check')}<span>Оплата через ${esc(CFG.payments.provider)}. Также подключаем: ${esc((CFG.payments.others || []).join(', '))}.</span></div>
       <div>© ${new Date().getFullYear()} ${esc(CFG.brand.name)}. Реквизиты: ИП / ООО, ИНН — указываются в рабочей версии.</div>
     </div></footer>
 
     <div class="mobile-cta"><button class="btn btn-primary btn-block" data-book>${DATES ? 'Выбрать даты' : 'Выбрать время'}</button>${mainPhone.href ? `<a class="btn btn-ghost" href="${esc(mainPhone.href)}" aria-label="Позвонить">${icon('phone')}</a>` : ''}</div>
-    ${(() => { try { return localStorage.getItem('demo:cookie'); } catch { return 1; } })() ? '' : `<div class="cookie"><div>Сайт использует только технически необходимые cookie. <a href="#" data-doc="policy">Подробнее</a></div><button class="btn btn-sm" style="background:#fff;color:#0b1220" data-cookie>Понятно</button></div>`}`;
+    ${Storage.get('demo:cookie') ? '' : `<div class="cookie"><div>Сайт использует только технически необходимые cookie. <a href="#" data-doc="policy">Подробнее</a></div><button class="btn btn-sm" style="background:#fff;color:#0b1220" data-cookie>Понятно</button></div>`}`;
 
     root.onclick = (e) => {
       const t = e.target.closest('[data-book],[data-scroll],[data-my],[data-doc],[data-install],[data-cookie],[data-cert],[data-strip]');
@@ -1364,7 +1495,7 @@ const Site = {
       else if (t.dataset.my !== undefined) MyBookings.open();
       else if (t.dataset.doc) Legal.open(t.dataset.doc);
       else if (t.dataset.install !== undefined) Install.open();
-      else if (t.dataset.cookie !== undefined) { try { localStorage.setItem('demo:cookie', '1'); } catch {} $('.cookie')?.remove(); }
+      else if (t.dataset.cookie !== undefined) { Storage.set('demo:cookie', '1'); $('.cookie')?.remove(); }
     };
   },
 };
@@ -1434,7 +1565,7 @@ const Booking = {
       let html = '', ft = '';
       if (s.step === 1) {
         const list = s.onlyRes ? CFG.services.filter((x) => x.resources.includes(s.onlyRes)) : CFG.services;
-        html = `<div class="step-title">Шаг 1. Услуга${s.onlyRes ? ` · ${esc(Store.resource(s.onlyRes).name)} <a href="#" data-allres>все ${esc(CFG.niche.resource.many.toLowerCase())}</a>` : ''}</div><div class="opts">${list.map((x) => `
+        html = `<div class="step-title">Шаг 1. Услуга${s.onlyRes && guestResourceName(Store.resource(s.onlyRes)) ? `${guestResourceSuffix(Store.resource(s.onlyRes))} <a href="#" data-allres>все ${esc(CFG.niche.resource.many.toLowerCase())}</a>` : ''}</div><div class="opts">${list.map((x) => `
           <button class="opt ${s.serviceId === x.id ? 'on' : ''}" data-svc="${esc(x.id)}"><span class="svc-icon">${icon(x.icon || 'sparkles')}</span>
           <span class="grow"><b>${esc(x.name)}</b><span class="muted">${dur(x.duration)}${x.priceNote && !/^за /.test(x.priceNote) ? ' · ' + esc(x.priceNote) : ''}</span></span>
           <span class="price"><b>${priceLabel(x)}</b></span></button>`).join('')}</div>`;
@@ -1443,11 +1574,11 @@ const Booking = {
         const x = svc();
         if (!s.resourceId || !x.resources.includes(s.resourceId)) s.resourceId = x.resources[0];
         const times = freeTimes(x, s.resourceId, s.day, s.replaces);
-        const free = times.filter((t) => t.free);
+        const free = availability(s.day, x, s.resourceId, s.replaces)[0]?.t || [];
         if (s.m != null && !times.find((t) => t.m === s.m && t.free)) s.m = null;
-        html = `<div class="step-title">Шаг 2. ${esc(CFG.niche.resource.one)}, дата и время</div>
+        html = `<div class="step-title">Шаг 2. ${guestResourceName(Store.resource(s.resourceId)) ? esc(CFG.niche.resource.one) + ', дата' : 'Дата'} и время</div>
           ${x.resources.length > 1 ? `<div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:16px">${x.resources.map((rid) => { const r = Store.resource(rid); return `<button class="opt ${s.resourceId === rid ? 'on' : ''}" data-res="${esc(rid)}"><span class="grow"><b>${esc(r.name)}</b><span class="muted">${esc(r.note || '')}</span></span></button>`; }).join('')}</div>` : ''}
-          <div class="days">${Array.from({ length: 14 }, (_, i) => { const d = D.add(D.day(), i); return `<button class="dayc ${d.getTime() === s.day.getTime() ? 'on' : ''}" data-day="${D.key(d)}"><small>${i === 0 ? 'сег' : i === 1 ? 'завт' : WD[d.getDay()]}</small><b>${d.getDate()}</b><small>${MONTHS_SHORT[d.getMonth()]}</small></button>`; }).join('')}</div>
+          <div class="days">${bookingDays(s.day).map((d) => `<button class="dayc ${+d === +s.day ? 'on' : ''}" data-day="${D.key(d)}"><small>${+d === +D.day() ? 'сег' : +d === +D.add(D.day(), 1) ? 'завт' : WD[d.getDay()]}</small><b>${d.getDate()}</b><small>${MONTHS_SHORT[d.getMonth()]}</small></button>`).join('')}</div>
           ${free.length ? `<div class="times">${free.map((t) => `<button class="timec ${s.m === t.m ? 'on' : ''}" data-m="${t.m}">${t.label}</button>`).join('')}</div>
             <p class="muted small" style="margin:10px 0 0">Показано только свободное время${times.length > free.length ? ` · занято ${times.length - free.length} из ${times.length}` : ''}.</p>`
             : `<div class="empty">${icon('calendar-x')}${workHours(s.day) ? 'На этот день свободного времени нет' : 'Выходной день'} — выберите другой день.</div>`}`;
@@ -1455,14 +1586,15 @@ const Booking = {
       } else if (s.step === 3) {
         const x = svc();
         html = `<div class="step-title">Шаг 3. Контакты</div>
-          <div class="summary"><div class="row"><span>${esc(x.name)} · ${esc(Store.resource(s.resourceId).name)}</span><b>${priceLabel(x)}</b></div>
+          <div class="summary"><div class="row"><span>${esc(x.name)}${guestResourceSuffix(Store.resource(s.resourceId))}</span><b>${priceLabel(x)}</b></div>
             <div class="row"><span>${D.human(s.day)}, ${D.time(startDate())}–${D.time(new Date(startDate().getTime() + x.duration * 6e4))}</span>${carried ? `<b class="up">предоплата ${money(carried)} уже внесена</b>` : ''}</div>
             ${extrasSum() ? `<div class="row" id="bk-xrow"><span>Допуслуги</span><b>+${money(extrasSum())}</b></div>` : ''}</div>
           ${CFG.extras.length && !s.replaces ? `<div class="field"><span>Добавить к брони</span><div class="xpick">${CFG.extras.map((e) => `<button type="button" class="xopt${s.extras.includes(e.id) ? ' on' : ''}" data-x="${esc(e.id)}">${icon(esc(e.icon || 'plus'))}<span>${esc(e.name)}</span><b>${e.price ? '+' + money(e.price) : '0 ₽'}</b></button>`).join('')}</div></div>` : ''}
           <label class="field"><span>Имя</span><input class="input" id="bk-name" autocomplete="name" value="${esc(s.name)}" placeholder="Как к вам обращаться"></label>
           <label class="field"><span>Телефон</span><input class="input" id="bk-phone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(s.phone)}" placeholder="+7 900 000-00-00"></label>
           <label class="field"><span>Комментарий</span><input class="input" id="bk-comment" value="${esc(s.comment)}" placeholder="Например: нас будет 6 человек"></label>
-          ${CFG.prepay.enabled && !carried ? `<label class="prepay-box"><input type="checkbox" id="bk-prepay" ${s.prepay ? 'checked' : ''}><span><b>Внести предоплату ${CFG.prepay.percent}% — ${money(prepaySum())}</b>${x.from ? '<br><span class="muted small">Считается от минимальной цены, остаток — на месте.</span>' : ''}<br><span class="muted small">Бронь закрепляется за вами. Бесплатная отмена — за ${CFG.prepay.cancelHours} ч.</span></span></label>` : ''}
+          ${baseRulesHtml()}
+          ${CFG.prepay.enabled && !carried ? `<label class="prepay-box"><input type="checkbox" id="bk-prepay" ${s.prepay ? 'checked' : ''}><span><b>Внести предоплату ${CFG.prepay.percent}% — ${money(prepaySum())}</b>${x.from ? '<br><span class="muted small">Считается от минимальной цены, остаток — на месте.</span>' : ''}<br><span class="muted small">Бронь закрепляется за вами. Бесплатная отмена — за ${cancellationHours()} ч.</span></span></label>` : ''}
           <label class="check"><input type="checkbox" id="bk-consent" ${s.consent ? 'checked' : ''}><span>Даю <a href="#" data-doc="consent">согласие на обработку персональных данных</a> в соответствии с <a href="#" data-doc="policy">политикой</a> (обязательно)</span></label>
           <label class="check"><input type="checkbox" id="bk-ads" ${s.ads ? 'checked' : ''}><span>Хочу получать новости и акции (по желанию)</span></label>
           <div class="err" id="bk-err"></div>`;
@@ -1473,12 +1605,12 @@ const Booking = {
       } else if (s.step === 5) {
         const x = svc();
         html = `<div class="success"><div class="ring">${icon('check')}</div><h3>Готово, вы записаны!</h3>
-          <p class="muted">${esc(x.name)} · ${esc(Store.resource(s.resourceId).name)}<br><b style="color:var(--ink)">${D.full(s.day)}, ${D.time(startDate())}</b></p></div>
+          <p class="muted">${esc(x.name)}${guestResourceSuffix(Store.resource(s.resourceId))}<br><b style="color:var(--ink)">${D.full(s.day)}, ${D.time(startDate())}</b></p></div>
           <div class="summary">${s.paid ? `<div class="row"><span>Предоплата</span><b class="up">${money(s.paid)} оплачено</b></div><div class="row"><span>Остаток на месте</span><b>${x.from ? 'от ' : ''}${money(total() - s.paid)}</b></div>` : `<div class="row"><span>Оплата</span><b>на месте, ${x.from ? 'от ' : ''}${money(total())}</b></div>`}</div>
           <p class="muted small" style="text-align:center">Напомним за день в мессенджер. Перенести или отменить — в «Моих записях».</p>
           ${s.replaces ? '' : `<div class="tg-demo"><div class="tg-cap">${icon('send')}<span>Так эта бронь придёт владельцу в</span><span class="tg-tabs"><button type="button" class="on" data-msgr="tg">Telegram</button><button type="button" data-msgr="max">MAX</button></span></div>
             <div class="tg-chat">${messengerAvatar()}<div class="tg-msg"><b>${esc(CFG.brand.name)} · бот записи</b>
-            🔔 Новая бронь с сайта<br>👤 ${esc(s.name)}, ${esc(fmtPhone(s.phone))}<br>📍 ${esc(x.name)} · ${esc(Store.resource(s.resourceId).name)}<br>🗓 ${esc(D.full(s.day))}, ${D.time(startDate())}
+            🔔 Новая бронь с сайта<br>👤 ${esc(s.name)}, ${esc(fmtPhone(s.phone))}<br>📍 ${esc(x.name)}${guestResourceSuffix(Store.resource(s.resourceId))}<br>🗓 ${esc(D.full(s.day))}, ${D.time(startDate())}
             ${extrasList().length ? `<br>➕ ${esc(extrasList().map((e) => e.name).join(', '))}` : ''}<br>💳 ${s.paid ? `предоплата ${money(s.paid)} получена` : 'оплата на месте'}${s.comment ? `<br>💬 ${esc(s.comment)}` : ''}
             <span class="tg-time">${D.time(new Date())} ✓✓</span></div></div>
             <p class="muted small">В демо сообщение не отправляется — это пример. В рабочей версии бот в Telegram или MAX присылает брони, переносы и отмены вам и администратору.</p></div>`}`;
@@ -1487,6 +1619,7 @@ const Booking = {
       body.innerHTML = (s.step < 5 ? bar : '') + html;
       foot.innerHTML = ft;
       refreshIcons();
+      if (s.step === 2) $('.days .on', body)?.scrollIntoView({ block: 'nearest', inline: 'center' });
       if (s.step === 3) {
         maskPhone($('#bk-phone', body));
         const cb = $('#bk-prepay', body);
@@ -1524,7 +1657,7 @@ const Booking = {
       Store.state.bookings.push(b);
       if (paid) Store.state.payments.push({ id: uid(), bookingId: b.id, clientId: c.id, amount: paid, method: 'online', kind: 'prepay', date: new Date().toISOString() });
       Store.state.my.phone = s.phone;
-      Store.notify(`${oldBooking ? 'Клиент перенёс запись' : 'Новая онлайн-бронь'}: ${c.name}, ${x.name}, ${D.human(start)} в ${D.time(start)}${paid ? `, предоплата ${money(paid)}` : ''}`);
+      Store.notify(`${oldBooking ? 'Гость перенёс запись' : 'Новая онлайн-бронь'}: ${c.name}, ${x.name}, ${D.human(start)} в ${D.time(start)}${paid ? `, предоплата ${money(paid)}` : ''}`);
       Store.save();
       s.paid = (paid || 0) + carried; s.step = 5; s.bookingId = b.id;
       render();
@@ -1615,12 +1748,12 @@ const Stay = {
     const hm = (m) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
     const range = () => (H() ? `${D.short(s.inDay)}, ${hm(s.hStart)}–${hm(s.hStart + s.hours * 60)}, ${s.hours} ч` : `${D.short(s.inDay)} → ${D.short(s.outDay)}, ${nightsWord(nights())}`);
     const modeSwitch = () => (HOURLY ? `<div class="mode-seg" role="tablist"><button type="button" class="${H() ? '' : 'on'}" data-mode="night">${icon('moon')}Посуточно</button><button type="button" class="${H() ? 'on' : ''}" data-mode="hour">${icon('clock')}По часам</button></div>` : '');
-    const startsFor = (day) => { const out = []; for (let m = CFG.business.open * 60; m + s.hours * 60 <= CFG.business.close * 60; m += 60) if (hourOk(s.resourceId, D.at(day, m), s.hours, ign)) out.push(m); return out; };
+    const startsFor = (day) => { const out = [], wh = workHours(day); if (!wh) return out; for (let m = wh.open; m + s.hours * 60 <= wh.close; m += 60) if (hourOk(s.resourceId, D.at(day, m), s.hours, ign)) out.push(m); return out; };
     /* если в выбранный день окон нет — перейти на ближайший день со свободным временем */
     const firstFreeDay = () => { if (!s.resourceId || startsFor(s.inDay).length) return; for (let i = 0; i < 14; i++) { const d = D.add(D.day(), i); if (startsFor(d).length) { s.inDay = d; return; } } };
     /* почасово: полоса из 14 дней, длительность, свободные начала */
     const hourPicker = () => {
-      const r = res(), daysStrip = Array.from({ length: 14 }, (_, i) => D.add(D.day(), i));
+      const r = res(), daysStrip = bookingDays(s.inDay);
       const starts = startsFor(s.inDay);
       return `<div class="days">${daysStrip.map((d) => `<button type="button" class="dayc${sameDay(d, s.inDay) ? ' on' : ''}" data-hd="${D.key(d)}"><small>${sameDay(d, D.day()) ? 'сег' : WD[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join('')}</div>
         <label class="field" style="margin:12px 0 8px"><span>Сколько часов</span><div class="qty"><button type="button" class="icon-btn" data-hh="-1" ${s.hours <= HOUR.min ? 'disabled' : ''}>${icon('minus')}</button><b>${s.hours}</b><button type="button" class="icon-btn" data-hh="1" ${s.hours >= HOUR.max ? 'disabled' : ''}>${icon('plus')}</button><span class="muted small">${money(r.hourPrice)} / час · от ${HOUR.min} ч</span></div></label>
@@ -1666,7 +1799,7 @@ const Stay = {
         const r = res(), n = nights(), mn = s.inDay ? minNights(r, s.inDay, n || 1) : 1;
         const short = n && n < mn;
         html = `${pre.resourceId ? modeSwitch() : ''}<div class="step-title">Шаг 2. Даты · ${esc(r.name)}</div>
-          <p class="muted small" style="margin:0 0 10px">${!s.inDay ? 'Выберите день заезда' : !s.outDay ? 'Теперь — день выезда' : range()} · заезд с ${STAY.in}:00, выезд до ${STAY.out}:00</p>
+          <p class="muted small" style="margin:0 0 10px">${!s.inDay ? 'Выберите день заезда' : !s.outDay ? 'Теперь — день выезда' : range()}${CFG.meta.sample || CFG.niche.checkIn != null ? ` · заезд с ${STAY.in}:00` : ''}${CFG.meta.sample || CFG.niche.checkOut != null ? ` · выезд до ${STAY.out}:00` : ''}</p>
           ${monthGrid()}
           <div class="stay-sum">${n ? `<div class="row"><span>${range()}</span><b>${money(quote().total)}</b></div>
             ${quote().holiday ? '<div class="row muted small"><span>Праздничные ночи по праздничной цене</span></div>' : ''}` : ''}
@@ -1684,7 +1817,8 @@ const Stay = {
           <label class="field"><span>Телефон</span><input class="input" id="bk-phone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(s.phone)}" placeholder="+7 900 000-00-00"></label>
           <label class="field"><span>Комментарий</span><input class="input" id="bk-comment" value="${esc(s.comment)}" placeholder="Например: приедем к 16:00, с собакой"></label>
           ${paidBefore && !admin ? `<p class="muted small">${icon('check')} Предоплата ${money(paidBefore)} уже внесена и переходит на новые даты.</p>` : ''}
-          ${CFG.prepay.enabled && !admin && prepaySum() > 0 ? `<label class="prepay-box"><input type="checkbox" id="bk-prepay" ${s.prepay ? 'checked' : ''}><span><b>${paidBefore ? 'Доплатить' : `Внести предоплату ${CFG.prepay.percent}%`} — ${money(prepaySum())}</b><br><span class="muted small">Даты закрепляются за вами. Бесплатная отмена — за ${CFG.prepay.cancelHours} ч до заезда.</span></span></label>` : ''}
+          ${baseRulesHtml()}
+          ${CFG.prepay.enabled && !admin && prepaySum() > 0 ? `<label class="prepay-box"><input type="checkbox" id="bk-prepay" ${s.prepay ? 'checked' : ''}><span><b>${paidBefore ? 'Доплатить' : `Внести предоплату ${CFG.prepay.percent}%`} — ${money(prepaySum())}</b><br><span class="muted small">Даты закрепляются за вами. Бесплатная отмена — за ${cancellationHours()} ч до заезда.</span></span></label>` : ''}
           ${CFG.niche.deposit && !admin ? `<p class="muted small">${icon('shield')} Залог ${money(CFG.niche.deposit)} — замораживается на карте при заезде и возвращается после выезда, не списывается.</p>` : ''}
           ${admin ? '' : `<label class="check"><input type="checkbox" id="bk-consent" ${s.consent ? 'checked' : ''}><span>Даю <a href="#" data-doc="consent">согласие на обработку персональных данных</a> в соответствии с <a href="#" data-doc="policy">политикой</a> (обязательно)</span></label>`}
           <div class="err" id="bk-err"></div>`;
@@ -1708,6 +1842,7 @@ const Stay = {
       body.innerHTML = (s.step < 5 ? bar : '') + html;
       foot.innerHTML = ft;
       refreshIcons();
+      if (s.step === 2 && H()) $('.days .on', body)?.scrollIntoView({ block: 'nearest', inline: 'center' });
       if (s.step === 3) {
         maskPhone($('#bk-phone', body));
         const cb = $('#bk-prepay', body);
@@ -1734,11 +1869,11 @@ const Stay = {
       if (H() ? !hourOk(r.id, hStartDate(), s.hours, ign) : !stayOk(r.id, s.inDay, n, ign)) { toast(H() ? 'Это время уже заняли — выберите другое' : 'Эти даты уже заняли — выберите другие', 'warn'); s.step = 2; s.outDay = null; s.hStart = null; return render(); }
       const c = Store.upsertClient({ name: s.name, phone: fmtPhone(s.phone), source: admin ? 'phone' : 'site' });
       const b = { id: uid(), clientId: c.id, serviceId: CFG.services[0].id, resourceId: r.id, start: (H() ? hStartDate() : stayStart(s.inDay)).toISOString(), duration: H() ? s.hours * 60 : stayMinutes(n), ...(H() ? { hours: s.hours, serviceId: 'hours' } : { nights: n }), guests: s.guests, status: 'booked', price: total(), extras: extrasList().map((e) => ({ id: e.id, name: e.name, price: e.price })), prepaid: paid || 0, source: admin ? 'phone' : 'site', createdAt: new Date().toISOString(), note: s.comment, fresh: true };
-      if (old) { old.status = 'cancelled'; b.prepaid = (old.prepaid || 0) + (paid || 0); b.source = old.source; Store.state.payments.filter((p) => p.bookingId === old.id).forEach((p) => { p.bookingId = b.id; }); }
+      if (old) { old.status = 'cancelled'; old.movedTo = b.id; b.prepaid = (old.prepaid || 0) + (paid || 0); b.source = old.source; Store.state.payments.filter((p) => p.bookingId === old.id).forEach((p) => { p.bookingId = b.id; }); }
       Store.state.bookings.push(b);
       if (paid) Store.state.payments.push({ id: uid(), bookingId: b.id, clientId: c.id, amount: paid, method: 'online', kind: 'prepay', date: new Date().toISOString() });
       if (!admin) Store.state.my.phone = s.phone;
-      Store.notify(`${old ? 'Бронь перенесена' : admin ? 'Бронь по телефону' : 'Новая онлайн-бронь'}: ${c.name}, ${r.name}, ${range()}${paid ? `, предоплата ${money(paid)}` : ''}`);
+      Store.notify(`${old ? (admin ? 'Бронь перенесена' : 'Гость перенёс запись') : admin ? 'Бронь по телефону' : 'Новая онлайн-бронь'}: ${c.name}, ${r.name}, ${range()}${paid ? `, предоплата ${money(paid)}` : ''}`);
       Store.save();
       if (pre.leadId) { const l = Store.state.leads.find((x) => x.id === pre.leadId); if (l) { Object.assign(l, { stage: 'booked', bookingId: b.id, clientId: c.id }); Store.save(false); } }
       if (admin) { closeFn(); toast(old ? 'Бронь перенесена' : 'Бронь добавлена'); return; }
@@ -1837,49 +1972,147 @@ function loadScript(src) {
 
 /* ---------- Мои записи ---------- */
 const MyBookings = {
-  open() {
-    const render = (modal) => {
-      const phone = Store.state.my.phone;
-      const c = phone ? Store.clientByPhone(phone) : null;
-      const list = c ? Store.state.bookings.filter((b) => b.clientId === c.id && b.status === 'booked' && new Date(b.start) > new Date()).sort((a, b) => a.start.localeCompare(b.start)) : [];
-      $('.modal-body', modal).innerHTML = !phone ? `<p class="muted">Введите телефон, на который делали бронь.</p>
-        <label class="field"><span>Телефон</span><input class="input" id="my-phone" type="tel" placeholder="+7 900 000-00-00"></label>
-        <button class="btn btn-primary btn-block" id="my-find">Показать мои записи</button>`
-        : `<div class="muted small" style="margin-bottom:10px">${esc(c ? c.name : '')} · ${esc(fmtPhone(phone))} <a href="#" id="my-other">другой номер</a></div>
-        ${list.length ? list.map((b) => { const x = Store.service(b.serviceId); const late = new Date(b.start) - Date.now() < CFG.prepay.cancelHours * 36e5; return `<div class="card" style="margin-bottom:10px;padding:16px">
-          <div style="display:flex;justify-content:space-between;gap:10px"><div><b>${esc(x?.name || 'Услуга')}</b><div class="muted small">${esc(Store.resource(b.resourceId)?.name || '')}</div></div><span class="badge badge-accent">${D.human(b.start)}, ${D.time(b.start)}</span></div>
-          ${b.prepaid ? `<div class="small" style="margin-top:8px">Предоплата <b>${money(b.prepaid)}</b> внесена</div>` : ''}
-          <div style="display:flex;gap:8px;margin-top:12px">${late ? '' : `<button class="btn btn-ghost btn-sm" data-move="${b.id}">Перенести</button>`}<button class="btn btn-ghost btn-sm" data-cancel="${b.id}" data-late="${late ? 1 : ''}">Отменить</button></div></div>`; }).join('')
-          : `<div class="empty">${icon('calendar')}Активных записей нет</div>`}
-        <button class="btn btn-soft btn-block" data-again>Записаться ещё раз</button>`;
-      refreshIcons();
-      const ph = $('#my-phone', modal);
-      if (ph) { maskPhone(ph); $('#my-find', modal).onclick = () => { if (!validPhone(ph.value)) return ph.classList.add('invalid'); Store.state.my.phone = ph.value; Store.save(false); render(modal); }; }
+  open() { Router.go('#/my'); },
+  end(b) { return new Date(new Date(b.start).getTime() + b.duration * 6e4); },
+  late(b) { return new Date(b.start) - Date.now() < cancellationHours() * 36e5; },
+  groups(c) {
+    const list = c ? Store.state.bookings.filter((b) => b.clientId === c.id) : [];
+    return {
+      upcoming: list.filter((b) => b.status === 'booked' && new Date(b.start) > Date.now()).sort((a, b) => new Date(a.start) - new Date(b.start)),
+      past: list.filter((b) => b.status === 'cancelled' || (['came', 'noshow'].includes(b.status) && this.end(b) <= Date.now()))
+        .sort((a, b) => new Date(b.start) - new Date(a.start)).slice(0, 5),
     };
-    openModal({
-      title: 'Мои записи', size: 'md',
-      onMount: (modal, close) => {
-        render(modal);
-        modal.addEventListener('click', (e) => {
-          const t = e.target.closest('button,a');
-          if (!t) return;
-          if (t.id === 'my-other') { e.preventDefault(); Store.state.my.phone = ''; render(modal); }
-          if (t.dataset.cancel) {
-            const b = Store.state.bookings.find((x) => x.id === t.dataset.cancel);
-            if (!confirm(t.dataset.late ? `До визита меньше ${CFG.prepay.cancelHours} ч — предоплата не возвращается. Отменить?` : 'Отменить запись? Предоплата вернётся на карту.')) return;
-            b.status = 'cancelled';
-            if (b.prepaid && !t.dataset.late) {
-              Store.state.payments.push({ id: uid(), bookingId: b.id, clientId: b.clientId, amount: -b.prepaid, method: 'online', kind: 'refund', date: new Date().toISOString() });
-              b.prepaid = 0;
-            }
-            Store.notify(`Клиент отменил запись: ${Store.client(b.clientId)?.name}, ${D.human(b.start)} в ${D.time(b.start)}`, 'cancel');
-            Store.save(); toast('Запись отменена'); render(modal);
-          }
-          if (t.dataset.move) { const b = Store.state.bookings.find((x) => x.id === t.dataset.move); if (!Store.service(b.serviceId)) return toast('Эта услуга больше не оказывается', 'warn'); close(); Booking.open({ serviceId: b.serviceId, resourceId: b.resourceId, replaces: b.id }); }
-          if (t.hasAttribute('data-again')) { close(); Booking.open({}); }
-        });
-      },
+  },
+  serviceName(b) { return Store.service(b.serviceId)?.name || (b.hours ? 'Почасовая аренда' : b.nights ? 'Проживание' : 'Услуга'); },
+  when(b) {
+    if (DATES && !b.hours) {
+      const nights = b.nights || Math.round((b.duration + (STAY.in - STAY.out) * 60) / 1440);
+      return `Заезд ${D.short(b.start)} ${D.time(b.start)} → выезд ${D.short(this.end(b))} ${D.time(this.end(b))} · ${nights} ${plural(nights, 'ночь', 'ночи', 'ночей')}`;
+    }
+    return `${D.human(b.start)}, ${D.time(b.start)}–${D.time(this.end(b))}`;
+  },
+  channels() {
+    return [['Telegram', B.telegram], ['MAX', B.max]].filter(([, url]) =>
+      messengerHref(url) && !/(?:^|[/.])(?:example|placeholder|test|demo|sample)(?:[/?#._-]|$)|заглуш|уточн/i.test(url));
+  },
+  rulesNote() { return baseRulesNote() ? 'Правила переноса и отмены — базовые, настроим под ваши' : ''; },
+  calendarData(b) {
+    return {
+      summary: `${CFG.brand.name} — ${this.serviceName(b)}`,
+      location: B.address?.trim() || '',
+      description: [guestResourceName(Store.resource(b.resourceId)), this.when(b), B.phone ? `Телефон: ${B.phone}` : ''].filter(Boolean).join('\n'),
+      start: new Date(b.start), end: this.end(b),
+    };
+  },
+  googleUrl(b) {
+    const data = this.calendarData(b);
+    // в UTC: событие встанет на то же время, что гость видит на сайте, в любом часовом поясе
+    const stamp = (date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+      action: 'TEMPLATE', text: data.summary, dates: `${stamp(data.start)}/${stamp(data.end)}`,
+      details: data.description, location: data.location,
     });
+  },
+  ics(b) {
+    const data = this.calendarData(b);
+    const encoder = new TextEncoder();
+    const escape = (value) => String(value).replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+    const stamp = (date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    // RFC 5545: строки не длиннее 75 октетов, продолжение начинается с пробела.
+    const fold = (line) => {
+      let out = '', size = 0;
+      for (const char of line) {
+        const bytes = encoder.encode(char).length;
+        if (size + bytes > 75) { out += '\r\n '; size = 1; }
+        out += char; size += bytes;
+      }
+      return out;
+    };
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Demo//Guest bookings//RU', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+      `UID:${escape(CFG.meta.slug + '-' + b.id)}@demo`, `DTSTAMP:${stamp(new Date())}`,
+      `DTSTART:${stamp(data.start)}`, `DTEND:${stamp(data.end)}`, `SUMMARY:${escape(data.summary)}`,
+      `LOCATION:${escape(data.location)}`, `DESCRIPTION:${escape(data.description)}`, 'END:VEVENT', 'END:VCALENDAR']
+      .map(fold).join('\r\n') + '\r\n';
+  },
+  download(b) {
+    const url = URL.createObjectURL(new Blob([this.ics(b)], { type: 'text/calendar;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url; link.download = `booking-${b.id}.ics`;
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  },
+  card(b, upcoming) {
+    const late = this.late(b), id = esc(b.id);
+    const status = { came: 'Пришёл', noshow: 'Не пришёл', cancelled: 'Отменена' };
+    return `<article class="card">
+      <div class="guest-row"><div><b>${esc(this.serviceName(b))}</b><div class="muted small">${esc(guestResourceName(Store.resource(b.resourceId)))}</div></div>
+        <span class="badge ${upcoming ? 'badge-accent' : ''}">${upcoming ? 'Подтверждена' : status[b.status]}</span></div>
+      <div>${esc(this.when(b))}</div>
+      ${b.prepaid ? `<div class="small">Предоплата <b>${money(b.prepaid)}</b> внесена</div>` : ''}
+      ${upcoming ? `<div class="guest-actions">${late ? '' : `<button class="btn btn-ghost btn-sm" data-move="${id}">Перенести</button>`}
+        <button class="btn btn-ghost btn-sm" data-cancel="${id}">Отменить</button></div>
+        <div class="muted small">${late ? `До начала меньше ${cancellationHours()} ч: перенос недоступен, при отмене предоплата не возвращается.` : `Бесплатный перенос и отмена — за ${cancellationHours()} ч до начала.`}</div>
+        ${this.rulesNote() ? `<p class="muted small">${this.rulesNote()}</p>` : ''}
+        <div class="small muted">Добавить в календарь</div><div class="guest-actions">
+          <a class="btn btn-ghost btn-sm" href="${esc(this.googleUrl(b))}" target="_blank" rel="noopener">Google Календарь</a>
+          <button class="btn btn-ghost btn-sm" data-ics="${id}">Файл .ics (iPhone, Outlook)</button></div>
+        ${this.channels().length ? `<div class="guest-actions">${this.channels().map(([name]) => `<button class="btn btn-soft btn-sm" data-remind="${name}">Напоминание в ${name}</button>`).join('')}</div>` : ''}` : ''}
+      </article>`;
+  },
+  render(root) {
+    const phone = Store.state.my.phone, c = phone ? Store.clientByPhone(phone) : null;
+    const { upcoming, past } = this.groups(c);
+    root.innerHTML = `<header class="site-head guest-head"><div class="wrap">
+      <a class="logo" href="#/">${brandLogo()}</a><a class="btn btn-ghost btn-sm" href="#/">На сайт</a></div></header>
+      <main class="wrap guest-page"><h1>Кабинет гостя</h1>
+      ${!phone ? `<form class="card" id="my-login"><p class="muted">Введите телефон, на который делали бронь.</p>
+        <label class="field"><span>Телефон</span><input class="input" id="my-phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00">
+          <small class="muted">В демо вход только по номеру. В рабочей версии — с кодом подтверждения в SMS, Telegram или MAX</small></label>
+        <button class="btn btn-primary btn-block" id="my-find" type="submit">Показать мои записи</button></form>`
+      : `<div class="muted small">${esc(c?.name || '')} · ${esc(fmtPhone(phone))} <a href="#/my" id="my-other">другой номер</a></div>
+        <section class="guest-list"><h2>Ближайшие</h2>${upcoming.length ? upcoming.map((b) => this.card(b, true)).join('') : `<div class="empty">${icon('calendar')}Активных записей нет</div>`}</section>
+        <section class="guest-list"><h2>Прошедшие</h2>${past.length ? past.map((b) => this.card(b, false)).join('') : '<div class="empty">Прошедших записей нет</div>'}</section>
+        <button class="btn btn-soft btn-block" data-again>Записаться ещё раз</button>`}</main>
+      <footer class="site-foot"><div class="wrap"><div class="foot-links"><a href="#/">На сайт</a><a href="#/my">Мои записи</a></div>
+        <div>© ${new Date().getFullYear()} ${esc(CFG.brand.name)}</div></div></footer>`;
+    refreshIcons();
+    const ph = $('#my-phone', root);
+    if (ph) {
+      maskPhone(ph);
+      $('#my-login', root).onsubmit = (e) => {
+        e.preventDefault();
+        if (!validPhone(ph.value)) return ph.classList.add('invalid');
+        Store.state.my.phone = ph.value; Store.save(false); this.render(root);
+      };
+    }
+    root.onclick = (e) => {
+      const t = e.target.closest('button,a');
+      if (!t) return;
+      if (t.id === 'my-other') { e.preventDefault(); Store.state.my.phone = ''; Store.save(false); return this.render(root); }
+      if (t.hasAttribute('data-again')) return Booking.open({});
+      if (t.dataset.remind && this.channels().some(([name]) => name === t.dataset.remind)) return toast('В рабочей версии бот пришлёт напоминание за день и за 2 часа');
+      const b = this.groups(Store.clientByPhone(Store.state.my.phone)).upcoming.find((b) => b.id === (t.dataset.cancel || t.dataset.move || t.dataset.ics));
+      if (!b) return;
+      if (t.dataset.ics) return this.download(b);
+      if (t.dataset.move) {
+        if (this.late(b)) return toast('Срок бесплатного переноса уже прошёл', 'warn');
+        if (!DATES && !Store.service(b.serviceId)) return toast('Эта услуга больше не оказывается', 'warn');
+        return Booking.open({ serviceId: b.serviceId, resourceId: b.resourceId, replaces: b.id, mode: b.hours ? 'hour' : 'night' });
+      }
+      if (t.dataset.cancel) {
+        const late = this.late(b);
+        if (!confirm((this.rulesNote() ? this.rulesNote() + '.\n' : '') + (late
+          ? `До начала меньше ${cancellationHours()} ч — предоплата не возвращается. Отменить?`
+          : `Отменить запись?${b.prepaid ? ' Предоплата вернётся на карту.' : ''}`))) return;
+        b.status = 'cancelled';
+        if (b.prepaid && !late) {
+          Store.state.payments.push({ id: uid(), bookingId: b.id, clientId: b.clientId, amount: -b.prepaid, method: 'online', kind: 'refund', date: new Date().toISOString() });
+          b.prepaid = 0;
+        }
+        Store.notify(`Клиент отменил запись: ${Store.client(b.clientId)?.name}, ${this.when(b)}`, 'cancel');
+        Store.save(); toast('Запись отменена'); this.render(root);
+      }
+    };
   },
 };
 
@@ -1890,7 +2123,7 @@ const Legal = {
     const docs = {
       policy: ['Политика обработки персональных данных', `<p>Оператор — ${esc(op)}.</p><p><b>Какие данные:</b> имя, телефон, e-mail (если указан), история записей и оплат.</p><p><b>Зачем:</b> запись на услуги, напоминания о визите, исполнение договора, учёт оплат.</p><p><b>Где хранятся:</b> на серверах в Российской Федерации (152-ФЗ). Данные не передаются третьим лицам, кроме платёжного сервиса для проведения оплаты.</p><p><b>Сколько:</b> до отзыва согласия или 3 года с последнего визита.</p><p><b>Ваши права:</b> узнать, какие данные хранятся, исправить их или удалить — по телефону ${esc(B.phone)}.</p><p class="muted small">Демо: в этой версии данные хранятся только в вашем браузере и никуда не отправляются.</p>`],
       consent: ['Согласие на обработку персональных данных', `<p>Я даю согласие ${esc(op)} на обработку моих персональных данных (имя, телефон, e-mail) для записи на услуги, напоминаний о визите и учёта оплат.</p><p>Согласие оформлено отдельно от других документов (ч. 1 ст. 9 152-ФЗ в редакции с 01.09.2025), действует до его отзыва и может быть отозвано в любой момент.</p><p>Согласие на получение рекламы и новостей — отдельное и необязательное.</p>`],
-      offer: ['Правила бронирования и отмены', `<p>Бронь подтверждается сразу после оформления. ${CFG.prepay.enabled ? `Для закрепления времени вносится предоплата ${CFG.prepay.percent}% от стоимости.` : ''}</p><p>Бесплатная отмена или перенос — не позднее чем за ${CFG.prepay.cancelHours} ч до начала. При более поздней отмене предоплата не возвращается.</p><p>Опоздание сокращает время сеанса.</p>`],
+      offer: ['Правила бронирования и отмены', `${baseRulesHtml()}<p>Бронь подтверждается сразу после оформления. ${CFG.prepay.enabled ? `Для закрепления времени вносится предоплата ${CFG.prepay.percent}% от стоимости.` : ''}</p><p>Бесплатная отмена или перенос — не позднее чем за ${cancellationHours()} ч до начала. При более поздней отмене предоплата не возвращается.</p><p>Опоздание сокращает время сеанса.</p>`],
     };
     const [title, body] = docs[kind];
     openModal({ title, body, size: 'lg' });
@@ -1920,6 +2153,17 @@ const badge = (txt, kind = '') => `<span class="badge ${kind ? 'badge-' + kind :
 const statusBadge = (s) => badge(STATUS[s][0], STATUS[s][1]);
 const sum = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
 const waLink = (phone, text) => `https://wa.me/${normPhone(phone)}?text=${encodeURIComponent(text)}`;
+const isDemoContact = (person) => !!person && (person.demo === true || /^[cl]\d+$/.test(person.id || '') || /^7900000\d{4}$/.test(normPhone(person.phone)));
+const contactAttrs = (person, channel, text = '') => isDemoContact(person)
+  ? `href="#" data-demo-contact="${esc(channel)}"`
+  : channel === 'call' ? `href="tel:${esc(normPhone(person?.phone))}"`
+  : `target="_blank" rel="noopener" href="${esc(channel === 'Telegram' ? 'https://t.me/+' + normPhone(person?.phone) : waLink(person?.phone, text))}"`;
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('[data-demo-contact]');
+  if (!link) return;
+  e.preventDefault(); e.stopPropagation();
+  toast(`Это демо-клиент — в рабочей версии здесь откроется ${link.dataset.demoContact === 'call' ? 'звонок' : link.dataset.demoContact}`);
+}, true);
 function ago(iso) {
   const m = Math.round((Date.now() - new Date(iso)) / 6e4);
   if (m < 1) return 'только что';
@@ -1928,6 +2172,13 @@ function ago(iso) {
   return D.short(iso);
 }
 const sameDay = (iso, day) => D.key(iso) === D.key(day);
+
+function missingDataBlock() {
+  const missing = CFG.meta.missing || [];
+  return missing.length ? `<div class="box"><div class="box-head"><h3>Что подставим из ваших данных</h3></div><div class="box-body">
+    ${missing.map((item) => `<div class="list-row"><div class="grow"><div class="t1">${esc(item.label)}</div><div class="t2">${esc(item.why)}</div></div></div>`).join('')}
+    <p class="muted small">Пришлите — заменим за день</p></div></div>` : '';
+}
 
 /* Индекс по клиентам: визиты, деньги, последняя и следующая запись. */
 const Idx = {
@@ -2057,11 +2308,12 @@ const Views = {
         <div class="box"><div class="box-head"><h3>${icon('list')}Расписание на сегодня</h3><span class="muted small">${todays.length} ${plural(todays.length, 'запись', 'записи', 'записей')}</span></div>
           <div class="box-body">${todays.length ? todays.map((b) => bookingRow(b)).join('') : `<div class="empty">${icon('coffee')}Сегодня записей нет</div>`}</div></div>
         <div class="cols" style="align-content:start">
+          ${missingDataBlock()}
           ${st.notifications.length ? `<div class="box"><div class="box-head"><h3>${icon('bell')}Что нового</h3><button class="btn btn-ghost btn-sm" data-bell>Все</button></div><div class="box-body">
             ${st.notifications.slice(0, 4).map((n) => `<div class="list-row" style="cursor:default"><span class="dot" style="background:${n.read ? 'var(--line-strong)' : 'var(--accent)'}"></span><div class="grow"><div class="t1" style="white-space:normal">${esc(n.text)}</div><div class="t2">${ago(n.at)}</div></div></div>`).join('')}</div></div>` : ''}
           <div class="box"><div class="box-head"><h3>${icon('heart-handshake')}Кому пора написать</h3><span class="muted small">давно не были</span></div><div class="box-body">
             ${comeback.length ? comeback.map(({ c, i }) => `<div class="list-row" data-client="${c.id}"><span class="avatar">${initials(c.name)}</span><div class="grow"><div class="t1">${esc(c.name)}</div><div class="t2">${i.visits} ${plural(i.visits, 'визит', 'визита', 'визитов')} · последний ${D.human(i.last)}</div></div>
-              <a class="btn btn-soft btn-sm" target="_blank" rel="noopener" href="${waLink(c.phone, `${c.name.split(' ')[0]}, здравствуйте! Давно вас не видели в «${CFG.brand.name}». Есть свободное время на выходных — забронировать для вас?`)}" onclick="event.stopPropagation()">${icon('message-circle')}Написать</a></div>`).join('') : `<div class="empty">Все постоянные клиенты уже записаны</div>`}
+              <a class="btn btn-soft btn-sm" ${contactAttrs(c, 'WhatsApp', `${c.name.split(' ')[0]}, здравствуйте! Давно вас не видели в «${CFG.brand.name}». Есть свободное время на выходных — забронировать для вас?`)} onclick="event.stopPropagation()">${icon('message-circle')}Написать</a></div>`).join('') : `<div class="empty">Все постоянные клиенты уже записаны</div>`}
           </div></div>
           ${review ? `<div class="box"><div class="box-head"><h3>${icon('star')}Новый отзыв в 2ГИС</h3><span class="stars">${stars(review.rating)}</span></div><div class="box-body">
             <p style="margin:6px 0 10px;font-size:14px"><b>${esc(review.name)}:</b> ${esc(review.text)}</p>
@@ -2384,8 +2636,8 @@ const BookingCard = {
         ${b.status === 'booked' ? `<div class="grid grid-2"><button class="btn btn-soft" data-st="came">${icon('check')}${DATES ? 'Заехал' : 'Пришёл'}</button><button class="btn btn-ghost" data-st="noshow">${icon('user-x')}${DATES ? 'Не заехал' : 'Не пришёл'}</button></div>` : ''}
         ${b.status !== 'cancelled' && left > 0 ? `<div><div class="step-title">Принять оплату · ${money(left)}</div><div class="grid grid-3" style="grid-template-columns:repeat(3,1fr)">${['card', 'sbp', 'cash'].map((m) => `<button class="btn btn-ghost btn-sm" data-pay="${m}">${METHOD[m]}</button>`).join('')}</div></div>` : ''}
         <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <a class="btn btn-ghost btn-sm" href="tel:${esc(normPhone(c?.phone))}">${icon('phone')}Позвонить</a>
-          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="${waLink(c?.phone, `${(c?.name || '').split(' ')[0]}, здравствуйте! Напоминаем о записи в «${CFG.brand.name}»: ${D.human(b.start)} в ${D.time(b.start)}, ${s?.name}.`)}">${icon('message-circle')}Напомнить в WhatsApp</a>
+          <a class="btn btn-ghost btn-sm" ${contactAttrs(c, 'call')}>${icon('phone')}Позвонить</a>
+          <a class="btn btn-ghost btn-sm" ${contactAttrs(c, 'WhatsApp', `${(c?.name || '').split(' ')[0]}, здравствуйте! Напоминаем о записи в «${CFG.brand.name}»: ${D.human(b.start)} в ${D.time(b.start)}, ${s?.name}.`)}>${icon('message-circle')}Напомнить в WhatsApp</a>
           <button class="btn btn-ghost btn-sm" data-client="${c?.id}">${icon('user')}Карточка клиента</button>
           ${b.status === 'booked' ? `<button class="btn btn-ghost btn-sm" data-move>${icon('calendar-clock')}Перенести</button><button class="btn btn-ghost btn-sm" data-st="cancelled" style="color:var(--bad)">${icon('x')}Отменить</button>` : ''}
         </div>
@@ -2423,8 +2675,8 @@ const ClientCard = {
       <div class="drawer-body">
         <div class="mini-stats"><div><b>${i.visits}</b><span>${plural(i.visits, 'визит', 'визита', 'визитов')}</span></div><div><b>${money(i.spent)}</b><span>оплатил</span></div><div><b>${i.visits ? money(i.spent / i.visits) : '—'}</b><span>средний чек</span></div></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn btn-primary btn-sm" data-book>${icon('calendar-plus')}Записать</button>
-          <a class="btn btn-ghost btn-sm" href="tel:${esc(normPhone(c.phone))}">${icon('phone')}Позвонить</a>
-          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="${waLink(c.phone, `${c.name.split(' ')[0]}, здравствуйте!`)}">${icon('message-circle')}WhatsApp</a></div>
+          <a class="btn btn-ghost btn-sm" ${contactAttrs(c, 'call')}>${icon('phone')}Позвонить</a>
+          <a class="btn btn-ghost btn-sm" ${contactAttrs(c, 'WhatsApp', `${c.name.split(' ')[0]}, здравствуйте!`)}>${icon('message-circle')}WhatsApp</a></div>
         <div class="kv"><span>Откуда</span><b>${esc(SRC[c.source] || c.source || '—')}</b><span>В базе с</span><b>${D.short(c.createdAt)} ${new Date(c.createdAt).getFullYear()}</b>
           <span>Последний визит</span><b>${i.last ? D.human(i.last) : '—'}</b><span>Следующая запись</span><b>${i.next ? `${D.human(i.next.start)}, ${D.time(i.next.start)}` : '—'}</b>
           ${c.email ? `<span>E-mail</span><b>${esc(c.email)}</b>` : ''}${(c.tags || []).length ? `<span>Метки</span><b>${c.tags.map((t) => badge(t)).join(' ')}</b>` : ''}</div>
@@ -2452,8 +2704,8 @@ const LeadCard = {
         <div class="card" style="padding:14px;background:#f6f7f9;border:0"><div class="muted small">${ago(l.createdAt)}</div>${esc(l.text)}</div>
         <div><div class="step-title">Этап</div><div class="chips" style="margin:0">${CFG.pipeline.map((p) => `<button class="chip ${l.stage === p.id ? 'on' : ''}" data-stage="${p.id}"><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</button>`).join('')}</div></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn btn-primary btn-sm" data-book>${icon('calendar-plus')}Записать</button>
-          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="${waLink(l.phone, `${l.name.split(' ')[0]}, здравствуйте! Это «${CFG.brand.name}», отвечаем на вашу заявку.`)}">${icon('message-circle')}Ответить в WhatsApp</a>
-          <a class="btn btn-ghost btn-sm" href="tel:${esc(normPhone(l.phone))}">${icon('phone')}Позвонить</a></div>
+          <a class="btn btn-ghost btn-sm" ${contactAttrs(l, 'WhatsApp', `${l.name.split(' ')[0]}, здравствуйте! Это «${CFG.brand.name}», отвечаем на вашу заявку.`)}>${icon('message-circle')}Ответить в WhatsApp</a>
+          <a class="btn btn-ghost btn-sm" ${contactAttrs(l, 'call')}>${icon('phone')}Позвонить</a></div>
       </div>`, (d, close) => {
       d.addEventListener('click', (e) => {
         const st = e.target.closest('[data-stage]');
@@ -2658,7 +2910,7 @@ const STAY_GUESS = [
   ['object', /^(?!.*(брон|№|тел)).*(объект|домик|дом$|квартир|номер|коттедж|шале|апартамент|помещени|room|unit|property|apartment|house|listing)/],
   ['name', /(гость|гостя|фио|ф\.и\.о|имя|клиент|арендатор|жилец|заказчик|name|guest)/],
 ];
-const isDemoBooking = (b) => /^b\d+$/.test(b.id);
+const isDemoBooking = (b) => Seed.isDemoBooking(b) && !Seed.protectedBooking(b, Store.state);
 
 /* Дата из таблицы: dd.mm.yyyy, yyyy-mm-dd или серийный номер Excel. Возвращает полночь местного дня или null. */
 function parseStayDay(v) {
@@ -2920,20 +3172,24 @@ const Importer = {
       const nights = Math.round((outDay - inDay) / 864e5);
       if (nights < 1 || nights > 365) { out.bad++; if (out.notes.length < 5) out.notes.push(`строка ${line}: выезд не позже заезда`); return; }
       const objText = txt(r, 'object');
-      let res = matchResource(objText), guessed = false;
-      if (!res) { res = CFG.resources[0]; guessed = !(CFG.resources.length === 1 && !objText); }
-      const start = stayStart(inDay), end = new Date(start.getTime() + stayMinutes(nights) * 6e4);
-      /* то же, что stayOk, но без отсечки прошлых дат: старые брони тоже переносим */
-      const clash = Store.state.bookings.filter((b) => b.resourceId === res.id && b.status !== 'cancelled' && new Date(b.start) < end && new Date(new Date(b.start).getTime() + b.duration * 6e4) > start);
+      const res = matchResource(objText);
+      if (!res) {
+        out.unmatchedCount++;
+        out.unmatched.push(`строка ${line}: ${objText || 'название объекта не указано'}`);
+        return;
+      }
+      const start = stayStart(inDay), duration = stayMinutes(nights);
+      /* Общая занятость с уборкой, без запрета исторических дат. */
+      const clash = bookingClashes(res.id, start, duration);
       const demoOnly = replaceDemo && clash.every(isDemoBooking);
-      if ((clash.length && !demoOnly) || accepted.some((a) => a.rid === res.id && a.start < end && a.end > start)) { out.overlap++; if (out.notes.length < 5) out.notes.push(`строка ${line}: ${res.name} уже занят на эти даты`); return; }
+      const remaining = Store.state.bookings.filter((b) => !(demoOnly && clash.includes(b)));
+      if (!bookingFree(res.id, start, duration, null, [...remaining, ...accepted])) { out.overlap++; if (out.notes.length < 5) out.notes.push(`строка ${line}: ${res.name} уже занят на эти даты с учётом уборки`); return; }
       clash.forEach((b) => dropDemo.add(b.id));
-      if (guessed) { out.unmatchedCount++; if (objText && !out.unmatched.includes(objText) && out.unmatched.length < 4) out.unmatched.push(objText); }
-      accepted.push({ rid: res.id, start, end });
+      accepted.push({ resourceId: res.id, start, duration, status: 'booked' });
       /* суммы в таблице нет — считаем по тарифу объекта (будни, выходные, праздники) */
       const price = parseMoney(txt(r, 'price')) || stayQuote(res, inDay, nights).total, phone = txt(r, 'phone');
       items.push({
-        res, guessed, inDay, outDay, nights, start,
+        res, inDay, outDay, nights, start,
         status: outDay < today ? 'came' : 'booked',
         name: txt(r, 'name').replace(/\s+/g, ' '), phone: validPhone(phone) ? fmtPhone(phone) : '',
         price, prepaid: parseMoney(txt(r, 'paid')), guests: Math.min(99, parseInt(txt(r, 'guests'), 10) || 0), note: txt(r, 'notes'),
@@ -2946,12 +3202,11 @@ const Importer = {
 
   stayStep3(steps) {
     const s = this.st, r = this.stayPlan(), n = r.items.length;
-    const first = CFG.resources[0].name;
     return `${steps}<div class="step-title">3. Проверка</div>
       <div class="mini-stats" style="margin-bottom:14px"><div><b class="up">${n}</b><span>${plural(n, 'бронь', 'брони', 'броней')} к переносу</span></div><div><b class="${r.overlap ? 'down' : ''}">${r.overlap}</b><span>пропустим: даты заняты</span></div><div><b class="${r.bad ? 'down' : ''}">${r.bad}</b><span>без понятных дат</span></div></div>
-      ${r.unmatchedCount ? `<div class="hint" style="margin-bottom:12px">${icon('triangle-alert')} Объект не узнали в строках: <b>${r.unmatchedCount}</b>${r.unmatched.length ? ` (${r.unmatched.map((x) => '«' + esc(x) + '»').join(', ')})` : ''} — поставим на «${esc(first)}». Названия в таблице лучше привести к тем, что в кабинете.</div>` : ''}
+      ${r.unmatchedCount ? `<div class="hint" style="margin-bottom:12px">${icon('triangle-alert')} Пропустим строки с нераспознанным объектом: <b>${r.unmatchedCount}</b> (${r.unmatched.map(esc).join('; ')}). Укажите названия объектов из кабинета и повторите импорт.</div>` : ''}
       <div class="table-wrap" style="border:1px solid var(--line);border-radius:12px"><table class="t"><thead><tr><th>${esc(CFG.niche.resource.one)}</th><th>Гость</th><th>Даты</th><th class="num">Ночей</th><th class="num">Сумма</th></tr></thead><tbody>
-        ${r.items.slice(0, 8).map((x) => `<tr><td>${esc(x.res.name)}${x.guessed ? ' ' + badge('?', 'warn') : ''}</td><td>${esc(x.name || 'Гость')}</td><td>${D.short(x.inDay)} → ${D.short(x.outDay)}</td><td class="num">${x.nights}</td><td class="num">${x.price ? money(x.price) : ''}</td></tr>`).join('')}
+        ${r.items.slice(0, 8).map((x) => `<tr><td>${esc(x.res.name)}</td><td>${esc(x.name || 'Гость')}</td><td>${D.short(x.inDay)} → ${D.short(x.outDay)}</td><td class="num">${x.nights}</td><td class="num">${x.price ? money(x.price) : ''}</td></tr>`).join('')}
       </tbody></table></div>
       ${n > 8 ? `<p class="muted small">…и ещё ${n - 8}</p>` : ''}
       ${r.notes.length ? `<p class="small muted" style="margin-top:10px">${r.notes.map(esc).join('<br>')}${r.overlap + r.bad > r.notes.length ? '<br>…' : ''}</p>` : ''}
@@ -2986,7 +3241,7 @@ const Importer = {
       }
     }
     const first = r.items.map((x) => x.inDay).filter((d) => d >= D.day()).sort((a, b) => a - b)[0];
-    s.result = { n: r.items.length, overlap: r.overlap, bad: r.bad, clients, prepaid, revenue, replaced: r.replaced, unmatched: r.unmatchedCount, first: first || null };
+    s.result = { n: r.items.length, overlap: r.overlap, bad: r.bad, clients, prepaid, revenue, replaced: r.replaced, unmatched: r.unmatchedCount, unmatchedRows: r.unmatched, first: first || null };
     s.step = 4;
     Store.notify(`Перенесено броней из таблицы: ${r.items.length}`, 'import');
     Store.save();
@@ -3000,13 +3255,13 @@ const Importer = {
     const far = x.first && x.first > D.add(D.day(), 6);
     const href = far ? `#/admin/calendar?d=${D.key(D.add(x.first, -1))}` : '#/admin/calendar';
     return `${steps}<div class="step-title">Готово</div>
-      <div class="mini-stats" style="margin-bottom:14px"><div><b class="up">${x.n}</b><span>${plural(x.n, 'бронь', 'брони', 'броней')} перенесено</span></div><div><b>${x.clients}</b><span>новых гостей в базе</span></div><div><b class="${x.overlap + x.bad ? 'down' : ''}">${x.overlap + x.bad}</b><span>пропущено</span></div></div>
+      <div class="mini-stats" style="margin-bottom:14px"><div><b class="up">${x.n}</b><span>${plural(x.n, 'бронь', 'брони', 'броней')} перенесено</span></div><div><b>${x.clients}</b><span>новых гостей в базе</span></div><div><b class="${x.overlap + x.bad + x.unmatched ? 'down' : ''}">${x.overlap + x.bad + x.unmatched}</b><span>пропущено</span></div></div>
       <div class="small" style="display:grid;gap:6px">
         ${x.revenue ? `<div>${icon('wallet')} Сумма броней: <b>${money(x.revenue)}</b>${x.prepaid ? `, из них предоплат ${money(x.prepaid)}` : ''}.</div>` : ''}
         ${x.overlap ? `<div>${icon('calendar-x')} Пропущено из-за занятых дат: <b>${x.overlap}</b>.</div>` : ''}
         ${x.bad ? `<div>${icon('triangle-alert')} Без понятных дат: <b>${x.bad}</b>.</div>` : ''}
         ${x.replaced ? `<div>${icon('eraser')} Убрано выдуманных демо-броней на эти даты: <b>${x.replaced}</b>.</div>` : ''}
-        ${x.unmatched ? `<div>${icon('triangle-alert')} Без узнанного названия объекта: <b>${x.unmatched}</b> ${plural(x.unmatched, 'строка', 'строки', 'строк')} — поставили на «${esc(CFG.resources[0].name)}».</div>` : ''}
+        ${x.unmatched ? `<div>${icon('triangle-alert')} Пропущено строк с нераспознанным объектом: <b>${x.unmatched}</b> (${x.unmatchedRows.map(esc).join('; ')}).</div>` : ''}
       </div>
       <p class="small muted" style="margin:14px 0 0">Ваши брони уже стоят в шахматке — посмотрите, как выглядит ваша загрузка.</p>
       <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-ghost" data-again>Ещё файл</button><a class="btn btn-primary" style="flex:1" href="${href}" data-wiz-reset>${icon('layout-grid')}Открыть шахматку</a></div>`;
@@ -3106,6 +3361,7 @@ const App = {
     this.bar = bar;
     this.root = $('#app');
     Router.add('#/admin', (h) => { this.mode('admin'); Panel.render(this.root, h); Tour.maybe(); });
+    Router.add('#/my', () => { this.mode('site'); Tour.hide(); MyBookings.render(this.root); });
     Router.add('#/', () => { this.mode('site'); Tour.hide(); Site.render(this.root); });
     Store.on(() => this.refresh());
     Router.run();
@@ -3147,7 +3403,7 @@ const Tour = {
   /* Тур живёт только в кабинете: на сайте и поверх окон он не показывается. */
   hide() { $('.tour')?.remove(); },
   maybe() {
-    if (localStorage.getItem('demo:tour') || $('.tour') || $('.modal-wrap')) return;
+    if (Storage.get('demo:tour') || $('.tour') || $('.modal-wrap')) return;
     let i = 0;
     const el = document.createElement('div');
     el.className = 'tour';
@@ -3155,7 +3411,7 @@ const Tour = {
       const [t, d] = this.tips[i];
       el.innerHTML = `<b>${esc(t)}</b>${esc(d)}<div class="row"><span style="color:#94a3b8">${i + 1} из ${this.tips.length}</span><span style="display:flex;gap:8px"><button class="btn btn-sm" style="background:transparent;color:#94a3b8" data-skip>Пропустить</button><button class="btn btn-primary btn-sm" data-next>${i < this.tips.length - 1 ? 'Дальше' : 'Понятно'}</button></span></div>`;
     };
-    const end = () => { localStorage.setItem('demo:tour', '1'); el.remove(); };
+    const end = () => { Storage.set('demo:tour', '1'); el.remove(); };
     el.onclick = (e) => {
       if (e.target.closest('[data-skip]')) end();
       if (e.target.closest('[data-next]')) { if (++i >= this.tips.length) end(); else draw(); }
