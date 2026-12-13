@@ -1041,6 +1041,48 @@ p .ic, .small .ic { display: inline-block; vertical-align: -3px; width: 15px; he
   [data-layout="board"] .site-head .logo-name { font-size: 19px; }
   [data-layout="board"] .site-head .steam { width: 30px; height: 30px; }
 }
+
+/* ---------- Несколько фото у объекта: листание в карточке и просмотр на весь экран ---------- */
+.item-gal { position: relative; overflow: hidden; background: var(--rule); }
+.gal-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.gal-track::-webkit-scrollbar { display: none; }
+.gal-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; border: 0; padding: 0; background: center / cover no-repeat; cursor: zoom-in; }
+.gal-nav { position: absolute; top: 50%; width: 40px; height: 40px; margin-top: -20px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #1a1a1a; cursor: pointer; opacity: 0; transition: opacity .15s; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+.gal-nav.prev { left: 12px; } .gal-nav.next { right: 12px; }
+.gal-nav .ic { width: 20px; height: 20px; }
+.item-gal:hover .gal-nav, .gal-nav:focus-visible { opacity: 1; }
+@media (hover: none) { .gal-nav { display: none; } }
+.gal-count { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; border-radius: 13px; background: rgba(0, 0, 0, .55); color: #fff; font: 600 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; pointer-events: none; }
+.gal-count .ic { width: 14px; height: 14px; }
+.gal-dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.gal-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .55); box-shadow: 0 0 2px rgba(0, 0, 0, .3); }
+.gal-dots i.on { background: #fff; }
+.viewer-open { overflow: hidden; }
+.viewer { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-rows: auto 1fr auto auto auto; background: #0C0E10; color: #fff; }
+.viewer-top { display: flex; align-items: center; gap: 14px; padding: 14px 18px; font: 500 15px var(--font-ui); }
+.viewer-top b { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viewer-count { flex: none; white-space: nowrap; color: rgba(255, 255, 255, .65); font-variant-numeric: tabular-nums; }
+.viewer-x { flex: none; margin-left: auto; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; cursor: pointer; }
+.viewer-x:hover { background: rgba(255, 255, 255, .2); }
+.viewer-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-height: 0; }
+.viewer-track::-webkit-scrollbar { display: none; }
+.viewer-slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; place-items: center; padding: 0 72px; min-height: 0; }
+.viewer-slide img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+.viewer-nav { position: absolute; top: 50%; width: 52px; height: 52px; margin-top: -26px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; cursor: pointer; }
+.viewer-nav:hover { background: rgba(255, 255, 255, .24); }
+.viewer-nav.prev { left: 14px; } .viewer-nav.next { right: 14px; }
+.viewer-nav .ic, .viewer-x .ic { width: 24px; height: 24px; }
+.viewer-cap { min-height: 24px; padding: 14px 18px 0; text-align: center; font: 500 16px/24px var(--font-ui); color: #fff; }
+.viewer-cap:empty { padding-top: 0; min-height: 0; }
+.viewer-thumbs { display: flex; justify-content: center; gap: 8px; padding: 14px 18px 6px; overflow-x: auto; }
+.viewer-thumbs button { flex: none; width: 72px; height: 48px; border: 2px solid transparent; border-radius: 4px; background: center / cover no-repeat; opacity: .55; cursor: pointer; padding: 0; }
+.viewer-thumbs button.on { opacity: 1; border-color: #fff; }
+.viewer-note { padding: 4px 18px 14px; text-align: center; font: 12px var(--font-ui); color: rgba(255, 255, 255, .55); }
+@media (max-width: 759px) {
+  .viewer-slide { padding: 0; }
+  .viewer-nav { display: none; }
+  .viewer-thumbs button { width: 56px; height: 38px; }
+}
 </style>
 <script>window.DEMO_CONFIG = {"meta": {"slug": "sample-banya", "madeFor": "Банный комплекс «Тёплый берег»", "date": "11.12.2026", "sample": true}, "brand": {"layout": "board", "name": "Тёплый берег", "kind": "Банный комплекс", "logoText": "ТБ", "style": "warm", "accent": "#A13F2A"}, "business": {"city": "Новосибирск", "address": "Новосибирск, ул. Примерная, 1", "lat": 55.0302, "lon": 82.9204, "hours": "Ежедневно 10:00–24:00", "open": 10, "close": 24, "phone": "+7 (383) 000-00-00", "whatsapp": "https://wa.me/70000000000", "telegram": "https://t.me/example", "vk": "https://vk.com/example", "max": "", "rating": 4.8, "reviews": 126, "url2gis": "https://2gis.ru/novosibirsk"}, "niche": {"id": "bani", "booking": "slots", "resource": {"one": "Зал", "many": "Залы", "pick": "Выберите зал"}, "step": 60, "buffer": 30, "clientWord": "гость", "clientWords": "гости"}, "hero": {"title": "Баня на дровах у Оби", "subtitle": "Выберите зал и время — бронь подтверждается сразу, без звонков и ожидания ответа.", "bullets": ["Онлайн-бронь 24/7", "Предоплата — без неявок", "Напоминание за день"]}, "services": [{"id": "rus", "name": "Русская баня", "desc": "Парная на дровах, купель с холодной водой, комната отдыха до 6 гостей.", "price": 3000, "priceNote": "за 2 часа", "duration": 120, "resources": ["kedr", "lipa"], "icon": "flame"}, {"id": "fin", "name": "Финская сауна с бассейном", "desc": "Сухой пар, бассейн 4×3 м, зона барбекю. До 10 гостей.", "price": 4200, "priceNote": "за 2 часа", "duration": 120, "resources": ["lipa"], "icon": "waves"}, {"id": "chan", "name": "Банный чан", "desc": "Горячий чан под открытым небом с травяным сбором.", "price": 2500, "priceNote": "за 1,5 часа", "duration": 90, "resources": ["chan"], "icon": "cloud-sun"}, {"id": "master", "name": "Парение с банщиком", "desc": "Классическое парение вениками, 40 минут. Добавляется к бронированию зала.", "price": 1800, "priceNote": "за сеанс", "duration": 60, "resources": ["kedr", "lipa"], "icon": "leaf"}], "resources": [{"id": "kedr", "name": "Зал «Кедр»", "note": "до 6 гостей", "capacity": 6, "icon": "flame", "desc": "Русская парная на дровах из алтайского кедра, купель и уютная комната отдыха.", "perks": ["Парная на дровах", "Купель", "Комната отдыха", "Самовар"]}, {"id": "lipa", "name": "Зал «Липа»", "note": "до 10 гостей, бассейн", "capacity": 10, "icon": "waves", "desc": "Для большой компании: финская сауна, бассейн 4×3 м и зона барбекю.", "perks": ["Бассейн", "Финская сауна", "Барбекю", "Караоке"]}, {"id": "chan", "name": "Чан на террасе", "note": "до 4 гостей", "capacity": 4, "icon": "cloud-sun", "desc": "Горячий чан под открытым небом с травяным сбором.", "perks": ["Травяной сбор", "Подсветка", "Пледы"]}], "extras": [{"id": "venik", "name": "Веник дубовый или берёзовый", "price": 350, "icon": "leaf"}, {"id": "bannik", "name": "Банщик, 40 минут", "price": 1800, "icon": "hand"}, {"id": "tea", "name": "Травяной чай с мёдом", "price": 300, "icon": "coffee"}, {"id": "set", "name": "Халат", "price": 250, "icon": "shirt"}], "certificate": {"title": "Сертификат в подарок", "text": "Лучший подарок на Новый год — вечер в бане. Электронный сертификат придёт на почту сразу после оплаты, действует 6 месяцев.", "amounts": [3000, 5000, 10000]}, "photos": "banya", "prepay": {"enabled": true, "percent": 30, "cancelHours": 24}, "payments": {"provider": "ЮKassa", "endpoint": "", "others": ["Robokassa", "CloudPayments", "Т-Касса", "эквайринг Сбера", "СБП"]}, "features": ["Комната отдыха с самоваром", "Полотенца и тапочки включены", "Парковка у входа", "Подарочные сертификаты"], "gallery": [{"label": "Парная «Кедр»", "icon": "flame"}, {"label": "Бассейн", "icon": "waves"}, {"label": "Комната отдыха", "icon": "sofa"}, {"label": "Чан на террасе", "icon": "cloud-sun"}, {"label": "Веники и травы", "icon": "leaf"}, {"label": "Зона барбекю", "icon": "beef"}], "reviews": [{"name": "Ольга", "rating": 5, "date": "ноябрь 2026", "text": "Забронировали «Кедр» онлайн за минуту, всё было готово к приходу. Пар отличный, чисто."}, {"name": "Дмитрий", "rating": 5, "date": "октябрь 2026", "text": "Чан на террасе — лучшее, что было этой осенью. Удобно, что напомнили накануне."}, {"name": "Марина", "rating": 4, "date": "октябрь 2026", "text": "Хороший банщик, уютная комната отдыха. Хотелось бы больше мест на парковке."}], "promos": [{"title": "Будни до 16:00 — минус 20%", "text": "Скидка на любой зал при бронировании с понедельника по четверг."}, {"title": "Подарочный сертификат", "text": "Электронный сертификат на любую сумму — придёт на почту сразу после оплаты."}], "faq": [{"q": "Можно ли перенести бронь?", "a": "Да, бесплатно — не позднее чем за 24 часа. В личном кабинете или по телефону."}, {"q": "Что взять с собой?", "a": "Ничего обязательного: полотенца, простыни и тапочки уже включены."}, {"q": "Возвращается ли предоплата?", "a": "При отмене за 24 часа и раньше — полностью. Позже — остаётся за нами, ведь зал держали для вас."}, {"q": "Можно ли со своей едой?", "a": "Можно. В комнате отдыха есть посуда, чайник и холодильник."}], "pipeline": [{"id": "new", "name": "Новая", "color": "#3B82F6"}, {"id": "contact", "name": "Связались", "color": "#8B5CF6"}, {"id": "booked", "name": "Забронировал", "color": "#F59E0B"}, {"id": "done", "name": "Пришёл", "color": "#10B981"}, {"id": "lost", "name": "Отказ", "color": "#94A3B8"}], "media": {"cert": "photos/cert.webp", "g1": "photos/g1.webp", "g2": "photos/g2.webp", "g3": "photos/g3.webp", "g4": "photos/g4.webp", "g5": "photos/g5.webp", "g6": "photos/g6.webp", "hero": "photos/hero.webp", "r-chan": "photos/r-chan.webp", "r-kedr": "photos/r-kedr.webp", "r-lipa": "photos/r-lipa.webp"}};</script>
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
@@ -1641,6 +1683,46 @@ const BOARD_MARKS = { kottedzhi: [
     '<circle cx="15" cy="16" r="9.5"/><circle cx="15" cy="16" r="3"/><path d="M21.7 22.7L42 43M33.5 34.5L29 39M38.5 39.5L35 43"/>'
   ] }[CFG.niche.id] || BOARD_MARKS_BANYA;
 const steamMark = (() => { let h = 0; for (const c of String(CFG.brand.name || '')) h = (h * 31 + c.codePointAt(0)) >>> 0; const k = Number.isInteger(CFG.brand.mark) ? CFG.brand.mark : h; return `<svg class="steam" viewBox="0 0 48 48" aria-hidden="true">${BOARD_MARKS[k % BOARD_MARKS.length]}</svg>`; })();
+/* Все фото объекта по порядку: r-<id>, r-<id>-2, r-<id>-3…, затем resources[].photos (ключи медиа, например 'g4').
+   Подписи — CFG.photoCaptions: { ключ медиа: «Спальня» } (у объекта можно уточнить через resources[].captions). */
+const resPhotoKeys = (r) => {
+  const M = CFG.media || {}, num = (k) => +(k.match(/-(\d+)$/)?.[1] || 1);
+  const own = Object.keys(M).filter((k) => k === 'r-' + r.id || new RegExp(`^r-${r.id}-\\d+$`).test(k)).sort((a, b) => num(a) - num(b));
+  return [...new Set([...own, ...(r.photos || []).filter((k) => M[k])])];
+};
+const resPhotos = (r) => resPhotoKeys(r).map((k) => CFG.media[k]);
+const photoCaption = (r, k) => r.captions?.[k] || CFG.photoCaptions?.[k] || '';
+/* Просмотр фото объекта на весь экран: стрелки, свайп, Esc. */
+const Viewer = {
+  open(rid, i = 0) {
+    const r = Store.resource(rid), keys = r ? resPhotoKeys(r) : [], list = keys.map((k) => CFG.media[k]), caps = keys.map((k) => photoCaption(r, k));
+    if (!list.length) return;
+    let at = Math.max(0, Math.min(i, list.length - 1));
+    const el = document.createElement('div');
+    el.className = 'viewer'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `Фото: ${r.name}`);
+    el.innerHTML = `<div class="viewer-top"><b>${esc(r.name)}</b><span class="viewer-count"></span><button class="viewer-x" data-vx aria-label="Закрыть">${icon('x')}</button></div>
+      <div class="viewer-track">${list.map((src, k) => `<div class="viewer-slide"><img src="${esc(src)}" alt="${esc(caps[k] || `${r.name}, фото ${k + 1}`)}" loading="lazy"></div>`).join('')}</div>
+      ${list.length > 1 ? `<button class="viewer-nav prev" data-vs="-1" aria-label="Предыдущее фото">${icon('chevron-left')}</button><button class="viewer-nav next" data-vs="1" aria-label="Следующее фото">${icon('chevron-right')}</button>` : ''}
+      <div class="viewer-cap" aria-live="polite"></div>
+      <div class="viewer-thumbs">${list.length > 1 ? list.map((src, k) => `<button data-vt="${k}" style="background-image:url('${esc(src)}')" aria-label="${esc(caps[k] || `Фото ${k + 1}`)}"></button>`).join('') : ''}</div>
+      ${CFG.meta.photoNote || CFG.meta.slug?.startsWith('sample-') ? `<div class="viewer-note">${esc(CFG.meta.photoNote || 'фото для примера — заменим на ваши')}</div>` : ''}`;
+    document.body.appendChild(el); document.body.classList.add('viewer-open'); refreshIcons();
+    const track = el.querySelector('.viewer-track');
+    const sync = () => { el.querySelector('.viewer-count').textContent = list.length > 1 ? `${at + 1} из ${list.length}` : '';
+      el.querySelectorAll('[data-vt]').forEach((b, k) => b.classList.toggle('on', k === at));
+      el.querySelector('.viewer-cap').textContent = caps[at]; };
+    const go = (k, smooth = true) => { at = (k + list.length) % list.length; track.scrollTo({ left: at * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); sync(); };
+    const close = () => { el.remove(); document.body.classList.remove('viewer-open'); document.removeEventListener('keydown', key); };
+    const key = (e) => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') go(at - 1); else if (e.key === 'ArrowRight') go(at + 1); };
+    document.addEventListener('keydown', key);
+    track.addEventListener('scroll', () => { const k = Math.round(track.scrollLeft / track.clientWidth); if (k !== at) { at = k; sync(); } }, { passive: true });
+    el.onclick = (e) => { const t = e.target.closest('[data-vx],[data-vs],[data-vt]');
+      if (t?.dataset.vx !== undefined) close(); else if (t?.dataset.vs) go(at + +t.dataset.vs); else if (t?.dataset.vt) go(+t.dataset.vt);
+      else if (e.target.classList.contains('viewer-slide')) close(); };
+    requestAnimationFrame(() => go(at, false));
+    el.querySelector('.viewer-x').focus();
+  },
+};
 const brandLogo = () => `${brandImage() || (BOARD ? steamMark : '')}<span class="logo-name">${esc(CFG.brand.name)}</span>`;
 const messengerAvatar = () => `<span class="tg-ava" aria-hidden="true">${brandImage() || icon('home')}</span>`;
 const realLead = !CFG.meta.slug.startsWith('sample-');
@@ -1968,7 +2050,12 @@ const Site = {
         const paid = catalog === 'stack' ? [...new Set((r.perks || []).flatMap(perkExtras))] : [];
         const hn = BOARD && !DATES ? hallNext(r.id) : null;
         const sn = BOARD && DATES ? stayNext(r, D.day()) : null;
-        return `<article class="item${img ? ' has-img' : ''}">${BOARD ? `<span class="item-n">${ri + 1}</span>` : ''}${img ? `<div class="item-img" style="background-image:url('${esc(img)}')"></div>` : ''}
+        const pics = img ? resPhotos(r) : [];
+        const gal = pics.length > 1 ? `<div class="item-img item-gal"><div class="gal-track">${pics.map((src, k) => `<button class="gal-slide" data-photo="${esc(r.id)}" data-i="${k}" style="background-image:url('${esc(src)}')" aria-label="${esc(r.name)}: фото ${k + 1} из ${pics.length}, открыть"></button>`).join('')}</div>
+          <button class="gal-nav prev" data-gal="-1" aria-label="Предыдущее фото">${icon('chevron-left')}</button><button class="gal-nav next" data-gal="1" aria-label="Следующее фото">${icon('chevron-right')}</button>
+          <span class="gal-count">${icon('images')}<span>1 / ${pics.length}</span></span><span class="gal-dots">${pics.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span></div>`
+          : img ? `<div class="item-img" style="background-image:url('${esc(img)}')"></div>` : '';
+        return `<article class="item${img ? ' has-img' : ''}">${BOARD ? `<span class="item-n">${ri + 1}</span>` : ''}${gal}
           <div class="item-body"><h3>${esc(r.name)}</h3>${facts.length ? `<p class="facts">${facts.map(esc).join(' · ')}</p>` : ''}${r.desc ? `<p class="item-desc">${esc(r.desc)}</p>` : ''}${paid.length ? `<p class="item-paid">${paid.map((e) => `<span class="perk-paid">${esc(e.name)} · +${money(e.price)}</span>`).join('')}</p>` : ''}</div>
           <div class="item-side">${catalog === 'stack' && r.price ? `<span class="item-price">${money(r.price)}<small>${r.weekendPrice && r.weekendPrice !== r.price ? `ночь вс–чт · пт–сб <b>${money(r.weekendPrice)}</b>` : 'за ночь'}${HOURLY && r.hourPrice ? ` · час <b>${money(r.hourPrice)}</b>` : ''}</small></span>` : from ? `<span class="item-price">${BOARD && !DATES && !from.from ? '' : 'от '}${money(from.price)}<small>${esc(from.priceNote || '')}${HOURLY && r.hourPrice ? ` · ${money(r.hourPrice)} / час` : ''}</small></span>` : ''}
             <button class="btn btn-primary btn-sm" data-book data-res="${esc(r.id)}"${hallService ? ` data-svc="${esc(hallService.id)}"` : ''}>${BOARD ? (DATES ? 'Выбрать даты' : 'Выбрать время') : 'Выбрать'}</button>
@@ -2062,7 +2149,17 @@ const Site = {
     <div class="mobile-cta"><button class="btn btn-primary btn-block" data-book>${DATES ? 'Выбрать даты' : 'Выбрать время'}</button>${BOARD && HOURLY ? `<button class="btn btn-ghost btn-hour" data-book data-mode="hour">${icon('clock')}По часам</button>` : ''}${mainPhone.href ? `<a class="btn btn-ghost" href="${esc(mainPhone.href)}" aria-label="Позвонить">${icon('phone')}</a>` : ''}</div>
     ${Storage.get('demo:cookie') ? '' : `<div class="cookie"><div>Технические cookie. <a href="#" data-doc="policy">Подробнее</a></div><button class="btn btn-sm" style="background:#fff;color:#0b1220" data-cookie>Понятно</button></div>`}`;
 
+    /* листание фото в карточке объекта: счётчик и точки следуют за прокруткой */
+    root.querySelectorAll?.('.gal-track').forEach((tr) => tr.addEventListener('scroll', () => {
+      const k = Math.round(tr.scrollLeft / tr.clientWidth), g = tr.parentElement;
+      g.querySelector('.gal-count span').textContent = `${k + 1} / ${tr.children.length}`;
+      g.querySelectorAll('.gal-dots i').forEach((d, j) => d.classList.toggle('on', j === k));
+    }, { passive: true }));
     root.onclick = (e) => {
+      const gs = e.target.closest('[data-gal],[data-photo]');
+      if (gs?.dataset?.gal) { const tr = gs.parentElement.querySelector('.gal-track'), n = tr.children.length, k = Math.round(tr.scrollLeft / tr.clientWidth);
+        tr.scrollTo({ left: ((k + +gs.dataset.gal + n) % n) * tr.clientWidth, behavior: 'smooth' }); return; }
+      if (gs?.dataset?.photo) { Viewer.open(gs.dataset.photo, +gs.dataset.i); return; }
       const bd = e.target.closest('[data-bday]');
       if (bd?.dataset?.bday !== undefined) {
         const body = $('#sched-body'), scrollLeft = $('.sched-days', body)?.scrollLeft || 0;

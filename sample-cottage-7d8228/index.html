@@ -1041,8 +1041,50 @@ p .ic, .small .ic { display: inline-block; vertical-align: -3px; width: 15px; he
   [data-layout="board"] .site-head .logo-name { font-size: 19px; }
   [data-layout="board"] .site-head .steam { width: 30px; height: 30px; }
 }
+
+/* ---------- Несколько фото у объекта: листание в карточке и просмотр на весь экран ---------- */
+.item-gal { position: relative; overflow: hidden; background: var(--rule); }
+.gal-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.gal-track::-webkit-scrollbar { display: none; }
+.gal-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; border: 0; padding: 0; background: center / cover no-repeat; cursor: zoom-in; }
+.gal-nav { position: absolute; top: 50%; width: 40px; height: 40px; margin-top: -20px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #1a1a1a; cursor: pointer; opacity: 0; transition: opacity .15s; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+.gal-nav.prev { left: 12px; } .gal-nav.next { right: 12px; }
+.gal-nav .ic { width: 20px; height: 20px; }
+.item-gal:hover .gal-nav, .gal-nav:focus-visible { opacity: 1; }
+@media (hover: none) { .gal-nav { display: none; } }
+.gal-count { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; border-radius: 13px; background: rgba(0, 0, 0, .55); color: #fff; font: 600 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; pointer-events: none; }
+.gal-count .ic { width: 14px; height: 14px; }
+.gal-dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.gal-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .55); box-shadow: 0 0 2px rgba(0, 0, 0, .3); }
+.gal-dots i.on { background: #fff; }
+.viewer-open { overflow: hidden; }
+.viewer { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-rows: auto 1fr auto auto auto; background: #0C0E10; color: #fff; }
+.viewer-top { display: flex; align-items: center; gap: 14px; padding: 14px 18px; font: 500 15px var(--font-ui); }
+.viewer-top b { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viewer-count { flex: none; white-space: nowrap; color: rgba(255, 255, 255, .65); font-variant-numeric: tabular-nums; }
+.viewer-x { flex: none; margin-left: auto; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; cursor: pointer; }
+.viewer-x:hover { background: rgba(255, 255, 255, .2); }
+.viewer-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-height: 0; }
+.viewer-track::-webkit-scrollbar { display: none; }
+.viewer-slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; place-items: center; padding: 0 72px; min-height: 0; }
+.viewer-slide img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+.viewer-nav { position: absolute; top: 50%; width: 52px; height: 52px; margin-top: -26px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; cursor: pointer; }
+.viewer-nav:hover { background: rgba(255, 255, 255, .24); }
+.viewer-nav.prev { left: 14px; } .viewer-nav.next { right: 14px; }
+.viewer-nav .ic, .viewer-x .ic { width: 24px; height: 24px; }
+.viewer-cap { min-height: 24px; padding: 14px 18px 0; text-align: center; font: 500 16px/24px var(--font-ui); color: #fff; }
+.viewer-cap:empty { padding-top: 0; min-height: 0; }
+.viewer-thumbs { display: flex; justify-content: center; gap: 8px; padding: 14px 18px 6px; overflow-x: auto; }
+.viewer-thumbs button { flex: none; width: 72px; height: 48px; border: 2px solid transparent; border-radius: 4px; background: center / cover no-repeat; opacity: .55; cursor: pointer; padding: 0; }
+.viewer-thumbs button.on { opacity: 1; border-color: #fff; }
+.viewer-note { padding: 4px 18px 14px; text-align: center; font: 12px var(--font-ui); color: rgba(255, 255, 255, .55); }
+@media (max-width: 759px) {
+  .viewer-slide { padding: 0; }
+  .viewer-nav { display: none; }
+  .viewer-thumbs button { width: 56px; height: 38px; }
+}
 </style>
-<script>window.DEMO_CONFIG = {"meta": {"slug": "sample-cottage", "boardHero": "g1", "madeFor": "Загородный комплекс «Сосновый край»", "date": "11.12.2026", "sample": true}, "brand": {"name": "Сосновый край", "kind": "Коттеджи посуточно", "logoText": "СК", "style": "premium", "layout": "board", "accent": "#335745"}, "business": {"city": "Новосибирск", "address": "Новосибирская обл., Бердск, ул. Примерная, 1", "lat": 54.758, "lon": 83.107, "hours": "Заезд 14:00, выезд 12:00, на связи ежедневно 9:00–22:00", "open": 9, "close": 22, "phone": "+7 (383) 000-00-00", "whatsapp": "https://wa.me/70000000000", "telegram": "https://t.me/example", "vk": "https://vk.com/example", "max": "", "rating": 4.9, "reviews": 87, "url2gis": "https://2gis.ru/novosibirsk"}, "niche": {"id": "kottedzhi", "booking": "dates", "resource": {"one": "Коттедж", "many": "Коттеджи", "pick": "Выберите коттедж"}, "checkIn": 14, "checkOut": 12, "minNights": 1, "holidayMinNights": 3, "deposit": 5000, "rules": [{"icon": "clock", "t": "Заезд и выезд", "v": "Заезд с 14:00, выезд до 12:00"}, {"icon": "moon", "t": "Тишина", "v": "С 23:00 до 8:00, без громкой музыки на улице"}, {"icon": "dog", "t": "С питомцами", "v": "Можно, предупредите заранее"}, {"icon": "shield", "t": "Залог", "v": "5 000 ₽ — замораживается на карте, не списывается"}], "clientWord": "гость", "clientWords": "гости"}, "hero": {"title": "Коттеджи в сосновом бору", "subtitle": "30 минут от Новосибирска. Три дома с мангалом, баня и чан — за отдельную плату. Выберите даты и дом — бронь закрепляется сразу.", "bullets": ["Бронь онлайн 24/7", "Баня или чан — по тарифу", "Самостоятельное заселение"]}, "services": [], "resources": [{"id": "taiga", "name": "Дом «Тайга»", "note": "до 8 гостей, баня", "capacity": 8, "icon": "trees", "price": 9500, "weekendPrice": 13500, "holidayPrice": 22000, "desc": "Двухэтажный дом из бруса в глубине участка, до соседей — 50 метров.", "perks": ["Баня на дровах", "Камин", "Мангальная зона", "3 спальни"]}, {"id": "bor", "name": "Дом «Бор»", "note": "до 6 гостей, чан", "capacity": 6, "icon": "home", "price": 7500, "weekendPrice": 10500, "holidayPrice": 17500, "desc": "Одноэтажный дом у кромки леса, к реке — тропинка через бор.", "perks": ["Горячий чан", "Терраса", "2 спальни", "Wi-Fi"]}, {"id": "shale", "name": "Шале «Опушка»", "note": "до 4 гостей", "capacity": 4, "icon": "tent-tree", "price": 5500, "weekendPrice": 7500, "holidayPrice": 12500, "desc": "Небольшое шале с панорамным окном в лес — для пары или маленькой семьи.", "perks": ["Панорамное окно", "Кухня", "Печь-камин"]}], "extras": [{"id": "banya", "name": "Протопить баню", "price": 1500, "icon": "flame", "per": "booking", "matches": ["баня", "баню", "бани"]}, {"id": "chan", "name": "Горячий чан, вечер", "price": 3000, "icon": "waves", "per": "booking", "perLabel": "за вечер", "matches": ["чан"]}, {"id": "drova", "name": "Дрова и угли для мангала", "price": 500, "icon": "beef"}, {"id": "late", "name": "Поздний выезд до 16:00", "price": 2000, "icon": "clock", "checkOut": "16:00"}], "photos": "cottage", "prepay": {"enabled": true, "percent": 30, "cancelHours": 72}, "payments": {"provider": "ЮKassa", "endpoint": "", "others": ["Robokassa", "CloudPayments", "Т-Касса", "СБП"]}, "features": ["Баня или чан — по тарифу", "Постельное бельё и полотенца", "Парковка у дома", "Синхронизация с Авито и Суточно"], "gallery": [{"label": "Дом «Тайга» зимой", "icon": "snowflake"}, {"label": "Баня на дровах", "icon": "flame"}, {"label": "Гостиная с камином", "icon": "sofa"}, {"label": "Чан на террасе", "icon": "waves"}, {"label": "Сосновый бор", "icon": "trees"}, {"label": "Мангальная зона", "icon": "beef"}], "reviews": [{"name": "Анна", "rating": 5, "date": "ноябрь 2026", "text": "Забронировали «Тайгу» на выходные онлайн, код от двери пришёл накануне. Баня — огонь."}, {"name": "Сергей", "rating": 5, "date": "октябрь 2026", "text": "Тихо, чисто, лес прямо за окном. Удобно, что видно свободные даты сразу."}, {"name": "Ксения", "rating": 4, "date": "сентябрь 2026", "text": "Отличный чан и уютный дом. Дорога последние 2 км грунтовая, но проехали без проблем."}], "promos": [{"title": "Будни — минус 15%", "text": "Скидка на проживание с воскресенья по четверг."}, {"title": "Новый год", "text": "Праздничные ночи 30.12–02.01 — от 3 ночей, бронь с предоплатой."}], "faq": [{"q": "Как заселиться, если приедем поздно?", "a": "Заселение самостоятельное: за день до заезда пришлём адрес, схему и код от двери."}, {"q": "Что с залогом?", "a": "5 000 ₽ замораживаются на карте при заезде и автоматически размораживаются после выезда."}, {"q": "Можно ли отменить бронь?", "a": "Бесплатно — за 72 часа до заезда, предоплата вернётся полностью."}, {"q": "Вы есть на Авито?", "a": "Да. Календари синхронизированы, поэтому двойных броней не бывает."}], "pipeline": [{"id": "new", "name": "Новая", "color": "#3B82F6"}, {"id": "contact", "name": "Связались", "color": "#8B5CF6"}, {"id": "booked", "name": "Забронировал", "color": "#F59E0B"}, {"id": "done", "name": "Заехал", "color": "#10B981"}, {"id": "lost", "name": "Отказ", "color": "#94A3B8"}], "media": {"g2": "photos/g2.webp", "g3": "photos/g3.webp", "g4": "photos/g4.webp", "g5": "photos/g5.webp", "g6": "photos/g6.webp", "hero": "photos/g1.webp", "r-bor": "photos/r-bor.webp", "r-shale": "photos/r-shale.webp", "r-taiga": "photos/r-taiga.webp"}};</script>
+<script>window.DEMO_CONFIG = {"meta": {"slug": "sample-cottage", "boardHero": "g1", "madeFor": "Загородный комплекс «Сосновый край»", "date": "11.12.2026", "sample": true}, "brand": {"name": "Сосновый край", "kind": "Коттеджи посуточно", "logoText": "СК", "style": "premium", "layout": "board", "accent": "#335745"}, "business": {"city": "Новосибирск", "address": "Новосибирская обл., Бердск, ул. Примерная, 1", "lat": 54.758, "lon": 83.107, "hours": "Заезд 14:00, выезд 12:00, на связи ежедневно 9:00–22:00", "open": 9, "close": 22, "phone": "+7 (383) 000-00-00", "whatsapp": "https://wa.me/70000000000", "telegram": "https://t.me/example", "vk": "https://vk.com/example", "max": "", "rating": 4.9, "reviews": 87, "url2gis": "https://2gis.ru/novosibirsk"}, "niche": {"id": "kottedzhi", "booking": "dates", "resource": {"one": "Коттедж", "many": "Коттеджи", "pick": "Выберите коттедж"}, "checkIn": 14, "checkOut": 12, "minNights": 1, "holidayMinNights": 3, "deposit": 5000, "rules": [{"icon": "clock", "t": "Заезд и выезд", "v": "Заезд с 14:00, выезд до 12:00"}, {"icon": "moon", "t": "Тишина", "v": "С 23:00 до 8:00, без громкой музыки на улице"}, {"icon": "dog", "t": "С питомцами", "v": "Можно, предупредите заранее"}, {"icon": "shield", "t": "Залог", "v": "5 000 ₽ — замораживается на карте, не списывается"}], "clientWord": "гость", "clientWords": "гости"}, "hero": {"title": "Коттеджи в сосновом бору", "subtitle": "30 минут от Новосибирска. Три дома с мангалом, баня и чан — за отдельную плату. Выберите даты и дом — бронь закрепляется сразу.", "bullets": ["Бронь онлайн 24/7", "Баня или чан — по тарифу", "Самостоятельное заселение"]}, "services": [], "resources": [{"id": "taiga", "photos": ["g3"], "name": "Дом «Тайга»", "note": "до 8 гостей, баня", "capacity": 8, "icon": "trees", "price": 9500, "weekendPrice": 13500, "holidayPrice": 22000, "desc": "Двухэтажный дом из бруса в глубине участка, до соседей — 50 метров.", "perks": ["Баня на дровах", "Камин", "Мангальная зона", "3 спальни"]}, {"id": "bor", "photos": ["g4"], "name": "Дом «Бор»", "note": "до 6 гостей, чан", "capacity": 6, "icon": "home", "price": 7500, "weekendPrice": 10500, "holidayPrice": 17500, "desc": "Одноэтажный дом у кромки леса, к реке — тропинка через бор.", "perks": ["Горячий чан", "Терраса", "2 спальни", "Wi-Fi"]}, {"id": "shale", "name": "Шале «Опушка»", "note": "до 4 гостей", "capacity": 4, "icon": "tent-tree", "price": 5500, "weekendPrice": 7500, "holidayPrice": 12500, "desc": "Небольшое шале с панорамным окном в лес — для пары или маленькой семьи.", "perks": ["Панорамное окно", "Кухня", "Печь-камин"]}], "extras": [{"id": "banya", "name": "Протопить баню", "price": 1500, "icon": "flame", "per": "booking", "matches": ["баня", "баню", "бани"]}, {"id": "chan", "name": "Горячий чан, вечер", "price": 3000, "icon": "waves", "per": "booking", "perLabel": "за вечер", "matches": ["чан"]}, {"id": "drova", "name": "Дрова и угли для мангала", "price": 500, "icon": "beef"}, {"id": "late", "name": "Поздний выезд до 16:00", "price": 2000, "icon": "clock", "checkOut": "16:00"}], "photos": "cottage", "photoCaptions": {"r-taiga": "Дом снаружи", "r-taiga-2": "Кухня-столовая", "r-taiga-3": "Спальня под крышей", "r-taiga-4": "Санузел с душем", "g3": "Гостиная с камином", "r-bor": "Дом и терраса с чаном", "r-bor-2": "Гостиная с выходом на террасу", "r-bor-3": "Спальня", "r-bor-4": "Кухня", "g4": "Горячий чан на террасе", "r-shale": "Шале снаружи", "r-shale-2": "Гостиная с панорамным окном", "r-shale-3": "Спальня на антресоли"}, "prepay": {"enabled": true, "percent": 30, "cancelHours": 72}, "payments": {"provider": "ЮKassa", "endpoint": "", "others": ["Robokassa", "CloudPayments", "Т-Касса", "СБП"]}, "features": ["Баня или чан — по тарифу", "Постельное бельё и полотенца", "Парковка у дома", "Синхронизация с Авито и Суточно"], "gallery": [{"label": "Дом «Тайга» зимой", "icon": "snowflake"}, {"label": "Баня на дровах", "icon": "flame"}, {"label": "Гостиная с камином", "icon": "sofa"}, {"label": "Чан на террасе", "icon": "waves"}, {"label": "Сосновый бор", "icon": "trees"}, {"label": "Мангальная зона", "icon": "beef"}], "reviews": [{"name": "Анна", "rating": 5, "date": "ноябрь 2026", "text": "Забронировали «Тайгу» на выходные онлайн, код от двери пришёл накануне. Баня — огонь."}, {"name": "Сергей", "rating": 5, "date": "октябрь 2026", "text": "Тихо, чисто, лес прямо за окном. Удобно, что видно свободные даты сразу."}, {"name": "Ксения", "rating": 4, "date": "сентябрь 2026", "text": "Отличный чан и уютный дом. Дорога последние 2 км грунтовая, но проехали без проблем."}], "promos": [{"title": "Будни — минус 15%", "text": "Скидка на проживание с воскресенья по четверг."}, {"title": "Новый год", "text": "Праздничные ночи 30.12–02.01 — от 3 ночей, бронь с предоплатой."}], "faq": [{"q": "Как заселиться, если приедем поздно?", "a": "Заселение самостоятельное: за день до заезда пришлём адрес, схему и код от двери."}, {"q": "Что с залогом?", "a": "5 000 ₽ замораживаются на карте при заезде и автоматически размораживаются после выезда."}, {"q": "Можно ли отменить бронь?", "a": "Бесплатно — за 72 часа до заезда, предоплата вернётся полностью."}, {"q": "Вы есть на Авито?", "a": "Да. Календари синхронизированы, поэтому двойных броней не бывает."}], "pipeline": [{"id": "new", "name": "Новая", "color": "#3B82F6"}, {"id": "contact", "name": "Связались", "color": "#8B5CF6"}, {"id": "booked", "name": "Забронировал", "color": "#F59E0B"}, {"id": "done", "name": "Заехал", "color": "#10B981"}, {"id": "lost", "name": "Отказ", "color": "#94A3B8"}], "media": {"g2": "photos/g2.webp", "g3": "photos/g3.webp", "g4": "photos/g4.webp", "g5": "photos/g5.webp", "g6": "photos/g6.webp", "hero": "photos/g1.webp", "r-bor-2": "photos/r-bor-2.webp", "r-bor-3": "photos/r-bor-3.webp", "r-bor-4": "photos/r-bor-4.webp", "r-bor": "photos/r-bor.webp", "r-shale-2": "photos/r-shale-2.webp", "r-shale-3": "photos/r-shale-3.webp", "r-shale": "photos/r-shale.webp", "r-taiga-2": "photos/r-taiga-2.webp", "r-taiga-3": "photos/r-taiga-3.webp", "r-taiga-4": "photos/r-taiga-4.webp", "r-taiga": "photos/r-taiga.webp"}};</script>
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
@@ -1641,6 +1683,46 @@ const BOARD_MARKS = { kottedzhi: [
     '<circle cx="15" cy="16" r="9.5"/><circle cx="15" cy="16" r="3"/><path d="M21.7 22.7L42 43M33.5 34.5L29 39M38.5 39.5L35 43"/>'
   ] }[CFG.niche.id] || BOARD_MARKS_BANYA;
 const steamMark = (() => { let h = 0; for (const c of String(CFG.brand.name || '')) h = (h * 31 + c.codePointAt(0)) >>> 0; const k = Number.isInteger(CFG.brand.mark) ? CFG.brand.mark : h; return `<svg class="steam" viewBox="0 0 48 48" aria-hidden="true">${BOARD_MARKS[k % BOARD_MARKS.length]}</svg>`; })();
+/* Все фото объекта по порядку: r-<id>, r-<id>-2, r-<id>-3…, затем resources[].photos (ключи медиа, например 'g4').
+   Подписи — CFG.photoCaptions: { ключ медиа: «Спальня» } (у объекта можно уточнить через resources[].captions). */
+const resPhotoKeys = (r) => {
+  const M = CFG.media || {}, num = (k) => +(k.match(/-(\d+)$/)?.[1] || 1);
+  const own = Object.keys(M).filter((k) => k === 'r-' + r.id || new RegExp(`^r-${r.id}-\\d+$`).test(k)).sort((a, b) => num(a) - num(b));
+  return [...new Set([...own, ...(r.photos || []).filter((k) => M[k])])];
+};
+const resPhotos = (r) => resPhotoKeys(r).map((k) => CFG.media[k]);
+const photoCaption = (r, k) => r.captions?.[k] || CFG.photoCaptions?.[k] || '';
+/* Просмотр фото объекта на весь экран: стрелки, свайп, Esc. */
+const Viewer = {
+  open(rid, i = 0) {
+    const r = Store.resource(rid), keys = r ? resPhotoKeys(r) : [], list = keys.map((k) => CFG.media[k]), caps = keys.map((k) => photoCaption(r, k));
+    if (!list.length) return;
+    let at = Math.max(0, Math.min(i, list.length - 1));
+    const el = document.createElement('div');
+    el.className = 'viewer'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `Фото: ${r.name}`);
+    el.innerHTML = `<div class="viewer-top"><b>${esc(r.name)}</b><span class="viewer-count"></span><button class="viewer-x" data-vx aria-label="Закрыть">${icon('x')}</button></div>
+      <div class="viewer-track">${list.map((src, k) => `<div class="viewer-slide"><img src="${esc(src)}" alt="${esc(caps[k] || `${r.name}, фото ${k + 1}`)}" loading="lazy"></div>`).join('')}</div>
+      ${list.length > 1 ? `<button class="viewer-nav prev" data-vs="-1" aria-label="Предыдущее фото">${icon('chevron-left')}</button><button class="viewer-nav next" data-vs="1" aria-label="Следующее фото">${icon('chevron-right')}</button>` : ''}
+      <div class="viewer-cap" aria-live="polite"></div>
+      <div class="viewer-thumbs">${list.length > 1 ? list.map((src, k) => `<button data-vt="${k}" style="background-image:url('${esc(src)}')" aria-label="${esc(caps[k] || `Фото ${k + 1}`)}"></button>`).join('') : ''}</div>
+      ${CFG.meta.photoNote || CFG.meta.slug?.startsWith('sample-') ? `<div class="viewer-note">${esc(CFG.meta.photoNote || 'фото для примера — заменим на ваши')}</div>` : ''}`;
+    document.body.appendChild(el); document.body.classList.add('viewer-open'); refreshIcons();
+    const track = el.querySelector('.viewer-track');
+    const sync = () => { el.querySelector('.viewer-count').textContent = list.length > 1 ? `${at + 1} из ${list.length}` : '';
+      el.querySelectorAll('[data-vt]').forEach((b, k) => b.classList.toggle('on', k === at));
+      el.querySelector('.viewer-cap').textContent = caps[at]; };
+    const go = (k, smooth = true) => { at = (k + list.length) % list.length; track.scrollTo({ left: at * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); sync(); };
+    const close = () => { el.remove(); document.body.classList.remove('viewer-open'); document.removeEventListener('keydown', key); };
+    const key = (e) => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') go(at - 1); else if (e.key === 'ArrowRight') go(at + 1); };
+    document.addEventListener('keydown', key);
+    track.addEventListener('scroll', () => { const k = Math.round(track.scrollLeft / track.clientWidth); if (k !== at) { at = k; sync(); } }, { passive: true });
+    el.onclick = (e) => { const t = e.target.closest('[data-vx],[data-vs],[data-vt]');
+      if (t?.dataset.vx !== undefined) close(); else if (t?.dataset.vs) go(at + +t.dataset.vs); else if (t?.dataset.vt) go(+t.dataset.vt);
+      else if (e.target.classList.contains('viewer-slide')) close(); };
+    requestAnimationFrame(() => go(at, false));
+    el.querySelector('.viewer-x').focus();
+  },
+};
 const brandLogo = () => `${brandImage() || (BOARD ? steamMark : '')}<span class="logo-name">${esc(CFG.brand.name)}</span>`;
 const messengerAvatar = () => `<span class="tg-ava" aria-hidden="true">${brandImage() || icon('home')}</span>`;
 const realLead = !CFG.meta.slug.startsWith('sample-');
@@ -1968,7 +2050,12 @@ const Site = {
         const paid = catalog === 'stack' ? [...new Set((r.perks || []).flatMap(perkExtras))] : [];
         const hn = BOARD && !DATES ? hallNext(r.id) : null;
         const sn = BOARD && DATES ? stayNext(r, D.day()) : null;
-        return `<article class="item${img ? ' has-img' : ''}">${BOARD ? `<span class="item-n">${ri + 1}</span>` : ''}${img ? `<div class="item-img" style="background-image:url('${esc(img)}')"></div>` : ''}
+        const pics = img ? resPhotos(r) : [];
+        const gal = pics.length > 1 ? `<div class="item-img item-gal"><div class="gal-track">${pics.map((src, k) => `<button class="gal-slide" data-photo="${esc(r.id)}" data-i="${k}" style="background-image:url('${esc(src)}')" aria-label="${esc(r.name)}: фото ${k + 1} из ${pics.length}, открыть"></button>`).join('')}</div>
+          <button class="gal-nav prev" data-gal="-1" aria-label="Предыдущее фото">${icon('chevron-left')}</button><button class="gal-nav next" data-gal="1" aria-label="Следующее фото">${icon('chevron-right')}</button>
+          <span class="gal-count">${icon('images')}<span>1 / ${pics.length}</span></span><span class="gal-dots">${pics.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span></div>`
+          : img ? `<div class="item-img" style="background-image:url('${esc(img)}')"></div>` : '';
+        return `<article class="item${img ? ' has-img' : ''}">${BOARD ? `<span class="item-n">${ri + 1}</span>` : ''}${gal}
           <div class="item-body"><h3>${esc(r.name)}</h3>${facts.length ? `<p class="facts">${facts.map(esc).join(' · ')}</p>` : ''}${r.desc ? `<p class="item-desc">${esc(r.desc)}</p>` : ''}${paid.length ? `<p class="item-paid">${paid.map((e) => `<span class="perk-paid">${esc(e.name)} · +${money(e.price)}</span>`).join('')}</p>` : ''}</div>
           <div class="item-side">${catalog === 'stack' && r.price ? `<span class="item-price">${money(r.price)}<small>${r.weekendPrice && r.weekendPrice !== r.price ? `ночь вс–чт · пт–сб <b>${money(r.weekendPrice)}</b>` : 'за ночь'}${HOURLY && r.hourPrice ? ` · час <b>${money(r.hourPrice)}</b>` : ''}</small></span>` : from ? `<span class="item-price">${BOARD && !DATES && !from.from ? '' : 'от '}${money(from.price)}<small>${esc(from.priceNote || '')}${HOURLY && r.hourPrice ? ` · ${money(r.hourPrice)} / час` : ''}</small></span>` : ''}
             <button class="btn btn-primary btn-sm" data-book data-res="${esc(r.id)}"${hallService ? ` data-svc="${esc(hallService.id)}"` : ''}>${BOARD ? (DATES ? 'Выбрать даты' : 'Выбрать время') : 'Выбрать'}</button>
@@ -2062,7 +2149,17 @@ const Site = {
     <div class="mobile-cta"><button class="btn btn-primary btn-block" data-book>${DATES ? 'Выбрать даты' : 'Выбрать время'}</button>${BOARD && HOURLY ? `<button class="btn btn-ghost btn-hour" data-book data-mode="hour">${icon('clock')}По часам</button>` : ''}${mainPhone.href ? `<a class="btn btn-ghost" href="${esc(mainPhone.href)}" aria-label="Позвонить">${icon('phone')}</a>` : ''}</div>
     ${Storage.get('demo:cookie') ? '' : `<div class="cookie"><div>Технические cookie. <a href="#" data-doc="policy">Подробнее</a></div><button class="btn btn-sm" style="background:#fff;color:#0b1220" data-cookie>Понятно</button></div>`}`;
 
+    /* листание фото в карточке объекта: счётчик и точки следуют за прокруткой */
+    root.querySelectorAll?.('.gal-track').forEach((tr) => tr.addEventListener('scroll', () => {
+      const k = Math.round(tr.scrollLeft / tr.clientWidth), g = tr.parentElement;
+      g.querySelector('.gal-count span').textContent = `${k + 1} / ${tr.children.length}`;
+      g.querySelectorAll('.gal-dots i').forEach((d, j) => d.classList.toggle('on', j === k));
+    }, { passive: true }));
     root.onclick = (e) => {
+      const gs = e.target.closest('[data-gal],[data-photo]');
+      if (gs?.dataset?.gal) { const tr = gs.parentElement.querySelector('.gal-track'), n = tr.children.length, k = Math.round(tr.scrollLeft / tr.clientWidth);
+        tr.scrollTo({ left: ((k + +gs.dataset.gal + n) % n) * tr.clientWidth, behavior: 'smooth' }); return; }
+      if (gs?.dataset?.photo) { Viewer.open(gs.dataset.photo, +gs.dataset.i); return; }
       const bd = e.target.closest('[data-bday]');
       if (bd?.dataset?.bday !== undefined) {
         const body = $('#sched-body'), scrollLeft = $('.sched-days', body)?.scrollLeft || 0;
