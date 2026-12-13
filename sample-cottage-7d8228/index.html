@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Сосновый край — Коттеджи посуточно</title>
-<meta name="description" content="Своя баня, мангал и тишина. Выберите домик и даты — бронь закрепляется сразу.">
+<meta name="description" content="30 минут от Новосибирска. Три дома с мангалом, баня и чан — за отдельную плату. Выберите даты и дом — бронь закрепляется сразу.">
 <meta property="og:title" content="Сосновый край — Коттеджи посуточно">
-<meta property="og:description" content="Своя баня, мангал и тишина. Выберите домик и даты — бронь закрепляется сразу.">
+<meta property="og:description" content="30 минут от Новосибирска. Три дома с мангалом, баня и чан — за отдельную плату. Выберите даты и дом — бронь закрепляется сразу.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#335745">
 <link rel="manifest" href="manifest.webmanifest">
@@ -32,6 +32,7 @@
   --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06);
   --shadow-lg: 0 24px 64px rgba(15, 23, 42, .18);
   --demo-bar: 44px; --head-w: 600; --rule: var(--line);
+  --mobile-booking-height: calc(65px + env(safe-area-inset-bottom, 0px));
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 120px; }
@@ -291,8 +292,10 @@ h2, h3 { text-wrap: balance; }
 @media (min-width: 760px) { .strip-nav { display: flex; } }
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .strip::-webkit-scrollbar { display: none; }
-@media (min-width: 760px) { .strip { grid-auto-columns: calc(50% - 8px); } }
-@media (min-width: 1100px) { .strip { grid-auto-columns: calc(33.33% - 11px); } }
+@media (min-width: 760px) {
+  .strip { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(12, minmax(0, 1fr)); overflow: visible; scroll-snap-type: none; }
+  .strip .shot { grid-column: span var(--gallery-span, 4); min-width: 0; }
+}
 .shot { margin: 0; scroll-snap-align: start; }
 .shot > div { aspect-ratio: 4 / 3; border-radius: var(--radius); background: var(--rule) center / cover no-repeat; }
 .shot figcaption { padding-top: 8px; font-size: 14px; }
@@ -342,13 +345,16 @@ h2, h3 { text-wrap: balance; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .pay-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-.mobile-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 39; display: flex; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--rule); }
+.mobile-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 39; display: flex; gap: 8px; height: var(--mobile-booking-height); padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--rule); }
 .mobile-cta .btn-ghost { width: 52px; flex: none; padding: 0; }
 @media (min-width: 760px) { .mobile-cta { display: none; } }
 
-.cookie { position: fixed; left: 16px; bottom: 84px; z-index: 45; max-width: 420px; padding: 16px; border-radius: 14px; background: #0b1220; color: #e2e8f0; font-size: 13px; box-shadow: var(--shadow-lg); display: grid; gap: 10px; }
+.cookie { position: fixed; left: 8px; right: 8px; bottom: calc(var(--mobile-booking-height) + 6px); z-index: 45; padding: 6px 10px; border-radius: 8px; background: #0b1220; color: #e2e8f0; font-size: 12px; line-height: 18px; box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cookie .btn { flex: none; }
 .cookie a { color: #fff; }
-@media (min-width: 760px) { .cookie { bottom: 16px; } }
+@media (min-width: 760px) { .cookie { left: auto; right: 16px; bottom: 16px; width: 320px; } }
+/* На первом визите оставляем под текстом фото-hero место для обеих нижних полос. */
+@media (max-width: 759px) { .site:has(.cookie) .hero-photo { padding-bottom: calc(28px + var(--mobile-booking-height) + 56px); } }
 
 /* ---------- Окна ---------- */
 .modal-wrap { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, .45); display: flex; align-items: flex-end; justify-content: center; opacity: 0; transition: opacity .2s; }
@@ -379,6 +385,8 @@ h2, h3 { text-wrap: balance; }
 .xopt .ic { width: 16px; height: 16px; color: var(--accent); }
 .xopt.on { border-color: var(--accent); background: var(--accent-softer); box-shadow: inset 0 0 0 1px var(--accent); }
 .xopt.on b { color: var(--accent-ink); }
+.xopt:disabled { opacity: .5; cursor: not-allowed; }
+.xopt small { display: block; color: var(--muted); }
 .tg-demo { margin-top: 16px; padding: 14px; border-radius: 14px; background: #e7ebf0 linear-gradient(160deg, #d6e4c8, #c9dcd8); }
 .tg-cap { display: flex; align-items: center; gap: 6px; font: 600 13px var(--font-ui); color: #2b5278; margin-bottom: 10px; }
 .tg-cap .ic { width: 14px; height: 14px; }
@@ -625,29 +633,92 @@ p .ic, .small .ic { display: inline-block; vertical-align: -3px; width: 15px; he
 @media (max-width: 640px) { .seg .lbl-short { display: inline; } }
 
 /* ---------- Шахматка (посуточно) ---------- */
-.chess-grid { display: grid; position: relative; width: max-content; }
-.chess-hd { position: sticky; top: 0; z-index: 3; background: #fff; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); padding: 6px 0; text-align: center; line-height: 1.15; }
-.chess-hd b { display: block; font-size: 15px; }
-.chess-hd small { display: block; font-size: 10px; color: var(--muted); }
-.chess-hd.we { background: #fafafa; }
-.chess-hd.hol b { color: var(--accent); }
-.chess-hd.today { background: var(--accent-soft); }
-.chess-corner, .chess-name { position: sticky; left: 0; z-index: 4; background: #fff; border-right: 1px solid var(--line); }
-.chess-corner { z-index: 5; display: grid; place-items: center; font: 600 12px var(--font-ui); color: var(--muted); }
-.chess-name { padding: 10px; border-bottom: 1px solid var(--line); height: 56px; }
-.chess-name b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.chess-name small { color: var(--muted); font-size: 12px; }
-.chess-row { position: relative; display: flex; height: 56px; border-bottom: 1px solid var(--line); overflow: hidden; }
-.chess-cell { width: 64px; flex: none; border: 0; border-left: 1px solid var(--line); background: transparent; cursor: copy; font: 500 11px var(--font-ui); color: var(--faint); }
-.chess-cell.we { background: #fafafa; }
-.chess-cell:hover:not(.na) { background: var(--accent-softer); color: var(--accent-ink); }
+/* ---------- Шахматка: зоны строки — проживание (48) · часы (24, если есть) · цена (24) ---------- */
+.chess { --day-line: #E5E9EE; --we: #F7F8FA; --today: color-mix(in srgb, var(--accent) 7%, #fff); position: relative; }
+.cal.chess { overflow: visible; max-height: none; border: 0; background: transparent; border-radius: 0; }
+.chess-name { grid-column: 1; }
+.chess-tots { display: grid; position: relative; z-index: 1; }
+.chess-grid { display: grid; position: relative; width: 100%; border: 1px solid var(--day-line); border-radius: 12px; overflow: hidden; background: #fff; }
+.chess-hd { position: sticky; top: 0; z-index: 3; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: #fff; border-bottom: 1px solid var(--day-line); border-left: 1px solid var(--day-line); line-height: 1.2; }
+.chess-hd small { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
+.chess-hd b { display: grid; place-items: center; min-width: 28px; height: 24px; padding: 0 4px; border-radius: 14px; font: 600 16px/1 var(--font-ui); color: var(--ink); font-variant-numeric: tabular-nums; }
+.chess-hd em { position: absolute; top: 4px; left: 6px; font: 600 10px/1 var(--font-ui); font-style: normal; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.chess-hd.we { background: var(--we); }
+.chess-hd.today { background: var(--today); }
+.chess-hd.today b { background: var(--accent); color: #fff; height: 28px; border-radius: 14px; }
+.chess-hd.mstart, .ccol.mstart { border-left: 2px solid #CBD5E1; }
+.hol-dot { width: 5px; height: 5px; border-radius: 50%; background: #D92D20; }
+.chess-corner, .chess-name { position: sticky; left: 0; z-index: 4; background: #fff; border-right: 1px solid var(--day-line); }
+.chess-corner { z-index: 5; border-left: 0; }
+.chess-name { display: flex; align-items: flex-start; padding: 12px; border-bottom: 1px solid var(--day-line); height: 72px; }
+.chess-name b { font: 600 14px/18px var(--font-ui); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.has-hours .chess-name, .has-hours .chess-row { height: 96px; }
+/* фон столбцов (выходные, сегодня, смена месяца) — отдельным слоем под строками */
+.chess-cols { display: grid; position: relative; z-index: 0; pointer-events: none; }
+.ccol { border-left: 1px solid var(--day-line); }
+.ccol.today { box-shadow: inset 2px 0 0 color-mix(in srgb, var(--accent) 35%, transparent); }
+.chess-row { position: relative; z-index: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 72px; border-bottom: 1px solid var(--day-line); }
+.chess-cell { position: relative; border: 0; background: transparent; padding: 0; cursor: pointer; }
 .chess-cell.na { cursor: default; }
-.sbar { position: absolute; top: 8px; height: 40px; border-radius: 8px; background: var(--accent); color: #fff; padding: 3px 20px 3px 8px; font-size: 11px; line-height: 1.25; overflow: hidden; white-space: nowrap; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
-.sbar b { font-size: 12px; }
-.sbar .ic { position: absolute; right: 6px; top: 5px; width: 12px; height: 12px; }
-.sbar.avito { background: #E8792B; }
-.sbar.came { opacity: .75; }
-.sbar.noshow { background: var(--bad); }
+.chess-cell .cell-plus { position: absolute; top: 6px; right: 6px; width: calc(50% - 8px); height: 36px; display: grid; place-items: center; border-radius: 6px; color: var(--accent); opacity: 0; transition: opacity .12s; }
+.chess-cell .cell-plus .ic { width: 16px; height: 16px; }
+.chess-cell .cell-price { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; display: grid; place-items: center; font: 500 12px/16px var(--font-ui); font-variant-numeric: tabular-nums; color: #526174; }
+.chess-cell::before { content: ''; position: absolute; inset: 0 0 0 1px; background: transparent; transition: background .12s; }
+.chess-cell:not(.na):hover::before { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.chess-cell:not(.na):hover .cell-plus { opacity: 1; }
+.chess-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* полоса проживания */
+.sbar { position: absolute; top: 6px; height: 36px; z-index: 2; display: flex; align-items: center; gap: 2px; padding: 0 8px; border-radius: 6px; background: var(--accent); color: #fff; overflow: hidden; white-space: nowrap; cursor: pointer; font: 400 11px/14px var(--font-ui); }
+.sbar .sb-t { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.sbar .sb-t b { font: 600 13px/16px var(--font-ui); overflow: hidden; text-overflow: ellipsis; }
+.sbar .sb-t span { opacity: .85; font-variant-numeric: tabular-nums; }
+.sbar.bare { padding: 0; }
+.sbar.cut-l { border-top-left-radius: 0; border-bottom-left-radius: 0; padding-left: 2px; }
+.sbar.cut-r { border-top-right-radius: 0; border-bottom-right-radius: 0; padding-right: 2px; }
+.sbar .ic { width: 12px; height: 12px; flex: none; opacity: .8; }
+.sbar.bare .ic { display: none; }
+.sbar:hover { box-shadow: inset 0 0 0 2px rgba(16, 24, 40, .25); }
+.sbar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sbar.unpaid { background: color-mix(in srgb, var(--accent) 12%, #fff); color: color-mix(in srgb, var(--accent) 80%, #000); border: 1px dashed var(--accent); }
+.sbar.avito { background: #B54708; }
+.sbar.unpaid.avito { background: #FFF1E6; color: #873508; border-color: #B54708; }
+.sbar.came::after { content: ''; position: absolute; left: 6px; right: 6px; bottom: 3px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .85); }
+.sbar.noshow { background: repeating-linear-gradient(135deg, #FEE4E2 0 5px, #FDA29B 5px 6px); color: #912018; border: 0; }
+/* почасовые записи — подписанная плашка в своей дорожке; дорожка подписана в колонке объектов */
+.chess-hours { position: absolute; left: 0; right: 0; top: 46px; height: 26px; z-index: 2; pointer-events: none; }
+.chess-hours .hrsday { position: absolute; top: 0; height: 26px; padding: 0 6px; pointer-events: auto; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.hchip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; height: 22px; padding: 0 7px 0 6px; border-radius: 11px; background: #EBE4F9; color: #5A35A8; font: 600 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.hchip .ic { width: 12px; height: 12px; flex: none; }
+.hchip em { font-style: normal; font-weight: 500; color: #7A5CC4; }
+.hrsday:hover .hchip, .hrsday:focus-visible .hchip { background: #6941B8; color: #fff; }
+.hrsday:hover .hchip em, .hrsday:focus-visible .hchip em { color: #E6DCFA; }
+.hrsday:focus-visible { outline: none; }
+.chess-name { flex-direction: column; justify-content: flex-start; }
+.has-hours .chess-name { position: sticky; padding-top: 8px; }
+.has-hours .chess-name b { font-size: 13px; line-height: 16px; }
+.lane-cap { position: absolute; left: 12px; top: 52px; display: inline-flex; align-items: center; gap: 4px; font: 500 11px/14px var(--font-ui); color: #6941B8; white-space: nowrap; }
+.lane-cap .ic { width: 12px; height: 12px; }
+/* итог по дням */
+.chess .chess-name.chess-tot-name { height: 36px; align-items: center; padding: 0 12px; font: 600 12px var(--font-ui); color: var(--muted); border-bottom: 0; }
+.chess-tot { display: grid; place-items: center; height: 36px; position: relative; z-index: 1; border-left: 1px solid var(--day-line); font: 500 13px var(--font-ui); font-variant-numeric: tabular-nums; color: var(--ink); background: #FCFCFD; }
+.chess-tot.zero, .chess-tot.past { color: #98A2B3; }
+.chess-tot.one { color: #92400E; font-weight: 700; }
+/* легенда и подсказка */
+.chess-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font: 12px/16px var(--font-ui); color: var(--muted); }
+.chess-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lg { width: 22px; height: 12px; border-radius: 3px; background: var(--accent); position: relative; }
+.lg.unpaid { background: color-mix(in srgb, var(--accent) 12%, #fff); border: 1px dashed var(--accent); }
+.lg.avito { background: #B54708; }
+.lg.came::after { content: ''; position: absolute; left: 3px; right: 3px; bottom: 2px; height: 2px; background: #fff; }
+.lg.noshow { background: repeating-linear-gradient(135deg, #FEE4E2 0 3px, #FDA29B 3px 4px); }
+.lg.hours { background: #EBE4F9; border-radius: 6px; }
+.chess-tip { position: fixed; z-index: 80; width: 272px; padding: 12px 14px; border-radius: 10px; background: #fff; border: 1px solid #E4E7EC; box-shadow: 0 6px 20px rgba(16, 24, 40, .12); font: 13px/18px var(--font-ui); color: var(--ink); pointer-events: none; display: flex; flex-direction: column; gap: 2px; }
+.chess-tip[hidden] { display: none; }
+.chess-tip b { font: 600 15px/20px var(--font-ui); margin-bottom: 2px; }
+.chess-tip span { color: #475467; }
+.chess.is-phone .chess-name { padding: 10px 8px; }
+.chess.is-phone .chess-name b { font-size: 12px; line-height: 15px; -webkit-line-clamp: 3; }
+.chess.is-phone .chess-cell .cell-price { font-size: 11px; }
 
 /* ---------- Переключатель «Посуточно / По часам» ---------- */
 .mode-seg { display: flex; padding: 4px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); margin-bottom: 14px; }
@@ -655,8 +726,323 @@ p .ic, .small .ic { display: inline-block; vertical-align: -3px; width: 15px; he
 .mode-seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
 .mode-seg .ic { width: 16px; height: 16px; }
 .sbar.hourly { top: 14px; height: 28px; z-index: 2; background: #7C5CC4; padding: 2px 6px; font-size: 10px; }
+
+/* ---------- Пробный вариант board (баня): факты и свободное время на первом экране ---------- */
+.mono { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1.5px solid var(--accent); border-radius: 50%; color: var(--accent); font: 700 16px/1 var(--font-head); letter-spacing: .02em; }
+[data-layout="board"] .logo-name { font-size: 20px; }
+[data-layout="board"] h1, [data-layout="board"] h2, [data-layout="board"] h3 { letter-spacing: 0; }
+.hero-board { padding: 28px 0 36px; }
+.hero-board .wrap { display: grid; gap: 28px; align-items: start; }
+.hero-board .hero-meta { text-transform: none; font-size: 15px; color: var(--accent-ink); font-weight: 600; margin-bottom: 10px; }
+.hero-board h1 { font-size: clamp(34px, 4.6vw, 58px); line-height: 1.05; max-width: 14ch; margin-bottom: 14px; }
+.hero-board .lead { font-size: 18px; max-width: 34em; }
+.hero-board .hero-actions { margin-top: 20px; }
+.hero-board .hero-phone small { font-weight: 400; color: var(--muted); font-size: 14px; }
+.bboard { margin-top: 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 4px 18px 10px; }
+.bboard-head { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 10px; border-bottom: 2px solid var(--ink); }
+.bboard-head b { font: 700 21px/1.2 var(--font-head); }
+.bboard-head span { color: var(--muted); font-size: 15px; }
+.bboard-row { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.bboard-name b { display: block; font-size: 17px; }
+.bboard-name span { font-size: 14px; color: var(--muted); }
+.bboard-times { display: flex; flex-wrap: wrap; gap: 6px; }
+.bboard-times .tchip { min-width: 68px; height: 40px; font-size: 16px; }
+.bboard-times .tchip:hover { border-color: var(--accent); color: var(--accent-ink); }
+.bboard-all { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 0; border: 0; background: none; cursor: pointer; font-weight: 600; color: var(--accent-ink); }
+.bboard-all .ic { width: 16px; height: 16px; }
+.hb-media { margin: 0; }
+.hb-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--rule); }
+.hb-media figcaption { margin-top: 12px; }
+.hb-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin: 0; border-top: 1px solid var(--rule); }
+.hb-facts div { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule); }
+.hb-facts dt { font: 700 26px/1.1 var(--font-head); font-variant-numeric: tabular-nums; }
+.hb-facts dd { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.hb-note { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+@media (min-width: 900px) {
+  .hero-board { padding: 48px 0 56px; }
+  .hero-board .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+  .bboard-row { grid-template-columns: minmax(150px, 1fr) auto; align-items: center; }
+  .bboard-times { justify-content: flex-end; }
+  .hb-media { position: sticky; top: 130px; }
+  .hb-media img { aspect-ratio: 4 / 3.4; }
+  .hb-facts { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+}
+@media (max-width: 899px) { .hero-board .hb-media img { aspect-ratio: 16 / 10; } .hero-board .lead { font-size: 16px; } .bboard { margin-top: 18px; padding: 2px 14px 8px; } }
+@media (max-width: 479px) { .bboard-row { grid-template-columns: 1fr auto; align-items: center; } .bboard-times { justify-content: flex-end; max-width: 150px; } .bboard-times .tchip { min-width: 62px; height: 38px; } }
+
+/* ---------- Вариант board, второй шаг: лёгкая антиква и ритм разделов (из версии А), нумерация и расписание (из Ember) ---------- */
+[data-layout="board"] { --rule-strong: color-mix(in srgb, var(--ink) 80%, transparent); }
+[data-layout="board"] h1, [data-layout="board"] h2, [data-layout="board"] h3, [data-layout="board"] .bboard-head b, [data-layout="board"] .hb-facts dt { font-weight: 400; letter-spacing: -.012em; }
+[data-layout="board"] .hero-board h1 { font-size: clamp(38px, 5vw, 66px); line-height: 1.02; max-width: 13ch; }
+[data-layout="board"] .item-body h3 { font-weight: 400; font-size: clamp(24px, 2.6vw, 32px); }
+[data-layout="board"] .logo-name { font-weight: 500; }
+[data-layout="board"] .section { padding: 56px 0; }
+[data-layout="board"] .section-head.bh { display: grid; grid-template-columns: 1fr; gap: 10px 40px; align-items: end; padding-bottom: 18px; margin-bottom: 0; border-bottom: 2px solid var(--ink); }
+[data-layout="board"] .section-head.bh h2 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.02; }
+[data-layout="board"] .section-head.bh p { flex-basis: auto; max-width: 440px; font-size: 15px; }
+[data-layout="board"] .section-head.bh + * { margin-top: 0; }
+.kicker { display: block; margin-bottom: 10px; font: 600 14px/1.3 var(--font-body); color: var(--accent-ink); letter-spacing: .01em; }
+[data-layout="board"] .catalog-rows { border-top: 0; }
+[data-layout="board"] .catalog-rows .item { position: relative; padding: 26px 0; }
+.item-n { display: none; }
+.item-next { padding: 0; border: 0; background: none; cursor: pointer; font: 500 14px var(--font-body); color: var(--accent-ink); text-align: right; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+[data-layout="board"] .catalog-rows .item.has-img { grid-template-columns: 112px 1fr; }
+[data-layout="board"] .item-side { flex-wrap: wrap; row-gap: 6px; }
+[data-layout="board"] .item-price { font: 400 26px/1.1 var(--font-head); }
+/* расписание — тёмная полоса */
+.sched { background: #2C221B; color: #F3EADC; --rule: rgba(243, 234, 220, .18); }
+.sched .section-head.bh { border-bottom-color: rgba(243, 234, 220, .6); }
+.sched .section-head p, .sched .sched-name span { color: rgba(243, 234, 220, .66); }
+.sched .kicker { color: #E7A27F; }
+.sched-days { display: flex; gap: 6px; overflow-x: auto; padding: 18px 0 16px; scrollbar-width: none; }
+.sched-days::-webkit-scrollbar { display: none; }
+.sday { flex: 0 0 66px; display: grid; justify-items: center; gap: 1px; padding: 8px 4px; border: 1px solid rgba(243, 234, 220, .22); border-radius: var(--radius); background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.sday small { font-size: 12px; opacity: .75; }
+.sday b { font: 400 24px/1.1 var(--font-head); }
+.sday:hover { border-color: rgba(243, 234, 220, .6); }
+.sday.on { background: #F3EADC; color: #2C221B; border-color: #F3EADC; }
+.sday.full { opacity: .45; }
+.sched-row { display: grid; gap: 10px; padding: 16px 0; border-top: 1px solid rgba(243, 234, 220, .16); }
+.sched-name b { display: block; font: 400 22px/1.2 var(--font-head); }
+.sched-name span { font-size: 14px; }
+.sched-times { display: flex; flex-wrap: wrap; gap: 6px; }
+.sched .tchip { background: transparent; color: #F3EADC; border-color: rgba(243, 234, 220, .35); height: 40px; min-width: 70px; }
+.sched .tchip:hover { background: #F3EADC; color: #2C221B; border-color: #F3EADC; }
+.sched-none { color: rgba(243, 234, 220, .55); font-size: 15px; align-self: center; }
+/* галерея мозаикой */
+.strip.mosaic { margin-top: 24px; }
+.strip.mosaic .shot figcaption { color: var(--muted); font-size: 14px; }
+/* отзывы журналом */
+.journal { margin-top: 4px; }
+.jrow { display: grid; gap: 6px 28px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.jmeta { font-size: 14px; color: var(--muted); }
+.jrow blockquote { margin: 0; font: 400 clamp(19px, 1.9vw, 23px)/1.4 var(--font-head); font-style: italic; }
+.jwho { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 15px; }
+.jwho small { color: var(--muted); }
+@media (min-width: 900px) {
+  [data-layout="board"] .section { padding: 96px 0; }
+  [data-layout="board"] .section-head.bh { grid-template-columns: 1fr auto; }
+  [data-layout="board"] .section-head.bh > p, [data-layout="board"] .section-head.bh > a { justify-self: end; text-align: right; }
+  [data-layout="board"] .catalog-rows .item { grid-template-columns: 1fr 260px; padding: 32px 0 32px 56px; }
+  [data-layout="board"] .catalog-rows .item.has-img { grid-template-columns: 300px 1fr 240px; gap: 12px 36px; }
+  [data-layout="board"] .catalog-rows .item-img { aspect-ratio: 10 / 7; }
+  [data-layout="board"] .item-side { flex-direction: column; align-items: flex-end; justify-content: flex-start; }
+  .item-n { display: block; position: absolute; left: 0; top: 30px; font: 400 30px/1 var(--font-head); color: var(--accent-ink); }
+  .sched-days { flex-wrap: wrap; overflow: visible; }
+  .sday { flex: 1 1 0; min-width: 0; }
+  .sched-row { grid-template-columns: 300px 1fr; align-items: center; padding: 18px 0; }
+  .strip.mosaic .shot:nth-child(-n+2) > div { aspect-ratio: auto; height: 460px; }
+  .strip.mosaic .shot > div { aspect-ratio: auto; height: 380px; }
+  .jrow { grid-template-columns: 170px 1fr 200px; align-items: baseline; padding: 26px 0; }
+  .jwho { flex-direction: column; align-items: flex-end; text-align: right; gap: 2px; }
+}
+@media (max-width: 759px) {
+  .strip.mosaic { display: grid; grid-auto-flow: row; grid-template-columns: 1fr 1fr; grid-auto-columns: auto; overflow: visible; gap: 10px; }
+  .strip.mosaic .shot:first-child { grid-column: 1 / -1; }
+  .strip.mosaic .shot > div { aspect-ratio: 1; }
+  .strip.mosaic .shot:first-child > div, .strip.mosaic .shot:last-child:nth-child(even) > div { aspect-ratio: 4 / 3; }
+  .strip.mosaic .shot:last-child:nth-child(even) { grid-column: 1 / -1; }
+}
+.serif-price { font: 400 24px/1.1 var(--font-head) !important; }
+[data-layout="board"] .faq, [data-layout="board"] .promos, [data-layout="board"] .pricelist { margin-top: 0; }
+[data-layout="board"] .pricelist { border-top: 0; }
+
+/* ---------- board, правки по ревью Астры ---------- */
+[data-layout="board"] { --muted: #665E55; font-size: 16.5px; }
+[data-layout="board"] .wrap { width: min(1260px, 100% - 32px); }
+[data-layout="board"] .section-alt { background: #F1E9DC; border-color: #E2D5C2; }
+[data-layout="board"] .small, [data-layout="board"] .muted.small { font-size: 14px; }
+.steam { width: 34px; height: 34px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+[data-layout="board"] .logo-name { font-size: 24px; }
+[data-layout="board"] .kicker { font: 400 18px/1 var(--font-head); color: var(--accent-ink); margin-bottom: 8px; }
+.sched .kicker { color: #E7A27F; }
+/* первый экран: области «текст / запись» слева, фото справа на всю высоту */
+.hero-board .wrap { grid-template-areas: "text" "media" "book"; }
+.hb-text { grid-area: text; } .hb-media { grid-area: media; } .hb-book { grid-area: book; }
+.hero-board .hb-book .bboard { margin-top: 0; }
+.hero-board .hero-meta a { color: inherit; text-decoration: none; }
+.tchip-next { min-width: 0 !important; padding: 0 12px; font-weight: 500 !important; color: var(--accent-ink); border-style: dashed; }
+.sched .tchip-next { color: #F3EADC; }
+@media (min-width: 900px) {
+  .hero-board .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "text media" "book media"; grid-template-rows: auto 1fr; gap: 24px 64px; }
+  .hb-media { position: static; display: flex; flex-direction: column; height: 100%; }
+  .hb-media img { flex: 1; min-height: 560px; aspect-ratio: auto !important; height: 100%; }
+  [data-layout="board"] .catalog-rows .item.has-img { grid-template-columns: 340px 1fr 250px; }
+  [data-layout="board"] .catalog-rows .item-img { aspect-ratio: 340 / 230; }
+  [data-layout="board"] .item-body h3 { font-size: 35px; }
+  [data-layout="board"] .item-price { font-size: 31px; }
+  [data-layout="board"] .item-side .btn-sm { height: 44px; padding: 0 18px; font-size: 15px; }
+  .sched-row { grid-template-columns: 260px 1fr; }
+  [data-layout="board"] .extras .pricelist.compact { columns: 2; column-gap: 48px; }
+  [data-layout="board"] .extras .pricelist.compact .prow { break-inside: avoid; }
+}
+@media (max-width: 899px) {
+  [data-layout="board"] .hero-board h1 { font-size: 38px; }
+  .hero-board .hb-media img { aspect-ratio: 16 / 10; max-height: 230px; }
+  .hb-facts { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 759px) {
+  .strip.mosaic { gap: 8px; }
+  .strip.mosaic .shot { grid-column: auto !important; }
+  .strip.mosaic .shot:nth-child(3n+1) { grid-column: 1 / -1 !important; }
+  .strip.mosaic .shot > div { aspect-ratio: 1 !important; }
+  .strip.mosaic .shot:nth-child(3n+1) > div { aspect-ratio: 16 / 10 !important; }
+  [data-layout="board"] .catalog-rows .item-side { display: grid; grid-template-columns: 1fr auto; align-items: end; }
+  [data-layout="board"] .item-next { grid-column: 1 / -1; text-align: left; }
+}
+
+[data-layout="board"] .extras { max-width: none; }
+.jempty { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; padding: 28px 0 8px; color: var(--muted); }
+.jempty .big { font: 400 64px/1 var(--font-head); color: var(--ink); }
+
+/* ---------- board, посуточно: дома крупными рядами ---------- */
+.catalog-stack { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.catalog-stack .item { position: relative; display: grid; gap: 18px; padding: 28px 0; border-bottom: 1px solid var(--line); background: none; border-radius: 0; box-shadow: none; }
+.catalog-stack .item-img { aspect-ratio: 4 / 3; border-radius: 4px; background-size: cover; background-position: center; }
+.catalog-stack .item-n { font: 400 30px/1 var(--font-head); color: var(--accent-ink); }
+.catalog-stack .item-body h3 { font: 400 32px/1.1 var(--font-head); margin: 0 0 8px; }
+.catalog-stack .item-side { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.catalog-stack .item-price { font: 400 30px/1 var(--font-head); }
+.catalog-stack .item-price small { display: block; font: 400 14px var(--font-body, inherit); color: var(--muted); margin-top: 4px; }
+.catalog-stack .item-side .btn-sm { height: 44px; padding: 0 20px; font-size: 15px; }
+.catalog-stack .item-next { flex-basis: 100%; text-align: left; }
+.tchip-stay { min-width: 0 !important; padding: 0 14px; }
+@media (min-width: 900px) {
+  .catalog-stack .item.has-img { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; column-gap: 48px; padding: 48px 0; }
+  .catalog-stack .item-img { grid-row: 1 / 3; grid-column: 1; aspect-ratio: 3 / 2; }
+  .catalog-stack .item-n { position: absolute; top: 48px; left: -56px; }
+  .catalog-stack .item-body { grid-column: 2; align-self: end; }
+  .catalog-stack .item-side { grid-column: 2; align-self: start; padding-top: 18px; border-top: 1px solid var(--line); }
+  .catalog-stack .item.has-img:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .catalog-stack .item.has-img:nth-child(even) .item-img { grid-column: 2; }
+  .catalog-stack .item.has-img:nth-child(even) .item-body, .catalog-stack .item.has-img:nth-child(even) .item-side { grid-column: 1; }
+  .catalog-stack .item-body h3 { font-size: 40px; }
+}
+@media (max-width: 1399px) { .catalog-stack .item-n { position: static; } }
+.catalog-stack .item-side { flex-direction: row !important; justify-content: flex-start !important; align-items: center !important; text-align: left !important; }
+.catalog-stack .item-price { margin-right: 8px; }
+
+/* ---------- board, правки по ревью коттеджей (Астра + Ember) ---------- */
+/* первый экран на телефоне: заголовок → табло → фото → цифры */
+@media (max-width: 899px) {
+  .hero-board .wrap { grid-template-areas: "text" "book" "media"; gap: 18px; }
+  .hero-board { padding-top: 18px; }
+  [data-layout="board"] .hero-board h1 { font-size: 34px; margin-bottom: 10px; }
+  .hero-board .lead { font-size: 15.5px; }
+  .hero-board .hb-media img { max-height: 190px; }
+  .hb-facts { margin-top: 10px; }
+  .hb-facts dt { font-size: 24px !important; }
+}
+/* табло: имя и вместимость слева, срок и цена справа */
+.bboard-times .tchip-stay { height: auto; min-height: 40px; padding: 6px 12px; font-size: 15px; line-height: 1.2; white-space: nowrap; }
+.tchip-stay b { font-weight: 600; }
+@media (max-width: 479px) {
+  .bboard-row { grid-template-columns: 1fr; gap: 6px; }
+  .bboard-times { justify-content: flex-start; max-width: none; }
+}
+/* даты заезда: строка дома — дом слева, «18–19 дек · 1 ночь» и кнопка-цена справа */
+.stay-slot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.stay-when { font-size: 15px; white-space: nowrap; }
+.sched .stay-slot .tchip { height: 44px; padding: 0 16px; font-weight: 600; white-space: nowrap; }
+@media (min-width: 900px) { .sched-times { justify-content: flex-end; } .stay-slot { justify-content: flex-end; } }
+/* на телефоне и планшете все 14 дней сразу, сеткой 2×7 */
+@media (max-width: 899px) {
+  .sched-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; overflow: visible; padding: 16px 0 14px; }
+  .sday { min-width: 0; padding: 7px 2px; }
+  .sday b { font-size: 21px; }
+  .sday small { font-size: 10.5px; line-height: 1.15; text-align: center; }
+}
+.sday.full { opacity: 1; color: rgba(243, 234, 220, .62); border-style: dashed; }
+.sday.full.on { color: #2C221B; }
+/* пояснение к разделу — под заголовком, слева */
+@media (min-width: 900px) {
+  [data-layout="board"] .section { padding: 72px 0; }
+  [data-layout="board"] .section-head.bh > p { grid-column: 1; justify-self: start; text-align: left; max-width: 560px; }
+}
+/* праздничные ночи — продолжение тёмного блока дат */
+[data-layout="board"] .sched + .holiday { background: #2C221B; color: #F3EADC; padding-top: 0; }
+[data-layout="board"] .sched + .holiday .wrap { border-top: 1px solid rgba(243, 234, 220, .18); padding-top: 32px; }
+[data-layout="board"] .sched + .holiday h2 { font-weight: 400; color: #E7A27F; }
+[data-layout="board"] .sched + .holiday p { color: rgba(243, 234, 220, .72); }
+[data-layout="board"] .sched + .holiday .hday { border-color: rgba(243, 234, 220, .35); color: #F3EADC; }
+[data-layout="board"] .sched + .holiday .hday:hover { background: #F3EADC; color: #2C221B; }
+[data-layout="board"] .sched + .holiday .hday.full:hover { background: transparent; color: #F3EADC; }
+[data-layout="board"] .sched + .holiday .hday b { font-weight: 400; }
+/* дома рядами: текст по центру высоты фото, фото ниже, без номеров у края */
+.catalog-stack .item-n { display: none; }
+.catalog-stack .perk-paid { display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 99px; color: var(--accent-ink); font-size: 14px; }
+.catalog-stack .item-paid { margin: 10px 0 0; }
+.catalog-stack .item-price small b { font-weight: 600; color: var(--ink); }
+[data-layout="board"] .item-next { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px dashed color-mix(in srgb, var(--accent-ink) 60%, transparent); border-radius: var(--radius); background: transparent; color: var(--accent-ink); font: 500 15px var(--font-body, inherit); cursor: pointer; }
+[data-layout="board"] .item-next:hover { border-style: solid; }
+.catalog-stack .item-next { flex-basis: auto; }
+@media (min-width: 900px) {
+  .catalog-stack .item.has-img { grid-template-rows: 1fr auto auto 1fr; padding: 40px 0; }
+  .catalog-stack .item-img { grid-row: 1 / 5; aspect-ratio: 16 / 10; }
+  .catalog-stack .item-body { grid-row: 2; align-self: auto; }
+  .catalog-stack .item-side { grid-row: 3; }
+}
+/* галерея: подпись сразу под своим фото */
+.strip.mosaic .shot { align-self: start; }
+/* шапка: меню прячется раньше, чем режется название; вместо него — «Меню» */
+.nav-menu { display: none; position: relative; margin-left: auto; }
+.nav-menu summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: var(--radius); cursor: pointer; font-size: 15px; }
+.nav-menu summary::-webkit-details-marker { display: none; }
+.nav-menu nav { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; display: grid; min-width: 200px; padding: 6px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.nav-menu nav a { padding: 10px 12px; color: var(--ink); text-decoration: none; font-size: 16px; }
+.nav-menu nav a:hover { background: var(--bg); }
+@media (max-width: 1179px) {
+  [data-layout="board"] .site-nav { display: none; }
+  [data-layout="board"] .nav-menu { display: block; }
+  [data-layout="board"] .nav-menu + .btn { margin-left: 0; }
+}
+@media (max-width: 479px) { [data-layout="board"] .site-head .btn-ghost.btn-sm { padding: 0 10px; } }
+/* правила: отбивка перед допуслугами */
+[data-layout="board"] .extras { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
+/* cookie: светлая и узкая, не спорит с кнопкой брони */
+[data-layout="board"] .cookie { background: var(--surface); color: var(--ink); border: 1px solid var(--rule); max-width: 300px; right: auto; }
+[data-layout="board"] .cookie a { color: var(--accent-ink); }
+[data-layout="board"] .cookie .btn { background: var(--ink) !important; color: var(--surface) !important; }
+@media (min-width: 760px) { [data-layout="board"] .cookie { right: 16px; left: auto; width: 300px; } }
+.nav-menu summary .ic { width: 18px; height: 18px; }
+@media (max-width: 479px) { [data-layout="board"] .nav-menu summary { font-size: 0; gap: 0; width: 40px; justify-content: center; padding: 0; } [data-layout="board"] .nav-menu summary .ic { width: 20px; height: 20px; } }
+
+/* ---------- board, квартиры: холодная городская палитра (тёмный блок дат — графит, акцент — синий бренда) ---------- */
+[data-layout="board"][data-niche="kvartiry"] { --muted: #5B646A; }
+[data-layout="board"][data-niche="kvartiry"] .section-alt { background: #E9ECEC; border-color: #D7DCDD; }
+[data-niche="kvartiry"] .sched, [data-layout="board"][data-niche="kvartiry"] .sched + .holiday { background: #1F272D; color: #EEF2F3; }
+[data-niche="kvartiry"] .sched { --rule: rgba(238, 242, 243, .18); }
+[data-niche="kvartiry"] .sched .section-head.bh { border-bottom-color: rgba(238, 242, 243, .6); }
+[data-niche="kvartiry"] .sched .section-head p, [data-niche="kvartiry"] .sched .sched-name span { color: rgba(238, 242, 243, .66); }
+[data-niche="kvartiry"] .sched .kicker, [data-layout="board"][data-niche="kvartiry"] .sched + .holiday h2 { color: #8FB4D6; }
+[data-niche="kvartiry"] .sday { border-color: rgba(238, 242, 243, .22); }
+[data-niche="kvartiry"] .sday.on { background: #EEF2F3; color: #1F272D; border-color: #EEF2F3; }
+[data-niche="kvartiry"] .sday.full { color: rgba(238, 242, 243, .6); }
+[data-niche="kvartiry"] .sday.full.on { color: #1F272D; }
+[data-niche="kvartiry"] .sched .tchip { color: #EEF2F3; border-color: rgba(238, 242, 243, .35); }
+[data-niche="kvartiry"] .sched .tchip:hover, [data-layout="board"][data-niche="kvartiry"] .sched + .holiday .hday:hover { background: #EEF2F3; color: #1F272D; border-color: #EEF2F3; }
+[data-niche="kvartiry"] .sched .tchip-next, [data-layout="board"][data-niche="kvartiry"] .sched + .holiday .hday { color: #EEF2F3; }
+[data-niche="kvartiry"] .sched-none, [data-layout="board"][data-niche="kvartiry"] .sched + .holiday p { color: rgba(238, 242, 243, .62); }
+[data-layout="board"][data-niche="kvartiry"] .sched + .holiday .wrap { border-top-color: rgba(238, 242, 243, .18); }
+[data-layout="board"][data-niche="kvartiry"] .sched + .holiday .hday { border-color: rgba(238, 242, 243, .35); }
+[data-layout="board"][data-niche="kvartiry"] .sched + .holiday .hday.full:hover { background: transparent; color: #EEF2F3; }
+.hero-board .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+@media (min-width: 900px) { [data-niche="kvartiry"] .sched-row { grid-template-columns: 380px 1fr; } }
+
+/* ---------- board, правки по второму ревью (коттеджи + квартиры) ---------- */
+.my-short { display: none; }
+[data-layout="board"] .cta-hour .ic { width: 16px; height: 16px; }
+@media (max-width: 1279px) { [data-layout="board"] .cta-hour { display: none; } }
+.mobile-cta .btn-hour { width: auto; flex: none; padding: 0 14px; gap: 6px; white-space: nowrap; }
+.mobile-cta .btn-hour .ic { width: 16px; height: 16px; }
+@media (max-width: 479px) {
+  [data-layout="board"] .my-full { display: none; }
+  [data-layout="board"] .my-short { display: inline; }
+  [data-layout="board"] .site-head .logo-name { font-size: 19px; }
+  [data-layout="board"] .site-head .steam { width: 30px; height: 30px; }
+}
 </style>
-<script>window.DEMO_CONFIG = {"meta": {"slug": "sample-cottage", "madeFor": "Загородный комплекс «Сосновый край»", "date": "11.12.2026", "sample": true}, "brand": {"name": "Сосновый край", "kind": "Коттеджи посуточно", "logoText": "СК", "style": "premium", "accent": "#335745"}, "business": {"city": "Новосибирск", "address": "Новосибирская обл., Бердск, ул. Примерная, 1", "lat": 54.758, "lon": 83.107, "hours": "Заезд 14:00, выезд 12:00, на связи ежедневно 9:00–22:00", "open": 9, "close": 22, "phone": "+7 (383) 000-00-00", "whatsapp": "https://wa.me/70000000000", "telegram": "https://t.me/example", "vk": "https://vk.com/example", "max": "", "rating": 4.9, "reviews": 87, "url2gis": "https://2gis.ru/novosibirsk"}, "niche": {"id": "kottedzhi", "booking": "dates", "resource": {"one": "Коттедж", "many": "Коттеджи", "pick": "Выберите коттедж"}, "checkIn": 14, "checkOut": 12, "minNights": 1, "holidayMinNights": 3, "deposit": 5000, "rules": [{"icon": "clock", "t": "Заезд и выезд", "v": "Заезд с 14:00, выезд до 12:00"}, {"icon": "moon", "t": "Тишина", "v": "С 23:00 до 8:00, без громкой музыки на улице"}, {"icon": "dog", "t": "С питомцами", "v": "Можно, предупредите заранее"}, {"icon": "shield", "t": "Залог", "v": "5 000 ₽ — замораживается на карте, не списывается"}], "clientWord": "гость", "clientWords": "гости"}, "hero": {"title": "Коттеджи в сосновом бору — 30 минут от Новосибирска", "subtitle": "Своя баня, мангал и тишина. Выберите домик и даты — бронь закрепляется сразу.", "bullets": ["Бронь онлайн 24/7", "Своя баня у каждого домика", "Самостоятельное заселение"]}, "services": [], "resources": [{"id": "taiga", "name": "Дом «Тайга»", "note": "до 8 гостей, баня", "capacity": 8, "icon": "trees", "price": 9500, "weekendPrice": 13500, "holidayPrice": 22000, "desc": "Двухэтажный дом из бруса в глубине участка, до соседей — 50 метров.", "perks": ["Баня на дровах", "Камин", "Мангальная зона", "3 спальни"]}, {"id": "bor", "name": "Дом «Бор»", "note": "до 6 гостей, чан", "capacity": 6, "icon": "home", "price": 7500, "weekendPrice": 10500, "holidayPrice": 17500, "desc": "Одноэтажный дом у кромки леса, к реке — тропинка через бор.", "perks": ["Горячий чан", "Терраса", "2 спальни", "Wi-Fi"]}, {"id": "shale", "name": "Шале «Опушка»", "note": "до 4 гостей", "capacity": 4, "icon": "tent-tree", "price": 5500, "weekendPrice": 7500, "holidayPrice": 12500, "desc": "Небольшое шале с панорамным окном в лес — для пары или маленькой семьи.", "perks": ["Панорамное окно", "Кухня", "Печь-камин"]}], "extras": [{"id": "banya", "name": "Протопить баню", "price": 1500, "icon": "flame"}, {"id": "chan", "name": "Горячий чан, вечер", "price": 3000, "icon": "waves"}, {"id": "drova", "name": "Дрова и угли для мангала", "price": 500, "icon": "beef"}, {"id": "late", "name": "Поздний выезд до 16:00", "price": 2000, "icon": "clock"}], "photos": "cottage", "prepay": {"enabled": true, "percent": 30, "cancelHours": 72}, "payments": {"provider": "ЮKassa", "endpoint": "", "others": ["Robokassa", "CloudPayments", "Т-Касса", "СБП"]}, "features": ["Своя баня или чан", "Постельное бельё и полотенца", "Парковка у дома", "Синхронизация с Авито и Суточно"], "gallery": [{"label": "Дом «Тайга» зимой", "icon": "snowflake"}, {"label": "Баня на дровах", "icon": "flame"}, {"label": "Гостиная с камином", "icon": "sofa"}, {"label": "Чан на террасе", "icon": "waves"}, {"label": "Сосновый бор", "icon": "trees"}, {"label": "Мангальная зона", "icon": "beef"}], "reviews": [{"name": "Анна", "rating": 5, "date": "ноябрь 2026", "text": "Забронировали «Тайгу» на выходные онлайн, код от двери пришёл накануне. Баня — огонь."}, {"name": "Сергей", "rating": 5, "date": "октябрь 2026", "text": "Тихо, чисто, лес прямо за окном. Удобно, что видно свободные даты сразу."}, {"name": "Ксения", "rating": 4, "date": "сентябрь 2026", "text": "Отличный чан и уютный дом. Дорога последние 2 км грунтовая, но проехали без проблем."}], "promos": [{"title": "Будни — минус 15%", "text": "Скидка на проживание с воскресенья по четверг."}, {"title": "Новый год", "text": "Праздничные ночи 30.12–02.01 — от 3 ночей, бронь с предоплатой."}], "faq": [{"q": "Как заселиться, если приедем поздно?", "a": "Заселение самостоятельное: за день до заезда пришлём адрес, схему и код от двери."}, {"q": "Что с залогом?", "a": "5 000 ₽ замораживаются на карте при заезде и автоматически размораживаются после выезда."}, {"q": "Можно ли отменить бронь?", "a": "Бесплатно — за 72 часа до заезда, предоплата вернётся полностью."}, {"q": "Вы есть на Авито?", "a": "Да. Календари синхронизированы, поэтому двойных броней не бывает."}], "pipeline": [{"id": "new", "name": "Новая", "color": "#3B82F6"}, {"id": "contact", "name": "Связались", "color": "#8B5CF6"}, {"id": "booked", "name": "Забронировал", "color": "#F59E0B"}, {"id": "done", "name": "Заехал", "color": "#10B981"}, {"id": "lost", "name": "Отказ", "color": "#94A3B8"}], "media": {"g1": "photos/g1.webp", "g2": "photos/g2.webp", "g3": "photos/g3.webp", "g4": "photos/g4.webp", "g5": "photos/g5.webp", "g6": "photos/g6.webp", "hero": "photos/hero.webp", "r-bor": "photos/r-bor.webp", "r-shale": "photos/r-shale.webp", "r-taiga": "photos/r-taiga.webp"}};</script>
+<script>window.DEMO_CONFIG = {"meta": {"slug": "sample-cottage", "boardHero": "g1", "madeFor": "Загородный комплекс «Сосновый край»", "date": "11.12.2026", "sample": true}, "brand": {"name": "Сосновый край", "kind": "Коттеджи посуточно", "logoText": "СК", "style": "premium", "layout": "board", "accent": "#335745"}, "business": {"city": "Новосибирск", "address": "Новосибирская обл., Бердск, ул. Примерная, 1", "lat": 54.758, "lon": 83.107, "hours": "Заезд 14:00, выезд 12:00, на связи ежедневно 9:00–22:00", "open": 9, "close": 22, "phone": "+7 (383) 000-00-00", "whatsapp": "https://wa.me/70000000000", "telegram": "https://t.me/example", "vk": "https://vk.com/example", "max": "", "rating": 4.9, "reviews": 87, "url2gis": "https://2gis.ru/novosibirsk"}, "niche": {"id": "kottedzhi", "booking": "dates", "resource": {"one": "Коттедж", "many": "Коттеджи", "pick": "Выберите коттедж"}, "checkIn": 14, "checkOut": 12, "minNights": 1, "holidayMinNights": 3, "deposit": 5000, "rules": [{"icon": "clock", "t": "Заезд и выезд", "v": "Заезд с 14:00, выезд до 12:00"}, {"icon": "moon", "t": "Тишина", "v": "С 23:00 до 8:00, без громкой музыки на улице"}, {"icon": "dog", "t": "С питомцами", "v": "Можно, предупредите заранее"}, {"icon": "shield", "t": "Залог", "v": "5 000 ₽ — замораживается на карте, не списывается"}], "clientWord": "гость", "clientWords": "гости"}, "hero": {"title": "Коттеджи в сосновом бору", "subtitle": "30 минут от Новосибирска. Три дома с мангалом, баня и чан — за отдельную плату. Выберите даты и дом — бронь закрепляется сразу.", "bullets": ["Бронь онлайн 24/7", "Баня или чан — по тарифу", "Самостоятельное заселение"]}, "services": [], "resources": [{"id": "taiga", "name": "Дом «Тайга»", "note": "до 8 гостей, баня", "capacity": 8, "icon": "trees", "price": 9500, "weekendPrice": 13500, "holidayPrice": 22000, "desc": "Двухэтажный дом из бруса в глубине участка, до соседей — 50 метров.", "perks": ["Баня на дровах", "Камин", "Мангальная зона", "3 спальни"]}, {"id": "bor", "name": "Дом «Бор»", "note": "до 6 гостей, чан", "capacity": 6, "icon": "home", "price": 7500, "weekendPrice": 10500, "holidayPrice": 17500, "desc": "Одноэтажный дом у кромки леса, к реке — тропинка через бор.", "perks": ["Горячий чан", "Терраса", "2 спальни", "Wi-Fi"]}, {"id": "shale", "name": "Шале «Опушка»", "note": "до 4 гостей", "capacity": 4, "icon": "tent-tree", "price": 5500, "weekendPrice": 7500, "holidayPrice": 12500, "desc": "Небольшое шале с панорамным окном в лес — для пары или маленькой семьи.", "perks": ["Панорамное окно", "Кухня", "Печь-камин"]}], "extras": [{"id": "banya", "name": "Протопить баню", "price": 1500, "icon": "flame", "per": "booking", "matches": ["баня", "баню", "бани"]}, {"id": "chan", "name": "Горячий чан, вечер", "price": 3000, "icon": "waves", "per": "booking", "perLabel": "за вечер", "matches": ["чан"]}, {"id": "drova", "name": "Дрова и угли для мангала", "price": 500, "icon": "beef"}, {"id": "late", "name": "Поздний выезд до 16:00", "price": 2000, "icon": "clock", "checkOut": "16:00"}], "photos": "cottage", "prepay": {"enabled": true, "percent": 30, "cancelHours": 72}, "payments": {"provider": "ЮKassa", "endpoint": "", "others": ["Robokassa", "CloudPayments", "Т-Касса", "СБП"]}, "features": ["Баня или чан — по тарифу", "Постельное бельё и полотенца", "Парковка у дома", "Синхронизация с Авито и Суточно"], "gallery": [{"label": "Дом «Тайга» зимой", "icon": "snowflake"}, {"label": "Баня на дровах", "icon": "flame"}, {"label": "Гостиная с камином", "icon": "sofa"}, {"label": "Чан на террасе", "icon": "waves"}, {"label": "Сосновый бор", "icon": "trees"}, {"label": "Мангальная зона", "icon": "beef"}], "reviews": [{"name": "Анна", "rating": 5, "date": "ноябрь 2026", "text": "Забронировали «Тайгу» на выходные онлайн, код от двери пришёл накануне. Баня — огонь."}, {"name": "Сергей", "rating": 5, "date": "октябрь 2026", "text": "Тихо, чисто, лес прямо за окном. Удобно, что видно свободные даты сразу."}, {"name": "Ксения", "rating": 4, "date": "сентябрь 2026", "text": "Отличный чан и уютный дом. Дорога последние 2 км грунтовая, но проехали без проблем."}], "promos": [{"title": "Будни — минус 15%", "text": "Скидка на проживание с воскресенья по четверг."}, {"title": "Новый год", "text": "Праздничные ночи 30.12–02.01 — от 3 ночей, бронь с предоплатой."}], "faq": [{"q": "Как заселиться, если приедем поздно?", "a": "Заселение самостоятельное: за день до заезда пришлём адрес, схему и код от двери."}, {"q": "Что с залогом?", "a": "5 000 ₽ замораживаются на карте при заезде и автоматически размораживаются после выезда."}, {"q": "Можно ли отменить бронь?", "a": "Бесплатно — за 72 часа до заезда, предоплата вернётся полностью."}, {"q": "Вы есть на Авито?", "a": "Да. Календари синхронизированы, поэтому двойных броней не бывает."}], "pipeline": [{"id": "new", "name": "Новая", "color": "#3B82F6"}, {"id": "contact", "name": "Связались", "color": "#8B5CF6"}, {"id": "booked", "name": "Забронировал", "color": "#F59E0B"}, {"id": "done", "name": "Заехал", "color": "#10B981"}, {"id": "lost", "name": "Отказ", "color": "#94A3B8"}], "media": {"g2": "photos/g2.webp", "g3": "photos/g3.webp", "g4": "photos/g4.webp", "g5": "photos/g5.webp", "g6": "photos/g6.webp", "hero": "photos/g1.webp", "r-bor": "photos/r-bor.webp", "r-shale": "photos/r-shale.webp", "r-taiga": "photos/r-taiga.webp"}};</script>
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
@@ -672,6 +1058,11 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const money = (n) => Math.round(n || 0).toLocaleString('ru-RU') + ' ₽';
 /* Цена услуги: «от 1 300 ₽», если это нижняя граница или примерная цена. */
 const priceLabel = (s) => (s.from ? 'от ' : '') + money(s.price);
+/* Цена допуслуги за бронь (по умолчанию), ночь, час или гостя. */
+const extraCharge = (e, { nights = 0, hours = 0, guests = 1 } = {}) =>
+  e.price * ({ night: nights, hour: hours, guest: guests }[e.per] ?? 1);
+const extraPriceLabel = (e) => (e.price ? '+' + money(e.price) : '0 ₽') +
+  ({ night: '/сутки', hour: '/час', guest: '/гость' }[e.per] || '');
 const dur = (m) => (m < 60 ? `${m} мин` : `${(m / 60).toLocaleString('ru-RU', { maximumFractionDigits: 1 })} ч`);
 /* Ссылки из конфига: только http(s), tel, mailto — остальное (javascript: и т. п.) отбрасываем. */
 const safeUrl = (u) => (/^(https?:|tel:|mailto:)/i.test(String(u || '').trim()) ? String(u).trim() : '');
@@ -760,6 +1151,15 @@ function stayQuote(r, inDay, nights) {
 }
 const stayStart = (inDay) => D.at(inDay, STAY.in * 60);
 const stayMinutes = (nights) => nights * 1440 - (STAY.in - STAY.out) * 60;
+/* Допуслуги расширяют фактический интервал; уборку проверяет bookingFree. */
+function stayInterval(inDay, nights, extras = []) {
+  const minutes = (value, fallback) => /^([01]\d|2[0-3]):[0-5]\d$/.test(value || '')
+    ? Number(value.slice(0, 2)) * 60 + Number(value.slice(3)) : fallback;
+  const checkIn = Math.min(STAY.in * 60, ...extras.map((e) => minutes(e.checkIn, STAY.in * 60)));
+  const checkOut = Math.max(STAY.out * 60, ...extras.map((e) => minutes(e.checkOut, STAY.out * 60)));
+  const start = D.at(inDay, checkIn), end = D.at(D.add(inDay, nights), checkOut);
+  return { start, end, duration: (end - start) / 6e4 };
+}
 /* Минимум ночей: в праздники — niche.holidayMinNights, иначе у объекта или в нише. */
 function minNights(r, inDay, nights = 1) {
   const base = r.minNights || CFG.niche.minNights || 1;
@@ -936,7 +1336,12 @@ const STYLES = {
   bright: { head: 'Golos Text', hw: 800, body: 'Golos Text', bg: '#F4F6FF', surface: '#FFFFFF', ink: '#111827', line: '#D6DAE6', radius: '10px' },
 };
 function applyTheme() {
-  const st = STYLES[CFG.brand.style] || STYLES.strict;
+  const base = STYLES[CFG.brand.style] || STYLES.strict;
+  /* пробный вариант board: читаемая антиква в заголовках вместо узкого шрифта вывески */
+  /* квартиры в board — та же антиква, но холодная городская бумага вместо тёплой */
+  const st = CFG.brand.layout !== 'board' ? base : CFG.niche.id === 'kvartiry'
+    ? { ...base, head: 'Lora', hw: 400, bg: '#F3F4F2', surface: '#FFFFFF', ink: '#1E2529', line: '#D3D8DA' }
+    : { ...base, head: 'Lora', hw: 400, bg: '#FAF6EE', surface: '#FFFDF8', ink: '#2B211A', line: '#DCCFBC' };
   const r = document.documentElement.style;
   r.setProperty('--accent', CFG.brand.accent);
   r.setProperty('--font-head', `'${st.head}', system-ui, sans-serif`);
@@ -948,7 +1353,9 @@ function applyTheme() {
   r.setProperty('--head-w', st.hw);
   r.setProperty('--rule', st.line);
   document.documentElement.dataset.style = CFG.brand.style;
-  const fams = [...new Set([st.head, st.body])].map((f) => 'family=' + f.replace(/ /g, '+') + ':wght@400;500;600;700' + (f === 'Golos Text' ? ';800' : '')).join('&');
+  if (CFG.brand.layout) document.documentElement.dataset.layout = CFG.brand.layout;
+  if (CFG.niche?.id) document.documentElement.dataset.niche = CFG.niche.id;
+  const fams = [...new Set([st.head, st.body])].map((f) => 'family=' + f.replace(/ /g, '+') + (f === 'Lora' ? ':ital,wght@0,400;0,500;0,600;1,400' : ':wght@400;500;600;700') + (f === 'Golos Text' ? ';800' : '')).join('&');
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = `https://fonts.googleapis.com/css2?${fams}&display=swap`;
@@ -1208,7 +1615,33 @@ const Seed = {
 const B = CFG.business;
 const stars = (n) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
 const brandImage = () => CFG.media?.logo ? `<img class="logo-img" src="${esc(CFG.media.logo)}" alt="${esc(CFG.brand.name)}">` : '';
-const brandLogo = () => `${brandImage()}<span class="logo-name">${esc(CFG.brand.name)}</span>`;
+const BOARD = CFG.brand.layout === 'board';
+/* монограмма: logoText из конфига, иначе первые буквы значимых слов названия */
+const monogram = () => {
+  if (CFG.brand.logoText) return String(CFG.brand.logoText).slice(0, 2);
+  const words = String(CFG.brand.name || '').replace(/[«»"']/g, '').split(/[\s-]+/).filter((w) => w && !/^(баня|бани|банный|банная|сауна|комплекс|оздоровительный|и|в|на)$/i.test(w));
+  return (words.length > 1 ? words[0][0] + words[1][0] : (words[0] || CFG.brand.name || '?').slice(0, 1)).toUpperCase();
+};
+/* Знак-заглушка для board, когда у заведения нет логотипа: один из набора, по названию — у каждого всегда один и тот же. */
+const BOARD_MARKS_BANYA = [
+  '<path d="M5 33q4.75-4 9.5 0t9.5 0t9.5 0t9.5 0"/><path d="M9 40.5q3.75-3 7.5 0t7.5 0t7.5 0t7.5 0"/><path d="M15 25c-4-4 4-6 0-11M24 25c-4-5 4-7 0-14M33 25c-4-4 4-6 0-11"/>',
+  '<path d="M6 23L24 9L42 23"/><path d="M10 20V40H38V20"/><path d="M30 14V8h4v9"/><path d="M32 5c-1.5-1 1.5-2 0-3.5"/><path d="M10 27H19M29 27H38M10 33.5H19M29 33.5H38"/><path d="M19 40V24.5H29V40"/><path d="M26 32.5v1"/>',
+  '<path d="M8 16V9A4 4 0 0 1 16 9V14C28 12.5 43 15 43 19C43 26 5 26 5 19Q5 17 8 16ZM12 10V11"/><path d="M5 19L9 37C10 43 38 43 39 37L43 19"/><path d="M7 28C10 34 38 34 41 28M16 24L18 41M32 24L30 41"/>',
+  '<path d="M13.5 30C7 24 7 11 14 11Q16 11 17 13C17 6 24 2 28 8C36 1 43 9 39 16C47 17 45 27 38 28C40 36 28 39 18 34.5"/><path d="M13 29.5L18.5 35L15.5 38L10 32.5ZM11 33.5L5 39Q6.5 42 9 43L14.5 37"/><path d="M15.5 32L34 13M14 30.5Q14 23 22 15M17 33.5Q26 26 35 23"/>'
+];
+const BOARD_MARKS = { kottedzhi: [
+    '<path d="M24 5L14 19h5L10 30h7L8 41h32l-9-11h7L29 19h5Z"/><path d="M24 41v4"/>',
+    '<path d="M4 41H44"/><path d="M15 41v-5M33 41v-7"/><path d="M15 9L8 21h4L6 31h18l-6-10h4Z"/><path d="M33 15l-6 9h3l-5 8h16l-5-8h3Z"/>',
+    '<path d="M24 6c4 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-7 4-9 0 4 2 6 4 6-2-5 0-10 1-14Z"/><path d="M9 43l30-8M9 35l30 8"/>',
+    '<path d="M33 7a8 8 0 1 0 8 10a6.5 6.5 0 0 1-8-10Z"/><path d="M4 41H44"/><path d="M8 41l7-14 7 14M20 41l8-18 9 18"/>',
+    '<path d="M6 23L24 9L42 23"/><path d="M10 20V40H38V20"/><path d="M30 14V8h4v9"/><path d="M32 5c-1.5-1 1.5-2 0-3.5"/><path d="M10 27H19M29 27H38M10 33.5H19M29 33.5H38"/><path d="M19 40V24.5H29V40"/><path d="M26 32.5v1"/>'
+  ], kvartiry: [
+    '<path d="M3 31H45"/><path d="M5 31Q14 14 24 14T43 31"/><path d="M12 31v-8M18 31v-13M24 31v-17M30 31v-13M36 31v-8"/><path d="M5 39q3.2-2.5 6.4 0t6.4 0t6.4 0t6.4 0t6.4 0t6.4 0"/>',
+    '<rect x="10" y="6" width="28" height="34" rx="1.5"/><path d="M24 6v34M10 22h28"/><path d="M6 43h36"/>',
+    '<circle cx="15" cy="16" r="9.5"/><circle cx="15" cy="16" r="3"/><path d="M21.7 22.7L42 43M33.5 34.5L29 39M38.5 39.5L35 43"/>'
+  ] }[CFG.niche.id] || BOARD_MARKS_BANYA;
+const steamMark = (() => { let h = 0; for (const c of String(CFG.brand.name || '')) h = (h * 31 + c.codePointAt(0)) >>> 0; const k = Number.isInteger(CFG.brand.mark) ? CFG.brand.mark : h; return `<svg class="steam" viewBox="0 0 48 48" aria-hidden="true">${BOARD_MARKS[k % BOARD_MARKS.length]}</svg>`; })();
+const brandLogo = () => `${brandImage() || (BOARD ? steamMark : '')}<span class="logo-name">${esc(CFG.brand.name)}</span>`;
 const messengerAvatar = () => `<span class="tg-ava" aria-hidden="true">${brandImage() || icon('home')}</span>`;
 const realLead = !CFG.meta.slug.startsWith('sample-');
 const guestResourceName = (r) => CFG.resources.length === 1 && r?.placeholder ? '' : r?.name || '';
@@ -1306,6 +1739,21 @@ const demoText = (text) => {
   return t;
 };
 const serviceDescription = (text) => /^Пример услуги для демо-брони[.!]?$/i.test(String(text || '').trim()) ? '' : demoText(text);
+/* extras.matches — явные слова/фразы, включая нужные падежи; только целые слова.
+   per задаёт расчёт, perLabel уточняет разовую услугу (например, «за вечер»). */
+const perkWords = (text) => String(text || '').normalize('NFKC').toLowerCase().replace(/ё/g, 'е').match(/[\p{L}\p{N}]+/gu)?.join(' ') || '';
+const perkExtras = (text) => {
+  const words = ' ' + perkWords(text) + ' ';
+  return (CFG.extras || []).filter((e) => e.price > 0 && (e.matches || []).some((key) => {
+    const match = perkWords(key);
+    return match && words.includes(' ' + match + ' ');
+  }));
+};
+const perkLabel = (text) => {
+  const paid = perkExtras(text);
+  return [text, ...paid.map((e) => '+' + money(e.price) + ' ' + (e.perLabel ||
+    ({ night: 'за ночь', hour: 'за час', guest: 'за гостя' }[e.per] || 'за бронь')))].join(' · ');
+};
 
 /* Посуточно: первые выходные (из ближайших шести), где свободна хотя бы половина объектов.
    Ночей — столько, сколько потом подставит форма брони (с учётом праздничного минимума). */
@@ -1337,6 +1785,91 @@ function slotBoard() {
     ${rows.map(({ r, sv, t }) => `<div class="board-row"><span>${esc(guestResourceName(r))}</span><div>${t.length ? t.map((x) => `<button class="tchip" data-book data-svc="${esc(sv.id)}" data-res="${esc(r.id)}" data-day="${D.key(day)}" data-m="${x.m}" aria-label="${x.label}${guestResourceSuffix(r)}">${x.label}</button>`).join('') : '<span class="muted">занято</span>'}</div></div>`).join('')}
     <button class="board-all" data-book>Все дни и время ${icon('arrow-right')}</button></div>`;
 }
+/* Услуга, которая лучше всего описывает зал: та, что есть только у него (сауна с бассейном у «Липы»), иначе основная. */
+const hallOwnService = (rid) => CFG.services.filter((x) => x.resources?.includes(rid))
+  .sort((a, b) => a.resources.length - b.resources.length || (b === mainService()) - (a === mainService()))[0];
+/* Вариант board: табло «свободно сегодня» — строки по залам, а если зал один условный — по услугам. */
+function boardRows(showHalls) {
+  return showHalls
+    ? CFG.resources.map((r) => { const sv = hallOwnService(r.id); return sv && { label: r.name, sub: [r.capacity && `до ${r.capacity} ${plural(r.capacity, 'гостя', 'гостей', 'гостей')}`, `${sv.from ? 'от ' : ''}${money(sv.price)} ${sv.priceNote || ''}`].filter(Boolean).join(' · '), sv, rid: r.id }; }).filter(Boolean)
+    : CFG.services.filter((sv) => sv.resources?.length).slice(0, 3).map((sv) => ({ label: sv.name, sub: `${sv.from ? 'от ' : ''}${money(sv.price)} ${sv.priceNote || ''}`.trim(), sv, rid: sv.resources[0] }));
+}
+const slotBtn = (x, day, y) => `<button class="tchip" data-book data-svc="${esc(x.sv.id)}" data-res="${esc(x.rid)}" data-day="${D.key(day)}" data-m="${y.m}" aria-label="${esc(x.label)}, ${D.short(day)}, ${y.label}">${y.label}</button>`;
+/* Вариант board: расписание на 14 дней — дни сверху, строки по залам (или услугам) с каждым свободным временем. */
+let boardDay = null; /* null — первый день, где есть свободное */
+function boardSchedule(showHalls) {
+  const days = Array.from({ length: 14 }, (_, i) => D.add(D.day(), i));
+  const rows = boardRows(showHalls);
+  const count = (day) => rows.reduce((n, x) => n + freeTimes(x.sv, x.rid, day).filter((y) => y.free).length, 0);
+  const bi = boardDay ?? Math.max(0, days.findIndex((d) => count(d))), day = days[bi];
+  return `<div class="sched-days" role="tablist">${days.map((d, i) => { const n = count(d); return `<button class="sday${i === bi ? ' on' : ''}${n ? '' : ' full'}" data-bday="${i}" role="tab" aria-selected="${i === bi}">
+      <small>${i === 0 ? 'сегодня' : i === 1 ? 'завтра' : WD[d.getDay()]}</small><b>${d.getDate()}</b><small>${n ? MONTHS_SHORT[d.getMonth()] : 'мест нет'}</small></button>`; }).join('')}</div>
+    <div class="sched-rows">${rows.map((x) => { const t = freeTimes(x.sv, x.rid, day).filter((y) => y.free);
+      return `<div class="sched-row"><div class="sched-name"><b>${esc(x.label)}</b>${x.sub ? `<span>${esc(x.sub)}</span>` : ''}</div>
+        <div class="sched-times">${t.length ? t.map((y) => slotBtn(x, day, y)).join('') : (() => { const nx = rowNext(x, day); return `<span class="sched-none">в этот день занято</span>${nx ? `<button class="tchip tchip-next" data-book data-svc="${esc(x.sv.id)}" data-res="${esc(x.rid)}" data-day="${D.key(nx.day)}" data-m="${nx.t.m}">ближайшее: ${dayWord(nx.day)}, ${nx.t.label}</button>` : ''}`; })()}</div></div>`; }).join('')}</div>`;
+}
+const dayWord = (d) => { const n = Math.round((D.day(d) - D.day()) / 864e5); return n === 0 ? 'сегодня' : n === 1 ? 'завтра' : D.short(d); };
+function rowNext(x, from) {
+  for (let i = 1; i < 14; i++) { const day = D.add(D.day(from), i), t = freeTimes(x.sv, x.rid, day).find((y) => y.free); if (t) return { day, t }; }
+  return null;
+}
+/* Посуточный board: ближайший свободный заезд дома, минимум ночей — как в форме брони. */
+function stayNext(r, from, span = 60) {
+  for (let i = 0; i < span; i++) { const d = D.add(D.day(from), i), n = minNights(r, d, 1); if (stayOk(r.id, d, n)) return { day: d, n }; }
+  return null;
+}
+const nightsWord = (n) => `${n} ${plural(n, 'ночь', 'ночи', 'ночей')}`;
+/* «14–15 дек» или «31 дек – 2 янв» */
+const stayRange = (d, n) => { const e = D.add(d, n); return d.getMonth() === e.getMonth() ? `${d.getDate()}–${D.short(e)}` : `${D.short(d)} – ${D.short(e)}`; };
+function stayBoard() {
+  if (!CFG.resources.length) return '';
+  const rows = CFG.resources.map((r) => ({ r, nx: stayNext(r, D.day()) }));
+  return `<div class="bboard"><div class="bboard-head"><b>Ближайшие свободные даты</b></div>
+    ${rows.map(({ r, nx }) => `<div class="bboard-row"><div class="bboard-name"><b>${esc(r.name)}</b><span>${r.capacity ? `до ${r.capacity} гостей` : ''}</span></div>
+      <div class="bboard-times">${nx ? `<button class="tchip tchip-stay" data-book data-res="${esc(r.id)}" data-day="${D.key(nx.day)}" data-n="${nx.n}" aria-label="${esc(r.name)}, заезд ${D.short(nx.day)}, ${nightsWord(nx.n)}">${D.key(nx.day) === D.key(D.day()) ? 'сегодня, ' : ''}${stayRange(nx.day, nx.n)} · <b>${money(stayQuote(r, nx.day, nx.n).total)}</b></button>` : '<span class="muted">мест нет</span>'}</div></div>`).join('')}
+    <button class="bboard-all" data-scroll="schedule">Даты заезда на две недели ${icon('arrow-right')}</button></div>`;
+}
+function staySchedule() {
+  const days = Array.from({ length: 14 }, (_, i) => D.add(D.day(), i));
+  const can = (r, d) => stayOk(r.id, d, minNights(r, d, 1));
+  const bi = boardDay ?? Math.max(0, days.findIndex((d) => CFG.resources.some((r) => can(r, d)))), day = days[bi];
+  return `<div class="sched-days" role="tablist">${days.map((d, i) => { const k = CFG.resources.filter((r) => can(r, d)).length; return `<button class="sday${i === bi ? ' on' : ''}${k ? '' : ' full'}" data-bday="${i}" role="tab" aria-selected="${i === bi}">
+      <small>${i === 0 ? 'сегодня' : i === 1 ? 'завтра' : WD[d.getDay()]}</small><b>${d.getDate()}</b><small>${k ? `${k} из ${CFG.resources.length}` : 'мест нет'}</small></button>`; }).join('')}</div>
+    <div class="sched-rows">${CFG.resources.map((r) => { const n = minNights(r, day, 1), ok = can(r, day), q = ok && stayQuote(r, day, n), nx = ok ? null : stayNext(r, D.add(day, 1));
+      return `<div class="sched-row"><div class="sched-name"><b>${esc(r.name)}</b><span>${r.capacity ? `до ${r.capacity} гостей` : ''}</span></div>
+        <div class="sched-times">${ok ? `<div class="stay-slot"><span class="stay-when">${stayRange(day, n)} · ${nightsWord(n)}</span><button class="tchip tchip-stay" data-book data-res="${esc(r.id)}" data-day="${D.key(day)}" data-n="${n}" aria-label="${esc(r.name)}, заезд ${D.short(day)}, ${nightsWord(n)}, ${money(q.total)}">${money(q.total)} →</button></div>` : `<span class="sched-none">заезд в этот день занят</span>${nx ? `<button class="tchip tchip-next" data-book data-res="${esc(r.id)}" data-day="${D.key(nx.day)}" data-n="${nx.n}">ближайший заезд: ${dayWord(nx.day)}</button>` : ''}`}</div></div>`; }).join('')}</div>`;
+}
+/* Ближайшее свободное время зала (для строки каталога). */
+function hallNext(rid) {
+  const sv = hallOwnService(rid);
+  if (!sv) return null;
+  for (let d = 0; d < 14; d++) { const day = D.add(D.day(), d), t = freeTimes(sv, rid, day).find((y) => y.free); if (t) return { day, t, sv }; }
+  return null;
+}
+function boardHero(showHalls) {
+  const rowsFor = () => boardRows(showHalls);
+  const withTimes = (day) => rowsFor(day).map((x) => ({ ...x, t: freeTimes(x.sv, x.rid, day).filter((y) => y.free).slice(0, 4) }));
+  let day = D.day(), rows = withTimes(day);
+  for (let d = 1; d < 7 && !rows.some((x) => x.t.length); d++) { day = D.add(D.day(), d); rows = withTimes(day); }
+  const today = D.key(day) === D.key(D.day());
+  if (!rows.some((x) => x.t.length)) return `<div class="bboard"><div class="bboard-head"><b>На неделю всё занято</b></div><button class="bboard-all" data-book>Выбрать другую дату ${icon('arrow-right')}</button></div>`;
+  return `<div class="bboard"><div class="bboard-head"><b>${today ? 'Ближайшее свободное время' : 'Свободно ' + esc(D.human(day))}</b><span>${today ? 'сегодня, ' : ''}${D.short(day)}</span></div>
+    ${rows.map((x) => `<div class="bboard-row"><div class="bboard-name"><b>${esc(x.label)}</b>${x.sub ? `<span>${esc(x.sub)}</span>` : ''}</div>
+      <div class="bboard-times">${x.t.length ? x.t.map((y) => slotBtn(x, day, y)).join('') : (() => { const nx = rowNext(x, day); return nx ? `<button class="tchip tchip-next" data-book data-svc="${esc(x.sv.id)}" data-res="${esc(x.rid)}" data-day="${D.key(nx.day)}" data-m="${nx.t.m}">${dayWord(nx.day)}, ${nx.t.label}</button>` : '<span class="muted">мест нет</span>'; })()}</div></div>`).join('')}
+    <button class="bboard-all" data-scroll="schedule">Расписание на две недели ${icon('arrow-right')}</button></div>`;
+}
+/* Вариант board: короткие проверяемые факты из конфига (без выдумок). */
+function boardFacts(showHalls) {
+  const caps = CFG.resources.map((r) => r.capacity).filter(Boolean);
+  const hours = String(B.hours || '').match(/\d{1,2}[:.]\d{2}\s*[–-]\s*\d{1,2}[:.]\d{2}/)?.[0];
+  return [
+    showHalls && CFG.resources.length > 1 && [String(CFG.resources.length), DATES ? (CFG.niche.id === 'kvartiry' ? plural(CFG.resources.length, 'квартира', 'квартиры', 'квартир') : plural(CFG.resources.length, CFG.niche.resource.one.toLowerCase(), 'дома', 'домов')) : plural(CFG.resources.length, CFG.niche.resource.one.toLowerCase(), 'зала', 'залов')],
+    caps.length && ['до ' + Math.max(...caps), DATES ? (CFG.niche.id === 'kvartiry' ? 'гостей в квартире' : 'гостей в доме') : 'гостей в зале'],
+    DATES && CFG.niche.checkIn && [`${CFG.niche.checkIn}:00`, `заезд, выезд до ${CFG.niche.checkOut || 12}:00`],
+    !hours && /круглосуточ/i.test(B.hours || '') && ['24/7', 'круглосуточно'],
+    !DATES && hours && [hours.replace(/\s/g, '').replace(/[:.]00/g, ''), /ежеднев/i.test(B.hours) ? 'ежедневно' : 'часы работы'],
+  ].filter(Boolean).slice(0, 4);
+}
 /* ---------- Страница ---------- */
 const Site = {
   render(root) {
@@ -1362,25 +1895,57 @@ const Site = {
     const photoNote = mediaPhotoNote('hero');
     const showHalls = CFG.resources.length > 1 || CFG.resources.some((r) => !r.placeholder && (r.confirmed || r.capacity || r.perks?.length || r.desc || r.note || M['r-' + r.id]));
     const holiday = holidayDays();
-    const shots = Array.from({ length: 6 }, (_, i) => ({ label: (CFG.mediaIllustrations || []).includes('g' + (i + 1)) ? illustrationNote : CFG.gallery[i]?.label, src: M['g' + (i + 1)], illustrated: (CFG.mediaIllustrations || []).includes('g' + (i + 1)) })).filter((g) => g.src);
+    const shots = Object.keys(M).filter((key) => /^g[1-9]\d*$/.test(key)).sort((a, b) => +a.slice(1) - +b.slice(1))
+      .filter((key) => M[key]).map((key) => ({ label: (CFG.mediaIllustrations || []).includes(key) ? illustrationNote : CFG.gallery[+key.slice(1) - 1]?.label, src: M[key], illustrated: (CFG.mediaIllustrations || []).includes(key) }));
+    const galleryRows = Math.ceil(shots.length / 4);
+    const galleryWidths = Array.from({ length: galleryRows }, (_, i) => Math.floor(shots.length / galleryRows) + (i < shots.length % galleryRows ? 1 : 0))
+      .flatMap((count) => Array(count).fill(12 / count));
+    if (BOARD) {
+      const w = [];
+      let left = shots.length, k = 0;
+      while (left > 0) { if (left === 3 || left === 1) { w.push(...Array(left).fill(12 / left)); left = 0; } else { w.push(...(k++ % 2 ? [5, 7] : [7, 5])); left -= 2; } }
+      galleryWidths.splice(0, galleryWidths.length, ...w);
+    }
     const galleryNote = shots.some((g) => g.illustrated) ? shots.every((g) => g.illustrated) ? illustrationNote : 'ваши фото из 2ГИС и иллюстрации' : mediaPhotoNote('g1');
     /* каталог: коттеджи — крупные карточки с фото, бани и квартиры — строки, как в прейскуранте */
-    const catalog = ['rows', 'cards'].includes(CFG.niche.catalog) ? CFG.niche.catalog : DATES && !HOURLY && CFG.resources.some((r) => M['r-' + r.id]) ? 'cards' : 'rows';
+    const catalog = BOARD && DATES ? 'stack' : ['rows', 'cards'].includes(CFG.niche.catalog) ? CFG.niche.catalog : DATES && !HOURLY && CFG.resources.some((r) => M['r-' + r.id]) ? 'cards' : 'rows';
     /* одна строка «ближайшее свободное» под кнопкой вместо карточек и плашек */
     const next = DATES ? (() => { const w = weekendPlan(), x = w.rows.find((r) => r.ok); return x && { text: `${w.near ? 'Эти выходные' : 'Выходные'} ${D.short(w.fri)}: свободно ${w.free} из ${w.rows.length}, ${esc(x.r.name)} — ${money(x.q.total)}`, attrs: `data-book data-res="${esc(x.r.id)}" data-day="${D.key(w.fri)}"` }; })()
       : nf[0] && { text: `Ближайшее свободное: ${D.key(nf[0].day) === D.key(D.day()) ? 'сегодня' : esc(D.human(nf[0].day))}, ${nf[0].t.label}${guestResourceName(Store.resource(nf[0].rid)) ? guestResourceSuffix(Store.resource(nf[0].rid)) : nf[0].s?.name ? ' · ' + esc(nf[0].s.name) : ''}`, attrs: `data-book data-svc="${esc(nf[0].s.id)}" data-res="${esc(nf[0].rid)}" data-day="${D.key(nf[0].day)}" data-m="${nf[0].t.m}"` };
+    let secN = 0;
+    const head = (title, hint, side = '') => `<div class="section-head bh"><div><span class="kicker">${String(++secN).padStart(2, '0')}</span><h2>${title}</h2></div>${side}</div>`;
+    const showSched = BOARD;
     root.innerHTML = `
     <header class="site-head"><div class="wrap">
       <a class="logo" href="#/" aria-label="${esc(CFG.brand.name)}">${brandLogo()}</a>
       <nav class="site-nav">
-        ${showHalls ? `<a href="#" data-scroll="halls">${esc(CFG.niche.resource.many)}</a>` : ''}${DATES ? '' : '<a href="#" data-scroll="services">Цены</a>'}${shots.length ? '<a href="#" data-scroll="gallery">Фото</a>' : ''}
+        ${showHalls ? `<a href="#" data-scroll="halls">${esc(CFG.niche.resource.many)}</a>` : ''}${showSched ? `<a href="#" data-scroll="schedule">${DATES ? 'Даты' : 'Расписание'}</a>` : ''}${DATES ? (BOARD ? '<a href="#" data-scroll="services">Правила</a>' : '') : '<a href="#" data-scroll="services">Цены</a>'}${shots.length ? '<a href="#" data-scroll="gallery">Фото</a>' : ''}
         <a href="#" data-scroll="reviews">Отзывы</a><a href="#" data-scroll="contacts">Контакты</a>
       </nav>
-      <a class="btn btn-ghost btn-sm" href="#/my" data-my>Мои записи</a>
-      <button class="btn btn-primary cta" data-book>Забронировать</button>
+      ${BOARD ? `<details class="nav-menu"><summary>${icon('menu')}Меню</summary><nav>${showHalls ? `<a href="#" data-scroll="halls">${esc(CFG.niche.resource.many)}</a>` : ''}${showSched ? `<a href="#" data-scroll="schedule">${DATES ? 'Даты заезда' : 'Свободное время'}</a>` : ''}${DATES ? '<a href="#" data-scroll="services">Правила</a>' : '<a href="#" data-scroll="services">Цены</a>'}${shots.length ? '<a href="#" data-scroll="gallery">Фото</a>' : ''}<a href="#" data-scroll="reviews">Отзывы</a><a href="#" data-scroll="contacts">Контакты</a></nav></details>` : ''}
+      <a class="btn btn-ghost btn-sm" href="#/my" data-my><span class="my-full">Мои записи</span><span class="my-short">Записи</span></a>
+      ${BOARD && HOURLY ? `<button class="btn btn-ghost btn-sm cta-hour" data-book data-mode="hour">${icon('clock')}По часам</button>` : ''}
+      <button class="btn btn-primary cta" data-book>${DATES ? 'Выбрать даты' : 'Забронировать'}</button>
     </div></header>
 
-    <section class="hero${M.hero ? ' hero-photo' : DATES ? ' hero-solo' : ''}" ${M.hero ? `style="--hero-img:url('${esc(M.hero)}')"` : ''}><div class="wrap">
+    ${BOARD ? `<section class="hero hero-board"><div class="wrap">
+      <div class="hb-text">
+        <p class="hero-meta">${esc(CFG.brand.kind || '')}${B.city ? ' · ' + esc(B.city) : ''}${B.rating ? ` · <a href="${esc(gis)}" target="_blank" rel="noopener"><span class="stars">★</span> ${String(B.rating).replace('.', ',')} · ${B.reviews} ${plural(B.reviews, 'отзыв', 'отзыва', 'отзывов')} в 2ГИС</a>` : ''}</p>
+        <h1>${esc(demoText(CFG.hero.title))}</h1>
+        <p class="lead">${esc(demoText(CFG.hero.subtitle))}</p>
+      </div>
+      <div class="hb-book">
+        ${DATES ? stayBoard() : boardHero(showHalls)}
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" data-book>${DATES ? 'Выбрать даты' : 'Выбрать время'}</button>
+          ${HOURLY ? `<button class="btn btn-ghost btn-lg" data-book data-mode="hour">${icon('clock')}По часам · от ${HOUR.min} ч</button>` : ''}
+          ${mainPhone.href ? `<a class="hero-phone" href="${esc(mainPhone.href)}">${icon('phone')}${esc(mainPhone.name)}</a>` : B.phone ? `<span class="hero-phone">${icon('phone')}${esc(B.phone)} <small>(номер-заглушка)</small></span>` : ''}
+        </div>
+      </div>
+      <figure class="hb-media">${M.hero ? `<img src="${esc(M.hero)}" alt="${esc(CFG.brand.name)}"${CFG.meta.boardHeroPos ? ` style="object-position:${esc(CFG.meta.boardHeroPos)}"` : ''}>` : ''}
+        <figcaption>${(() => { const f = boardFacts(showHalls); return f.length ? `<dl class="hb-facts">${f.map(([v, l]) => `<div><dt>${esc(v)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl>` : ''; })()}
+          ${CFG.meta.boardHeroAi && M.hero ? '<span class="hb-note">изображение создано ИИ для примера — заменим на ваше фото</span>' : photoNote ? `<span class="hb-note">${esc(photoNote)}</span>` : M.hero ? '<span class="hb-note">фото из карточки 2ГИС</span>' : ''}</figcaption></figure>
+    </div></section>` : `<section class="hero${M.hero ? ' hero-photo' : DATES ? ' hero-solo' : ''}" ${M.hero ? `style="--hero-img:url('${esc(M.hero)}')"` : ''}><div class="wrap">
       <div class="hero-main">
         <p class="hero-meta">${esc(B.city || '')}${B.city ? ' · ' : ''}<a href="${esc(gis)}" target="_blank" rel="noopener"><span class="stars">★</span> ${B.rating} · ${B.reviews} ${plural(B.reviews, 'отзыв', 'отзыва', 'отзывов')} в 2ГИС</a></p>
         <h1>${esc(demoText(CFG.hero.title))}</h1>
@@ -1392,19 +1957,30 @@ const Site = {
         ${next ? `<button class="hero-next" ${next.attrs}>${next.text} ${icon('arrow-right')}</button>` : ''}
       </div>
       ${M.hero || DATES ? '' : slotBoard()}
-    </div>${M.hero && photoNote ? `<span class="photo-note">${esc(photoNote)}</span>` : ''}</section>
+    </div>${M.hero && photoNote ? `<span class="photo-note">${esc(photoNote)}</span>` : ''}</section>`}
 
     ${showHalls ? `<section class="section" id="halls"><div class="wrap">
-      <div class="section-head"><h2>${esc(RW.many)}</h2>${HOURLY ? `<div class="mode-entry"><button class="btn btn-ghost btn-sm" data-book data-mode="night">${icon('moon')}Посуточно</button><button class="btn btn-ghost btn-sm" data-book data-mode="hour">${icon('clock')}По часам</button></div>` : ''}</div>
-      <div class="catalog catalog-${catalog}">${CFG.resources.map((r) => {
-        const img = M['r-' + r.id], from = minPrice(r.id);
-        const facts = [r.capacity && `до ${r.capacity} ${plural(r.capacity, 'гостя', 'гостей', 'гостей')}`, ...(r.perks || []).slice(0, catalog === 'cards' ? 4 : 3)].filter(Boolean);
-        return `<article class="item${img ? ' has-img' : ''}">${img ? `<div class="item-img" style="background-image:url('${esc(img)}')"></div>` : ''}
-          <div class="item-body"><h3>${esc(r.name)}</h3>${facts.length ? `<p class="facts">${facts.map(esc).join(' · ')}</p>` : ''}${r.desc ? `<p class="item-desc">${esc(r.desc)}</p>` : ''}</div>
-          <div class="item-side">${from ? `<span class="item-price">от ${money(from.price)}<small>${esc(from.priceNote || '')}${HOURLY && r.hourPrice ? ` · ${money(r.hourPrice)} / час` : ''}</small></span>` : ''}
-            <button class="btn btn-primary btn-sm" data-book data-res="${esc(r.id)}">Выбрать</button></div></article>`;
+      ${BOARD ? head(esc(RW.many), '', DATES ? '<p>Цена за ночь. Итог за весь срок считаем сразу при выборе дат, праздники — по своему тарифу.</p>' : `<p>Цена за сеанс. Рядом — ближайшее свободное время.</p>`) : `<div class="section-head"><h2>${esc(RW.many)}</h2>${HOURLY ? `<div class="mode-entry"><button class="btn btn-ghost btn-sm" data-book data-mode="night">${icon('moon')}Посуточно</button><button class="btn btn-ghost btn-sm" data-book data-mode="hour">${icon('clock')}По часам</button></div>` : ''}</div>`}
+      <div class="catalog catalog-${catalog}">${CFG.resources.map((r, ri) => {
+        const img = M['r-' + r.id], from = BOARD && !DATES && !Store.resource(r.id)?.price ? hallOwnService(r.id) : minPrice(r.id);
+        const hallService = DATES ? null : BOARD ? hallOwnService(r.id) : (mainService()?.resources.includes(r.id) ? mainService() : CFG.services.find((x) => x.resources.includes(r.id)));
+        const facts = [r.capacity && `до ${r.capacity} ${plural(r.capacity, 'гостя', 'гостей', 'гостей')}`, ...(r.perks || []).slice(0, catalog === 'cards' ? 4 : 3).map(catalog === 'stack' ? String : perkLabel)].filter(Boolean);
+        const paid = catalog === 'stack' ? [...new Set((r.perks || []).flatMap(perkExtras))] : [];
+        const hn = BOARD && !DATES ? hallNext(r.id) : null;
+        const sn = BOARD && DATES ? stayNext(r, D.day()) : null;
+        return `<article class="item${img ? ' has-img' : ''}">${BOARD ? `<span class="item-n">${ri + 1}</span>` : ''}${img ? `<div class="item-img" style="background-image:url('${esc(img)}')"></div>` : ''}
+          <div class="item-body"><h3>${esc(r.name)}</h3>${facts.length ? `<p class="facts">${facts.map(esc).join(' · ')}</p>` : ''}${r.desc ? `<p class="item-desc">${esc(r.desc)}</p>` : ''}${paid.length ? `<p class="item-paid">${paid.map((e) => `<span class="perk-paid">${esc(e.name)} · +${money(e.price)}</span>`).join('')}</p>` : ''}</div>
+          <div class="item-side">${catalog === 'stack' && r.price ? `<span class="item-price">${money(r.price)}<small>${r.weekendPrice && r.weekendPrice !== r.price ? `ночь вс–чт · пт–сб <b>${money(r.weekendPrice)}</b>` : 'за ночь'}${HOURLY && r.hourPrice ? ` · час <b>${money(r.hourPrice)}</b>` : ''}</small></span>` : from ? `<span class="item-price">${BOARD && !DATES && !from.from ? '' : 'от '}${money(from.price)}<small>${esc(from.priceNote || '')}${HOURLY && r.hourPrice ? ` · ${money(r.hourPrice)} / час` : ''}</small></span>` : ''}
+            <button class="btn btn-primary btn-sm" data-book data-res="${esc(r.id)}"${hallService ? ` data-svc="${esc(hallService.id)}"` : ''}>${BOARD ? (DATES ? 'Выбрать даты' : 'Выбрать время') : 'Выбрать'}</button>
+            ${sn ? `<button class="item-next" data-book data-res="${esc(r.id)}" data-day="${D.key(sn.day)}" data-n="${sn.n}">Ближайший заезд: ${dayWord(sn.day)}${sn.n > 1 ? `, от ${nightsWord(sn.n)}` : ''}</button>` : ''}
+            ${hn ? `<button class="item-next" data-book data-svc="${esc(hn.sv.id)}" data-res="${esc(r.id)}" data-day="${D.key(hn.day)}" data-m="${hn.t.m}">Ближайшее: ${D.key(hn.day) === D.key(D.day()) ? 'сегодня' : esc(D.human(hn.day))}, ${hn.t.label}</button>` : ''}</div></article>`;
       }).join('')}</div>
-      ${DATES ? `<div class="weekend">${weekendList()}</div>` : ''}
+      ${DATES && !BOARD ? `<div class="weekend">${weekendList()}</div>` : ''}
+    </div></section>` : ''}
+
+    ${showSched ? `<section class="section sched" id="schedule"><div class="wrap">
+      ${DATES ? head('Даты заезда', '', `<p>Выберите день заезда — покажем, какие ${esc(RW.many.toLowerCase())} свободны, на сколько ночей и сколько это стоит.</p>`) : head('Свободное время', '', `<p>Нажмите на время — откроется запись с уже выбранным ${showHalls ? 'залом' : 'сеансом'} и часом.</p>`)}
+      <div id="sched-body">${DATES ? staySchedule() : boardSchedule(showHalls)}</div>
     </div></section>` : ''}
 
     ${holiday.length ? `<section class="holiday"><div class="wrap">
@@ -1414,20 +1990,20 @@ const Site = {
     </div></section>` : ''}
 
     <section class="section section-alt" id="services"><div class="wrap">
-      ${DATES ? `<div class="section-head"><h2>Правила</h2><p>Цена за ночь — в карточке. Выходные и праздники — по своему тарифу. ${CFG.meta.pricesExample ? esc(pricesNote) : ''}</p></div>${baseRulesHtml()}
+      ${DATES ? `${(() => { const p = `<p>Цена за ночь — в карточке. Выходные и праздники — по своему тарифу. ${CFG.meta.pricesExample ? esc(pricesNote) : ''}</p>`; return BOARD ? head('Правила', '', p) : `<div class="section-head"><h2>Правила</h2>${p}</div>`; })()}${baseRulesHtml()}
         ${CFG.niche.rules?.length ? `<dl class="rules">${CFG.niche.rules.map((r) => `<div><dt>${esc(r.t)}</dt><dd>${esc(r.v)}</dd></div>`).join('')}</dl>` : ''}` : `
-      <div class="section-head"><h2>Цены</h2><p>${esc(pricesNote)}</p></div>`}
+      ${BOARD ? head('Цены', '', `<p>${esc(pricesNote)}</p>`) : `<div class="section-head"><h2>Цены</h2><p>${esc(pricesNote)}</p></div>`}`}
       ${DATES && CFG.services[0].id === 'stay' ? '' : `<div class="pricelist">${CFG.services.map((x) => `<div class="prow">
           <div class="pmain"><b>${esc(x.name)}</b>${serviceDescription(x.desc) ? `<span>${esc(serviceDescription(x.desc))}</span>` : ''}</div>
-          <div class="pprice"><b>${priceLabel(x)}</b><span>${esc(x.priceNote || '')}</span></div>
+          <div class="pprice"><b${BOARD ? ' class="serif-price"' : ''}>${priceLabel(x)}</b><span>${esc(x.priceNote || '')}</span></div>
           <button class="btn btn-ghost btn-sm" data-book data-svc="${esc(x.id)}">Выбрать</button></div>`).join('')}</div>`}
-      ${CFG.extras.length ? `<div class="extras"><h3>Можно добавить к брони</h3><div class="pricelist compact">${CFG.extras.map((x) => `<div class="prow"><div class="pmain"><b>${esc(x.name)}</b></div><div class="pprice"><b>${x.price ? '+' + money(x.price) : 'бесплатно'}</b></div></div>`).join('')}</div></div>` : ''}
-      ${CFG.features?.length ? `<p class="features">${CFG.features.map(esc).join(' · ')}</p>` : ''}
+      ${CFG.extras.length ? `<div class="extras"><h3>Можно добавить к брони</h3><div class="pricelist compact">${CFG.extras.map((x) => `<div class="prow"><div class="pmain"><b>${esc(x.name)}</b></div><div class="pprice"><b>${x.price ? extraPriceLabel(x) : 'бесплатно'}</b></div></div>`).join('')}</div></div>` : ''}
+      ${CFG.features?.length && !BOARD ? `<p class="features">${CFG.features.map((x) => esc(perkLabel(x))).join(' · ')}</p>` : ''}
     </div></section>
 
     ${shots.length ? `<section class="section" id="gallery"><div class="wrap">
-      <div class="section-head"><h2>Фото</h2>${galleryNote ? `<p class="small">${esc(galleryNote)}</p>` : ''}${shots.length > 1 ? `<div class="strip-nav"><button class="icon-btn" data-strip="-1" aria-label="Назад">${icon('chevron-left')}</button><button class="icon-btn" data-strip="1" aria-label="Вперёд">${icon('chevron-right')}</button></div>` : ''}</div>
-      <div class="strip">${shots.map((g) => `<figure class="shot"><div style="background-image:url('${esc(g.src)}')"></div>${g.label ? `<figcaption>${esc(g.label)}</figcaption>` : ''}</figure>`).join('')}</div>
+      ${BOARD ? head('Фото', 'внутри и во дворе', galleryNote ? `<p class="small">${esc(galleryNote)}</p>` : '') : `<div class="section-head"><h2>Фото</h2>${galleryNote ? `<p class="small">${esc(galleryNote)}</p>` : ''}</div>`}
+      <div class="strip${BOARD ? ' mosaic' : ''}">${shots.map((g, i) => `<figure class="shot" style="--gallery-span:${galleryWidths[i]}"><div style="background-image:url('${esc(g.src)}')"></div>${g.label ? `<figcaption>${esc(g.label)}</figcaption>` : ''}</figure>`).join('')}</div>
     </div></section>` : ''}
 
     ${CFG.certificate ? `<section class="section"><div class="wrap">
@@ -1438,28 +2014,30 @@ const Site = {
     </div></section>` : ''}
 
     ${CFG.promos?.length ? `<section class="section section-alt"><div class="wrap">
-      <div class="section-head"><h2>Акции</h2></div>
-      <div class="promos">${CFG.promos.map((p) => `<div class="promo"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}</div>
+      ${BOARD ? head('Акции', 'что действует сейчас') : '<div class="section-head"><h2>Акции</h2></div>'}
+      <div class="promos">${CFG.promos.filter((p) => !(BOARD && CFG.certificate && /сертификат/i.test(p.title))).map((p) => `<div class="promo"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}</div>
       <p class="muted small" style="margin-top:12px">Скидка по акции учитывается при оплате на месте; предоплата считается от полной цены.</p>
     </div></section>` : ''}
 
     <section class="section" id="reviews"><div class="wrap">
-      <div class="section-head"><div class="reviews-sum"><span class="big">${B.rating}</span><div><div class="stars" style="font-size:20px">${stars(B.rating)}</div><div class="muted">${B.reviews} ${plural(B.reviews, 'отзыв', 'отзыва', 'отзывов')} в 2ГИС</div></div></div>
+      ${BOARD ? head('Отзывы гостей', `${String(B.rating).replace('.', ',')} из 5 · ${B.reviews} ${plural(B.reviews, 'отзыв', 'отзыва', 'отзывов')} в 2ГИС`, `<a class="btn btn-ghost" href="${esc(gis)}" target="_blank" rel="noopener">Все отзывы ${icon('arrow-up-right')}</a>`)
+        + (CFG.reviews?.length ? `<div class="journal">${CFG.reviews.map((r) => `<article class="jrow"><div class="jmeta">${esc(r.date || '')}</div><blockquote>«${esc(r.text)}»</blockquote><div class="jwho"><b>${esc(r.name)}</b><span class="stars">${stars(r.rating)}</span><small>2ГИС</small></div></article>`).join('')}</div>${sample ? '<p class="muted small" style="margin-top:12px">Отзывы в демо — примеры. В рабочей версии подтягиваются настоящие отзывы из 2ГИС и Яндекса.</p>' : ''}` : B.rating ? `<div class="jempty"><span class="big"><span class="stars">★</span> ${String(B.rating).replace('.', ',')}</span><span>${B.reviews} ${plural(B.reviews, 'отзыв', 'отзыва', 'отзывов')} в 2ГИС — читайте их там, по ссылке «Все отзывы»</span></div>` : '')
+        : `<div class="section-head"><div class="reviews-sum"><span class="big">${B.rating}</span><div><div class="stars" style="font-size:20px">${stars(B.rating)}</div><div class="muted">${B.reviews} ${plural(B.reviews, 'отзыв', 'отзыва', 'отзывов')} в 2ГИС</div></div></div>
         <a class="btn btn-ghost" href="${esc(gis)}" target="_blank" rel="noopener">Все отзывы ${icon('arrow-up-right')}</a></div>
       ${CFG.reviews?.length ? `<div class="grid grid-3">${CFG.reviews.map((r) => `<article class="card review">
         <div class="review-head"><span class="avatar">${initials(r.name)}</span><div><b>${esc(r.name)}</b><div class="muted small">${esc(r.date)}</div></div><span class="stars" style="margin-left:auto">${stars(r.rating)}</span></div>
-        <p>${esc(r.text)}</p></article>`).join('')}</div>${sample ? '<p class="muted small" style="margin-top:12px">Отзывы в демо — примеры. В рабочей версии подтягиваются настоящие отзывы из 2ГИС и Яндекса.</p>' : ''}` : ''}
+        <p>${esc(r.text)}</p></article>`).join('')}</div>${sample ? '<p class="muted small" style="margin-top:12px">Отзывы в демо — примеры. В рабочей версии подтягиваются настоящие отзывы из 2ГИС и Яндекса.</p>' : ''}` : ''}`}
     </div></section>
 
     ${CFG.faq?.length ? `<section class="section section-alt" id="faq"><div class="wrap" style="max-width:820px">
-      <div class="section-head"><div><h2>Частые вопросы</h2></div></div>
+      ${BOARD ? head('Частые вопросы', 'перенос, отмена, что взять') : '<div class="section-head"><div><h2>Частые вопросы</h2></div></div>'}
       ${baseRulesHtml()}
       <div class="faq">${CFG.faq.map((f) => `<details><summary>${esc(f.q)}${icon('plus')}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>
     </div></section>` : ''}
 
     <section class="section" id="contacts"><div class="wrap contacts">
       <div>
-        <div class="section-head"><div><h2>Как нас найти</h2></div></div>
+        ${BOARD ? head('Как нас найти', 'адрес и связь') : '<div class="section-head"><div><h2>Как нас найти</h2></div></div>'}
         <div class="contact-list">
           ${B.address?.trim() ? `<div class="contact-item">${icon('map-pin')}<div><b>${esc(B.address)}</b></div></div>` : ''}
           ${B.hours?.trim() ? `<div class="contact-item">${icon('clock')}<div>${esc(B.hours)}</div></div>` : ''}
@@ -1481,17 +2059,27 @@ const Site = {
       <div>© ${new Date().getFullYear()} ${esc(CFG.brand.name)}. Реквизиты: ИП / ООО, ИНН — указываются в рабочей версии.</div>
     </div></footer>
 
-    <div class="mobile-cta"><button class="btn btn-primary btn-block" data-book>${DATES ? 'Выбрать даты' : 'Выбрать время'}</button>${mainPhone.href ? `<a class="btn btn-ghost" href="${esc(mainPhone.href)}" aria-label="Позвонить">${icon('phone')}</a>` : ''}</div>
-    ${Storage.get('demo:cookie') ? '' : `<div class="cookie"><div>Сайт использует только технически необходимые cookie. <a href="#" data-doc="policy">Подробнее</a></div><button class="btn btn-sm" style="background:#fff;color:#0b1220" data-cookie>Понятно</button></div>`}`;
+    <div class="mobile-cta"><button class="btn btn-primary btn-block" data-book>${DATES ? 'Выбрать даты' : 'Выбрать время'}</button>${BOARD && HOURLY ? `<button class="btn btn-ghost btn-hour" data-book data-mode="hour">${icon('clock')}По часам</button>` : ''}${mainPhone.href ? `<a class="btn btn-ghost" href="${esc(mainPhone.href)}" aria-label="Позвонить">${icon('phone')}</a>` : ''}</div>
+    ${Storage.get('demo:cookie') ? '' : `<div class="cookie"><div>Технические cookie. <a href="#" data-doc="policy">Подробнее</a></div><button class="btn btn-sm" style="background:#fff;color:#0b1220" data-cookie>Понятно</button></div>`}`;
 
     root.onclick = (e) => {
+      const bd = e.target.closest('[data-bday]');
+      if (bd?.dataset?.bday !== undefined) {
+        const body = $('#sched-body'), scrollLeft = $('.sched-days', body)?.scrollLeft || 0;
+        boardDay = +bd.dataset.bday;
+        body.innerHTML = DATES ? staySchedule() : boardSchedule(showHalls);
+        const days = $('.sched-days', body);
+        if (days) days.scrollLeft = scrollLeft;
+        $('[data-bday="' + boardDay + '"]', body)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        refreshIcons(); return;
+      }
       const t = e.target.closest('[data-book],[data-scroll],[data-my],[data-doc],[data-install],[data-cookie],[data-cert],[data-strip]');
       if (!t) return;
       if (t.matches('a')) e.preventDefault();
       if (t.dataset.strip) { const s = $('.strip'); s.scrollBy({ left: +t.dataset.strip * s.clientWidth * 0.8, behavior: 'smooth' }); }
       else if (t.dataset.cert !== undefined) Cert.open();
-      else if (t.dataset.scroll !== undefined) $('#' + t.dataset.scroll)?.scrollIntoView({ behavior: 'smooth' });
-      else if (t.dataset.book !== undefined) Booking.open({ serviceId: t.dataset.svc, resourceId: t.dataset.res, day: t.dataset.day, m: t.dataset.m ? +t.dataset.m : null, mode: t.dataset.mode });
+      else if (t.dataset.scroll !== undefined) { t.closest('details')?.removeAttribute('open'); $('#' + t.dataset.scroll)?.scrollIntoView({ behavior: 'smooth' }); }
+      else if (t.dataset.book !== undefined) Booking.open({ serviceId: t.dataset.svc, resourceId: t.dataset.res, day: t.dataset.day, nights: t.dataset.n ? +t.dataset.n : null, m: t.dataset.m ? +t.dataset.m : null, mode: t.dataset.mode });
       else if (t.dataset.my !== undefined) MyBookings.open();
       else if (t.dataset.doc) Legal.open(t.dataset.doc);
       else if (t.dataset.install !== undefined) Install.open();
@@ -1534,9 +2122,10 @@ const Cert = {
 const Booking = {
   open(pre = {}) {
     if (DATES) return Stay.open(pre);
+    const timeFirst = !pre.serviceId && !pre.resourceId;
     const s = {
-      step: pre.serviceId ? 2 : 1,
-      serviceId: pre.serviceId || null,
+      step: pre.serviceId || timeFirst ? 2 : 1,
+      serviceId: pre.serviceId || (timeFirst ? mainService().id : null),
       resourceId: pre.resourceId || null,
       onlyRes: pre.serviceId ? null : pre.resourceId || null,
       day: pre.day ? new Date(pre.day + 'T00:00:00') : D.day(),
@@ -1552,16 +2141,18 @@ const Booking = {
     let modal, closeFn, closed = false, attempt = 0;
     const svc = () => Store.service(s.serviceId);
     const extrasList = () => CFG.extras.filter((e) => s.extras.includes(e.id));
-    const extrasSum = () => extrasList().reduce((a, e) => a + e.price, 0);
+    const extraCost = (e) => extraCharge(e, { hours: (svc()?.duration || 0) / 60 });
+    const extrasSum = () => extrasList().reduce((a, e) => a + extraCost(e), 0);
     const total = () => (svc()?.price || 0) + extrasSum();
     const prepaySum = () => Math.round(total() * CFG.prepay.percent / 100);
     const startDate = () => D.at(s.day, s.m);
-    const steps = CFG.prepay.enabled && !carried ? 4 : 3;
+    const stepNumber = (n) => n - (timeFirst ? 1 : 0);
+    const steps = stepNumber(CFG.prepay.enabled && !carried ? 4 : 3);
     const payNow = () => s.prepay && CFG.prepay.enabled && !carried;
 
     const render = () => {
       const body = $('.modal-body', modal), foot = $('.modal-foot', modal);
-      const bar = `<div class="steps">${Array.from({ length: steps }, (_, i) => `<i class="${i < s.step ? 'on' : ''}"></i>`).join('')}</div>`;
+      const bar = `<div class="steps">${Array.from({ length: steps }, (_, i) => `<i class="${i < stepNumber(s.step) ? 'on' : ''}"></i>`).join('')}</div>`;
       let html = '', ft = '';
       if (s.step === 1) {
         const list = s.onlyRes ? CFG.services.filter((x) => x.resources.includes(s.onlyRes)) : CFG.services;
@@ -1572,24 +2163,25 @@ const Booking = {
         ft = `<button class="btn btn-primary btn-block" data-next ${s.serviceId ? '' : 'disabled'}>Дальше</button>`;
       } else if (s.step === 2) {
         const x = svc();
-        if (!s.resourceId || !x.resources.includes(s.resourceId)) s.resourceId = x.resources[0];
+        if (!s.resourceId || !x.resources.includes(s.resourceId)) s.resourceId = availability(s.day, x, null, s.replaces).find((row) => row.t.length)?.r.id || x.resources[0];
         const times = freeTimes(x, s.resourceId, s.day, s.replaces);
         const free = availability(s.day, x, s.resourceId, s.replaces)[0]?.t || [];
         if (s.m != null && !times.find((t) => t.m === s.m && t.free)) s.m = null;
-        html = `<div class="step-title">Шаг 2. ${guestResourceName(Store.resource(s.resourceId)) ? esc(CFG.niche.resource.one) + ', дата' : 'Дата'} и время</div>
+        html = `<div class="step-title">Шаг ${stepNumber(2)}. ${guestResourceName(Store.resource(s.resourceId)) ? esc(CFG.niche.resource.one) + ', дата' : 'Дата'} и время</div>
+          ${timeFirst ? `<div class="field"><span>Услуга</span><div class="chips">${CFG.services.map((item) => `<button class="chip${item.id === x.id ? ' on' : ''}" data-svc="${esc(item.id)}">${esc(item.name)} · ${priceLabel(item)}</button>`).join('')}</div></div>` : ''}
           ${x.resources.length > 1 ? `<div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:16px">${x.resources.map((rid) => { const r = Store.resource(rid); return `<button class="opt ${s.resourceId === rid ? 'on' : ''}" data-res="${esc(rid)}"><span class="grow"><b>${esc(r.name)}</b><span class="muted">${esc(r.note || '')}</span></span></button>`; }).join('')}</div>` : ''}
           <div class="days">${bookingDays(s.day).map((d) => `<button class="dayc ${+d === +s.day ? 'on' : ''}" data-day="${D.key(d)}"><small>${+d === +D.day() ? 'сег' : +d === +D.add(D.day(), 1) ? 'завт' : WD[d.getDay()]}</small><b>${d.getDate()}</b><small>${MONTHS_SHORT[d.getMonth()]}</small></button>`).join('')}</div>
           ${free.length ? `<div class="times">${free.map((t) => `<button class="timec ${s.m === t.m ? 'on' : ''}" data-m="${t.m}">${t.label}</button>`).join('')}</div>
             <p class="muted small" style="margin:10px 0 0">Показано только свободное время${times.length > free.length ? ` · занято ${times.length - free.length} из ${times.length}` : ''}.</p>`
             : `<div class="empty">${icon('calendar-x')}${workHours(s.day) ? 'На этот день свободного времени нет' : 'Выходной день'} — выберите другой день.</div>`}`;
-        ft = `<button class="btn btn-ghost" data-back>Назад</button><button class="btn btn-primary" style="flex:1" data-next ${s.m != null ? '' : 'disabled'}>Дальше</button>`;
+        ft = `${timeFirst ? '' : '<button class="btn btn-ghost" data-back>Назад</button>'}<button class="btn btn-primary" style="flex:1" data-next ${s.m != null ? '' : 'disabled'}>Дальше</button>`;
       } else if (s.step === 3) {
         const x = svc();
-        html = `<div class="step-title">Шаг 3. Контакты</div>
+        html = `<div class="step-title">Шаг ${stepNumber(3)}. Контакты</div>
           <div class="summary"><div class="row"><span>${esc(x.name)}${guestResourceSuffix(Store.resource(s.resourceId))}</span><b>${priceLabel(x)}</b></div>
             <div class="row"><span>${D.human(s.day)}, ${D.time(startDate())}–${D.time(new Date(startDate().getTime() + x.duration * 6e4))}</span>${carried ? `<b class="up">предоплата ${money(carried)} уже внесена</b>` : ''}</div>
             ${extrasSum() ? `<div class="row" id="bk-xrow"><span>Допуслуги</span><b>+${money(extrasSum())}</b></div>` : ''}</div>
-          ${CFG.extras.length && !s.replaces ? `<div class="field"><span>Добавить к брони</span><div class="xpick">${CFG.extras.map((e) => `<button type="button" class="xopt${s.extras.includes(e.id) ? ' on' : ''}" data-x="${esc(e.id)}">${icon(esc(e.icon || 'plus'))}<span>${esc(e.name)}</span><b>${e.price ? '+' + money(e.price) : '0 ₽'}</b></button>`).join('')}</div></div>` : ''}
+          ${CFG.extras.length && !s.replaces ? `<div class="field"><span>Добавить к брони</span><div class="xpick">${CFG.extras.map((e) => `<button type="button" class="xopt${s.extras.includes(e.id) ? ' on' : ''}" data-x="${esc(e.id)}">${icon(esc(e.icon || 'plus'))}<span>${esc(e.name)}</span><b>${extraPriceLabel(e)}</b></button>`).join('')}</div></div>` : ''}
           <label class="field"><span>Имя</span><input class="input" id="bk-name" autocomplete="name" value="${esc(s.name)}" placeholder="Как к вам обращаться"></label>
           <label class="field"><span>Телефон</span><input class="input" id="bk-phone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(s.phone)}" placeholder="+7 900 000-00-00"></label>
           <label class="field"><span>Комментарий</span><input class="input" id="bk-comment" value="${esc(s.comment)}" placeholder="Например: нас будет 6 человек"></label>
@@ -1600,7 +2192,7 @@ const Booking = {
           <div class="err" id="bk-err"></div>`;
         ft = `<button class="btn btn-ghost" data-back>Назад</button><button class="btn btn-primary" style="flex:1" data-submit>${payNow() ? `Перейти к оплате ${money(prepaySum())}` : s.replaces ? 'Перенести запись' : 'Забронировать'}</button>`;
       } else if (s.step === 4) {
-        html = `<div class="step-title">Шаг 4. Предоплата</div><div id="pay-area"></div>`;
+        html = `<div class="step-title">Шаг ${stepNumber(4)}. Предоплата</div><div id="pay-area"></div>`;
         ft = `<button class="btn btn-ghost" data-back>Назад</button><button class="btn btn-primary" style="flex:1" id="pay-go">${icon('lock')}Оплатить ${money(prepaySum())}</button>`;
       } else if (s.step === 5) {
         const x = svc();
@@ -1649,7 +2241,7 @@ const Booking = {
       if (!bookable(start) || !slotOk(s.resourceId, start, x.duration, s.replaces)) { toast('Это время уже недоступно — выберите другое', 'warn'); s.step = 2; s.m = null; return render(); }
       const c = Store.upsertClient({ name: s.name, phone: fmtPhone(s.phone), source: 'site' });
       if (s.ads) c.tags = [...new Set([...(c.tags || []), 'согласие на рекламу'])];
-      const b = { id: uid(), clientId: c.id, serviceId: x.id, resourceId: s.resourceId, start: start.toISOString(), duration: x.duration, status: 'booked', price: total(), extras: extrasList().map((e) => ({ id: e.id, name: e.name, price: e.price })), prepaid: (paid || 0) + carried, source: 'site', createdAt: new Date().toISOString(), note: s.comment, fresh: true };
+      const b = { id: uid(), clientId: c.id, serviceId: x.id, resourceId: s.resourceId, start: start.toISOString(), duration: x.duration, status: 'booked', price: total(), extras: extrasList().map((e) => ({ id: e.id, name: e.name, price: extraCost(e), per: e.per || 'booking' })), prepaid: (paid || 0) + carried, source: 'site', createdAt: new Date().toISOString(), note: s.comment, fresh: true };
       if (oldBooking) {
         oldBooking.status = 'cancelled'; oldBooking.movedTo = b.id;
         Store.state.payments.filter((p) => p.bookingId === oldBooking.id).forEach((p) => { p.bookingId = b.id; });
@@ -1669,7 +2261,7 @@ const Booking = {
       if (!t) return;
       if (t.dataset.doc) { e.preventDefault(); return Legal.open(t.dataset.doc); }
       if (t.dataset.allres !== undefined) { e.preventDefault(); s.onlyRes = null; s.resourceId = null; render(); }
-      else if (t.dataset.svc) { s.serviceId = t.dataset.svc; s.resourceId = s.onlyRes && Store.service(t.dataset.svc).resources.includes(s.onlyRes) ? s.onlyRes : null; s.m = null; render(); }
+      else if (t.dataset.svc) { s.serviceId = t.dataset.svc; s.resourceId = Store.service(t.dataset.svc).resources.includes(s.onlyRes || s.resourceId) ? s.onlyRes || s.resourceId : null; s.m = null; render(); }
       else if (t.dataset.res) { s.resourceId = t.dataset.res; render(); }
       else if (t.dataset.day) {
         /* Перерисовка не должна сбрасывать ленту дат к началу */
@@ -1680,8 +2272,8 @@ const Booking = {
       else if (t.dataset.m) { s.m = +t.dataset.m; render(); }
       else if (t.dataset.msgr) { $$('[data-msgr]', modal).forEach((b) => b.classList.toggle('on', b === t)); $('.tg-demo', modal).classList.toggle('is-max', t.dataset.msgr === 'max'); }
       else if (t.dataset.x) { keep(); s.extras = s.extras.includes(t.dataset.x) ? s.extras.filter((i) => i !== t.dataset.x) : [...s.extras, t.dataset.x]; render(); }
-      else if (t.hasAttribute('data-next')) { s.step++; render(); }
-      else if (t.hasAttribute('data-back')) { keep(); attempt++; s.step = s.step === 2 && !CFG.services.length ? 2 : s.step - 1; render(); }
+      else if (t.hasAttribute('data-next')) { if (s.step === 2 && s.m == null) return; s.step++; render(); }
+      else if (t.hasAttribute('data-back')) { keep(); attempt++; s.step = Math.max(timeFirst ? 2 : 1, s.step - 1); render(); }
       else if (t.hasAttribute('data-submit')) {
         keep();
         const err = $('#bk-err', modal);
@@ -1705,13 +2297,15 @@ const Booking = {
 };
 
 /* ---------- Оплата: тестовая ЮKassa ---------- */
-/* ---------- Посуточная бронь: объект → даты → контакты → предоплата ----------
+/* ---------- Посуточная бронь: даты → свободный объект → контакты → предоплата
+   Карточки объекта и почасовой режим сохраняют маршрут объект → даты.
    pre.admin — бронь из кабинета (звонок): без предоплаты и согласия, источник «Звонок». */
 const Stay = {
   open(pre = {}) {
     const admin = !!pre.admin;
+    const datesFirst = !admin && !pre.resourceId && pre.mode !== 'hour';
     const s = {
-      step: pre.resourceId ? 2 : 1, resourceId: pre.resourceId || null,
+      step: datesFirst || pre.resourceId ? 2 : 1, resourceId: pre.resourceId || null,
       inDay: pre.day ? D.day(new Date(pre.day + (String(pre.day).length === 10 ? 'T00:00:00' : ''))) : null, outDay: null,
       month: D.day(pre.day ? new Date(pre.day + (String(pre.day).length === 10 ? 'T00:00:00' : '')) : new Date()),
       guests: 2, extras: [], name: pre.name || '', phone: pre.phone || (admin ? '' : Store.state.my.phone || ''), comment: '', consent: admin, ads: false, prepay: CFG.prepay.enabled && !admin,
@@ -1724,29 +2318,56 @@ const Stay = {
     /* при переносе уже внесённая предоплата засчитывается, доплачивается только разница */
     const paidBefore = old ? sum(Store.state.payments.filter((p) => p.bookingId === old.id), (p) => p.amount) : 0;
     if (s.mode === 'hour') { if (!s.inDay || s.inDay < D.day()) s.inDay = D.day(); }
-    else if (s.inDay && (!s.resourceId || !nightFree(s.resourceId, s.inDay, ign) || s.inDay < D.day())) s.inDay = null;
-    if (s.inDay && s.mode === 'night') {
-      const base = s.inDay.getDay() === 5 ? 2 : 1;
-      const n = Math.max(base, minNights(Store.resource(s.resourceId), s.inDay, base));
-      const n2 = old?.nights || n;
-      if (stayOk(s.resourceId, s.inDay, n2, ign)) s.outDay = D.add(s.inDay, n2);
-    }
+    else if (s.inDay && (s.inDay < D.day() || !(datesFirst ? CFG.resources.some((r) => nightFree(r.id, s.inDay, ign)) : nightFree(s.resourceId, s.inDay, ign)))) s.inDay = null;
+    const datesFirstStayOk = (n) => CFG.resources.some((r) => (!r.capacity || r.capacity >= s.guests) &&
+      stayOk(r.id, s.inDay, n, ign) && n >= minNights(r, s.inDay, n));
+    const prefillOut = () => {
+      if (!s.inDay || s.mode !== 'night') return;
+      if (datesFirst) {
+        for (let n = 1; n <= 14; n++) {
+          if (!datesFirstStayOk(n)) continue;
+          if (n > 1) s.outDay = D.add(s.inDay, n);
+          return;
+        }
+        return;
+      }
+      if (!s.resourceId) return;
+      const n = old?.nights || (pre.nights != null ? pre.nights : minNights(Store.resource(s.resourceId), s.inDay, 1));
+      if (stayOk(s.resourceId, s.inDay, n, ign)) s.outDay = D.add(s.inDay, n);
+    };
+    prefillOut();
     let modal, closed = false, attempt = 0;
     const res = () => Store.resource(s.resourceId);
     const H = () => s.mode === 'hour';
     const nights = () => (!H() && s.inDay && s.outDay ? Math.round((s.outDay - s.inDay) / 864e5) : 0);
+    const freeResources = () => CFG.resources.filter((r) => nights() >= minNights(r, s.inDay, nights()) &&
+      (!r.capacity || r.capacity >= s.guests) && stayOk(r.id, s.inDay, nights(), ign));
     const quote = () => stayQuote(res(), s.inDay, nights());
     const hStartDate = () => (s.hStart == null ? null : D.at(s.inDay, s.hStart));
     /* стоимость самого объекта: ночи или часы */
-    const base = () => (H() ? (s.hStart == null ? 0 : (res().hourPrice || 0) * s.hours) : nights() ? quote().total : 0);
+    const base = () => (!res() ? 0 : H() ? (s.hStart == null ? 0 : (res().hourPrice || 0) * s.hours) : nights() ? quote().total : 0);
     const extrasList = () => CFG.extras.filter((e) => s.extras.includes(e.id));
-    const total = () => base() + extrasList().reduce((a, e) => a + e.price, 0);
+    const interval = (extras = extrasList()) => H()
+      ? { start: hStartDate(), duration: s.hours * 60, end: new Date(+hStartDate() + s.hours * 36e5) }
+      : stayInterval(s.inDay, nights(), extras);
+    const extraCost = (e) => extraCharge(e, { nights: nights(), hours: interval().duration / 60, guests: s.guests });
+    const extraAvailable = (e) => {
+      if (!e.checkIn && !e.checkOut) return true;
+      if (H()) return false;
+      if (!nights() || !s.resourceId) return true;
+      const span = interval([...extrasList().filter((x) => x.id !== e.id), e]);
+      return bookingFree(s.resourceId, span.start, span.duration, ign);
+    };
+    const available = () => H() ? hourOk(s.resourceId, hStartDate(), s.hours, ign)
+      : !!res() && nights() >= minNights(res(), s.inDay, nights()) && (!res().capacity || res().capacity >= s.guests) &&
+        stayOk(s.resourceId, s.inDay, nights(), ign) && bookingFree(s.resourceId, interval().start, interval().duration, ign);
+    const total = () => base() + extrasList().reduce((a, e) => a + extraCost(e), 0);
     const prepaySum = () => Math.max(0, Math.round(total() * CFG.prepay.percent / 100) - paidBefore);
     const payNow = () => s.prepay && CFG.prepay.enabled && !admin && prepaySum() > 0;
     const steps = CFG.prepay.enabled && !admin ? 4 : 3;
     const nightsWord = (n) => `${n} ${plural(n, 'ночь', 'ночи', 'ночей')}`;
     const hm = (m) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
-    const range = () => (H() ? `${D.short(s.inDay)}, ${hm(s.hStart)}–${hm(s.hStart + s.hours * 60)}, ${s.hours} ч` : `${D.short(s.inDay)} → ${D.short(s.outDay)}, ${nightsWord(nights())}`);
+    const range = () => (H() ? `${D.short(s.inDay)}, ${hm(s.hStart)}–${hm(s.hStart + s.hours * 60)}, ${s.hours} ч` : `Заезд ${D.short(interval().start)} ${D.time(interval().start)} → выезд ${D.short(interval().end)} ${D.time(interval().end)}, ${nightsWord(nights())}`);
     const modeSwitch = () => (HOURLY ? `<div class="mode-seg" role="tablist"><button type="button" class="${H() ? '' : 'on'}" data-mode="night">${icon('moon')}Посуточно</button><button type="button" class="${H() ? 'on' : ''}" data-mode="hour">${icon('clock')}По часам</button></div>` : '');
     const startsFor = (day) => { const out = [], wh = workHours(day); if (!wh) return out; for (let m = wh.open; m + s.hours * 60 <= wh.close; m += 60) if (hourOk(s.resourceId, D.at(day, m), s.hours, ign)) out.push(m); return out; };
     /* если в выбранный день окон нет — перейти на ближайший день со свободным временем */
@@ -1765,13 +2386,15 @@ const Stay = {
       const r = res(), m0 = s.month, first = (m0.getDay() + 6) % 7, days = new Date(m0.getFullYear(), m0.getMonth() + 1, 0).getDate();
       const cells = Array(first).fill('<span></span>');
       for (let i = 1; i <= days; i++) {
-        const d = new Date(m0.getFullYear(), m0.getMonth(), i), past = d < D.day(), free = !past && nightFree(r.id, d, ign);
+        const d = new Date(m0.getFullYear(), m0.getMonth(), i), past = d < D.day(), free = !past && (datesFirst
+          ? CFG.resources.some((x) => (!x.capacity || x.capacity >= s.guests) && nightFree(x.id, d, ign)) : nightFree(r.id, d, ign));
         const inR = s.inDay && s.outDay && d >= s.inDay && d <= s.outDay;
         const edge = (s.inDay && +d === +s.inDay) || (s.outDay && +d === +s.outDay);
         /* день выезда может быть занят следующим гостем — выезд в ${STAY.out}:00, заезд в ${STAY.in}:00 */
-        const canOut = s.inDay && !s.outDay && d > s.inDay && stayOk(r.id, s.inDay, Math.round((d - s.inDay) / 864e5), ign);
+        const canOut = s.inDay && !s.outDay && d > s.inDay && (datesFirst ? datesFirstStayOk(Math.round((d - s.inDay) / 864e5)) : stayOk(r.id, s.inDay, Math.round((d - s.inDay) / 864e5), ign));
         const cls = [past ? 'past' : free ? 'free' : 'busy', inR ? 'in' : '', edge ? 'edge' : '', canOut ? 'can-out' : '', isHolidayNight(d) ? 'hol' : ''].join(' ');
-        cells.push(`<button type="button" class="mday ${cls}" data-d="${D.key(d)}" ${past || (!free && !canOut) ? 'disabled' : ''}><b>${i}</b><small>${free ? (nightPrice(r, d) / 1000).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + 'к' : past ? '' : 'занято'}</small></button>`);
+        const label = s.inDay && +d === +s.inDay ? 'заезд' : (s.outDay && +d === +s.outDay) || (canOut && !free) ? 'выезд' : free ? (datesFirst ? 'есть места' : (nightPrice(r, d) / 1000).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + 'к') : past ? '' : 'занято';
+        cells.push(`<button type="button" class="mday ${cls}" data-d="${D.key(d)}" ${past || (!free && !canOut) ? 'disabled' : ''}><b>${i}</b><small>${label}</small></button>`);
       }
       return `<div class="mhead"><button type="button" class="icon-btn" data-mon="-1" ${s.month <= D.day(new Date(new Date().setDate(1))) ? 'disabled' : ''} aria-label="Предыдущий месяц">${icon('chevron-left')}</button>
         <b>${['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'][m0.getMonth()]} ${m0.getFullYear()}</b>
@@ -1781,10 +2404,20 @@ const Stay = {
 
     const render = () => {
       if (s.resourceId) s.guests = Math.min(res().capacity || 20, Math.max(1, s.guests));
+      if (s.step < 5) s.extras = extrasList().filter(extraAvailable).map((e) => e.id);
       const body = $('.modal-body', modal), foot = $('.modal-foot', modal);
-      const bar = `<div class="steps">${Array.from({ length: steps }, (_, i) => `<i class="${i < s.step ? 'on' : ''}"></i>`).join('')}</div>`;
+      const visibleStep = datesFirst && s.step < 3 ? 3 - s.step : s.step;
+      const bar = `<div class="steps">${Array.from({ length: steps }, (_, i) => `<i class="${i < visibleStep ? 'on' : ''}"></i>`).join('')}</div>`;
       let html = '', ft = '';
-      if (s.step === 1) {
+      if (s.step === 1 && datesFirst) {
+        const list = freeResources();
+        html = `<div class="step-title">Шаг 2. Свободные объекты</div><p class="muted small">${range()} · ${s.guests} ${plural(s.guests, 'гость', 'гостя', 'гостей')} · стоимость за весь период</p>
+          ${list.length ? `<div class="opts">${list.map((r) => `<button class="opt ${s.resourceId === r.id ? 'on' : ''}" data-res="${esc(r.id)}">
+            <span class="grow"><b>${esc(r.name)}</b><span class="muted">${r.capacity ? `до ${r.capacity} гостей` : ''}</span></span>
+            <span class="price"><b>${money(stayQuote(r, s.inDay, nights()).total)}</b><span>за весь период</span></span></button>`).join('')}</div>`
+            : '<div class="empty">На весь период свободных объектов нет. Измените даты или число гостей; учитывается минимальное число ночей.</div>'}`;
+        ft = `<button class="btn btn-ghost" data-back>Изменить даты</button><button class="btn btn-primary" style="flex:1" data-next ${list.some((r) => r.id === s.resourceId) ? '' : 'disabled'}>Дальше</button>`;
+      } else if (s.step === 1) {
         html = `${modeSwitch()}<div class="step-title">Шаг 1. ${esc(CFG.niche.resource.pick || CFG.niche.resource.one)}</div><div class="opts">${CFG.resources.filter((r) => !H() || r.hourPrice).map((r) => `
           <button class="opt ${s.resourceId === r.id ? 'on' : ''}" data-res="${esc(r.id)}"><span class="svc-icon">${icon(esc(r.icon || 'home'))}</span>
           <span class="grow"><b>${esc(r.name)}</b><span class="muted">${r.capacity ? `до ${r.capacity} гостей` : esc(r.note || '')}</span></span>
@@ -1796,23 +2429,26 @@ const Stay = {
           ${s.hStart != null ? `<div class="stay-sum"><div class="row"><span>${range()}</span><b>${money(base())}</b></div></div>` : ''}`;
         ft = `${pre.resourceId ? '' : '<button class="btn btn-ghost" data-back>Назад</button>'}<button class="btn btn-primary" style="flex:1" data-next ${s.hStart != null ? '' : 'disabled'}>Дальше</button>`;
       } else if (s.step === 2) {
-        const r = res(), n = nights(), mn = s.inDay ? minNights(r, s.inDay, n || 1) : 1;
+        const r = res(), n = nights(), mn = !datesFirst && s.inDay ? minNights(r, s.inDay, n || 1) : 1;
         const short = n && n < mn;
-        html = `${pre.resourceId ? modeSwitch() : ''}<div class="step-title">Шаг 2. Даты · ${esc(r.name)}</div>
-          <p class="muted small" style="margin:0 0 10px">${!s.inDay ? 'Выберите день заезда' : !s.outDay ? 'Теперь — день выезда' : range()}${CFG.meta.sample || CFG.niche.checkIn != null ? ` · заезд с ${STAY.in}:00` : ''}${CFG.meta.sample || CFG.niche.checkOut != null ? ` · выезд до ${STAY.out}:00` : ''}</p>
+        html = `${pre.resourceId ? modeSwitch() : ''}<div class="step-title">Шаг ${datesFirst ? 1 : 2}. Даты · ${datesFirst ? 'Любой свободный объект' : esc(r.name)}</div>
+          <p class="muted small" style="margin:0 0 10px">${!s.inDay ? 'Выберите день заезда' : !s.outDay ? 'Теперь — день выезда' : range()}${!s.outDay ? ` · заезд с ${hm(STAY.in * 60)} · выезд до ${hm(STAY.out * 60)}` : ''}</p>
           ${monthGrid()}
-          <div class="stay-sum">${n ? `<div class="row"><span>${range()}</span><b>${money(quote().total)}</b></div>
-            ${quote().holiday ? '<div class="row muted small"><span>Праздничные ночи по праздничной цене</span></div>' : ''}` : ''}
+          <div class="stay-sum">${n ? `<div class="row"><span>${range()}</span>${datesFirst ? '' : `<b>${money(quote().total)}</b>`}</div>
+            ${!datesFirst && quote().holiday ? '<div class="row muted small"><span>Праздничные ночи по праздничной цене</span></div>' : ''}` : ''}
             ${short ? `<div class="err">Минимум ${nightsWord(mn)}${quote().holiday ? ' в праздники' : ''}</div>` : ''}
-            <label class="field" style="margin:10px 0 0"><span>Гостей</span><div class="qty"><button type="button" class="icon-btn" data-g="-1">${icon('minus')}</button><b>${s.guests}</b><button type="button" class="icon-btn" data-g="1">${icon('plus')}</button><span class="muted small">${r.capacity ? `до ${r.capacity}` : ''}</span></div></label></div>`;
-        ft = `${pre.resourceId ? '' : '<button class="btn btn-ghost" data-back>Назад</button>'}<button class="btn btn-primary" style="flex:1" data-next ${n && !short ? '' : 'disabled'}>Дальше</button>`;
+            <label class="field" style="margin:10px 0 0"><span>Гостей</span><div class="qty"><button type="button" class="icon-btn" data-g="-1">${icon('minus')}</button><b>${s.guests}</b><button type="button" class="icon-btn" data-g="1">${icon('plus')}</button><span class="muted small">${r?.capacity ? `до ${r.capacity}` : ''}</span></div></label></div>`;
+        ft = `${pre.resourceId || datesFirst ? '' : '<button class="btn btn-ghost" data-back>Назад</button>'}<button class="btn btn-primary" style="flex:1" data-next ${n && !short ? '' : 'disabled'}>${datesFirst ? 'Показать свободные объекты' : 'Дальше'}</button>`;
       } else if (s.step === 3) {
         const r = res();
         html = `<div class="step-title">Шаг 3. Контакты</div>
           <div class="summary"><div class="row"><span>${esc(r.name)} · ${s.guests} ${plural(s.guests, 'гость', 'гостя', 'гостей')}</span><b>${money(base())}</b></div>
             <div class="row"><span>${range()}</span></div>
             ${extrasList().length ? `<div class="row"><span>Допуслуги</span><b>+${money(total() - base())}</b></div>` : ''}</div>
-          ${CFG.extras.length ? `<div class="field"><span>Добавить к брони</span><div class="xpick">${CFG.extras.map((e) => `<button type="button" class="xopt${s.extras.includes(e.id) ? ' on' : ''}" data-x="${esc(e.id)}">${icon(esc(e.icon || 'plus'))}<span>${esc(e.name)}</span><b>${e.price ? '+' + money(e.price) : '0 ₽'}</b></button>`).join('')}</div></div>` : ''}
+          ${CFG.extras.length ? `<div class="field"><span>Добавить к брони</span><div class="xpick">${CFG.extras.map((e) => {
+            const blocked = !extraAvailable(e), hint = H() ? 'Только при посуточной брони' : 'Занято соседним гостем';
+            return `<button type="button" class="xopt${s.extras.includes(e.id) ? ' on' : ''}" data-x="${esc(e.id)}"${blocked ? ` disabled title="${hint}"` : ''}>${icon(esc(e.icon || 'plus'))}<span>${esc(e.name)}${blocked ? `<small>${hint}</small>` : ''}</span><b>${extraPriceLabel(e)}</b></button>`;
+          }).join('')}</div></div>` : ''}
           <label class="field"><span>Имя</span><input class="input" id="bk-name" autocomplete="name" value="${esc(s.name)}" placeholder="Как к вам обращаться"></label>
           <label class="field"><span>Телефон</span><input class="input" id="bk-phone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(s.phone)}" placeholder="+7 900 000-00-00"></label>
           <label class="field"><span>Комментарий</span><input class="input" id="bk-comment" value="${esc(s.comment)}" placeholder="Например: приедем к 16:00, с собакой"></label>
@@ -1866,9 +2502,10 @@ const Stay = {
 
     const finish = (paid) => {
       const r = res(), n = nights();
-      if (H() ? !hourOk(r.id, hStartDate(), s.hours, ign) : !stayOk(r.id, s.inDay, n, ign)) { toast(H() ? 'Это время уже заняли — выберите другое' : 'Эти даты уже заняли — выберите другие', 'warn'); s.step = 2; s.outDay = null; s.hStart = null; return render(); }
+      if (!available()) { toast(H() ? 'Это время уже заняли — выберите другое' : 'Эти даты уже заняли — выберите другие', 'warn'); s.step = 2; s.outDay = null; s.hStart = null; return render(); }
       const c = Store.upsertClient({ name: s.name, phone: fmtPhone(s.phone), source: admin ? 'phone' : 'site' });
-      const b = { id: uid(), clientId: c.id, serviceId: CFG.services[0].id, resourceId: r.id, start: (H() ? hStartDate() : stayStart(s.inDay)).toISOString(), duration: H() ? s.hours * 60 : stayMinutes(n), ...(H() ? { hours: s.hours, serviceId: 'hours' } : { nights: n }), guests: s.guests, status: 'booked', price: total(), extras: extrasList().map((e) => ({ id: e.id, name: e.name, price: e.price })), prepaid: paid || 0, source: admin ? 'phone' : 'site', createdAt: new Date().toISOString(), note: s.comment, fresh: true };
+      const span = interval();
+      const b = { id: uid(), clientId: c.id, serviceId: CFG.services[0].id, resourceId: r.id, start: span.start.toISOString(), duration: span.duration, ...(H() ? { hours: s.hours, serviceId: 'hours' } : { nights: n }), guests: s.guests, status: 'booked', price: total(), extras: extrasList().map((e) => ({ ...e, price: extraCost(e), per: e.per || 'booking' })), prepaid: paid || 0, source: admin ? 'phone' : 'site', createdAt: new Date().toISOString(), note: s.comment, fresh: true };
       if (old) { old.status = 'cancelled'; old.movedTo = b.id; b.prepaid = (old.prepaid || 0) + (paid || 0); b.source = old.source; Store.state.payments.filter((p) => p.bookingId === old.id).forEach((p) => { p.bookingId = b.id; }); }
       Store.state.bookings.push(b);
       if (paid) Store.state.payments.push({ id: uid(), bookingId: b.id, clientId: c.id, amount: paid, method: 'online', kind: 'prepay', date: new Date().toISOString() });
@@ -1886,9 +2523,11 @@ const Stay = {
       if (!t || t.disabled) return;
       if (t.dataset.doc) { e.preventDefault(); return Legal.open(t.dataset.doc); }
       if (t.dataset.res) {
+        if (datesFirst) { s.resourceId = freeResources().some((r) => r.id === t.dataset.res) ? t.dataset.res : null; render(); return; }
         s.resourceId = t.dataset.res; s.outDay = null; s.hStart = null; if (!H()) s.inDay = null;
         const want = pre.day && new Date(pre.day + 'T00:00:00');
         if (want && nightFree(s.resourceId, want, ign) && want >= D.day()) s.inDay = want;
+        prefillOut();
         render();
       }
       else if (t.dataset.mode) { s.mode = t.dataset.mode; s.hStart = null; s.outDay = null; if (H()) { s.inDay = s.inDay && s.inDay >= D.day() ? s.inDay : D.day(); if (s.resourceId && !res().hourPrice) { s.resourceId = null; s.step = 1; } else firstFreeDay(); } else s.inDay = null; render(); }
@@ -1898,15 +2537,30 @@ const Stay = {
       else if (t.dataset.mon) { s.month = new Date(s.month.getFullYear(), s.month.getMonth() + +t.dataset.mon, 1); render(); }
       else if (t.dataset.d) {
         const d = new Date(t.dataset.d + 'T00:00:00');
-        if (s.inDay && !s.outDay && d > s.inDay && stayOk(s.resourceId, s.inDay, Math.round((d - s.inDay) / 864e5), ign)) s.outDay = d;
-        else if (nightFree(s.resourceId, d, ign)) { s.inDay = d; s.outDay = null; }
+        if (d < D.day()) return;
+        if (s.inDay && !s.outDay && d > s.inDay && (datesFirst ? datesFirstStayOk(Math.round((d - s.inDay) / 864e5)) : stayOk(s.resourceId, s.inDay, Math.round((d - s.inDay) / 864e5), ign))) s.outDay = d;
+        else if (datesFirst ? CFG.resources.some((r) => (!r.capacity || r.capacity >= s.guests) && nightFree(r.id, d, ign)) : nightFree(s.resourceId, d, ign)) {
+          s.inDay = d; s.outDay = null;
+          if (datesFirst) prefillOut();
+        }
+        if (datesFirst) s.resourceId = null;
         render();
       }
-      else if (t.dataset.g) { const cap = res().capacity || 20; s.guests = Math.min(cap, Math.max(1, s.guests + +t.dataset.g)); render(); }
-      else if (t.dataset.x) { keep(); s.extras = s.extras.includes(t.dataset.x) ? s.extras.filter((i) => i !== t.dataset.x) : [...s.extras, t.dataset.x]; render(); }
+      else if (t.dataset.g) { const cap = datesFirst && s.step === 2 ? Math.max(...CFG.resources.map((r) => r.capacity || 20)) : res().capacity || 20; s.guests = Math.min(cap, Math.max(1, s.guests + +t.dataset.g)); if (datesFirst && s.step === 2) s.resourceId = null; render(); }
+      else if (t.dataset.x) {
+        const extra = CFG.extras.find((x) => x.id === t.dataset.x);
+        if (!extra || (!s.extras.includes(extra.id) && !extraAvailable(extra))) return;
+        keep(); s.extras = s.extras.includes(extra.id) ? s.extras.filter((i) => i !== extra.id) : [...s.extras, extra.id]; render();
+      }
       else if (t.dataset.msgr) { $$('[data-msgr]', modal).forEach((b) => b.classList.toggle('on', b === t)); $('.tg-demo', modal).classList.toggle('is-max', t.dataset.msgr === 'max'); }
-      else if (t.hasAttribute('data-next')) { s.step++; if (H() && s.step === 2) firstFreeDay(); render(); }
-      else if (t.hasAttribute('data-back')) { keep(); attempt++; s.step--; render(); }
+      else if (t.hasAttribute('data-next')) {
+        if (datesFirst) {
+          if (s.step === 2) { if (!nights()) return; s.step = 1; }
+          else if (s.step === 1) { if (!freeResources().some((r) => r.id === s.resourceId)) { s.resourceId = null; render(); return; } s.step = 3; }
+        } else { s.step++; if (H() && s.step === 2) firstFreeDay(); }
+        render();
+      }
+      else if (t.hasAttribute('data-back')) { keep(); attempt++; s.step = datesFirst && s.step === 1 ? 2 : datesFirst && s.step === 3 ? 1 : s.step - 1; render(); }
       else if (t.hasAttribute('data-submit')) {
         keep();
         const err = $('#bk-err', modal);
@@ -1914,6 +2568,7 @@ const Stay = {
         $('#bk-phone', modal).classList.toggle('invalid', !validPhone(s.phone));
         if (!s.name || !validPhone(s.phone)) { err.textContent = 'Укажите имя и телефон полностью'; return; }
         if (!s.consent) { err.textContent = 'Нужно согласие на обработку персональных данных'; return; }
+        if (!available()) { err.textContent = 'Занято соседним гостем — проверьте даты и допуслуги'; return; }
         if (payNow()) { s.step = 4; render(); } else finish(0);
       }
     });
@@ -2337,51 +2992,149 @@ const Views = {
     };
   },
 
-  /* Шахматка (посуточно): строки — объекты, столбцы — дни, бронь — полоса от заезда до выезда. */
+  /* Шахматка (посуточно). Строки — объекты, столбцы — дни. В строке три зоны, которые не перекрываются:
+     сверху проживание (полоса от середины дня заезда до середины дня выезда), посередине — дорожка часов (если есть почасовая аренда),
+     снизу — цена свободной ночи. Текст в полосе — по её видимой ширине: узкая полоса — только цвет, подробности в подсказке. */
   chess(v) {
     const q = Panel.query.get('d');
-    const from = q ? new Date(q + 'T00:00:00') : D.add(D.day(), -2);
-    const N = 21, W = 64;
+    const st = Store.state;
+    const vw = Math.max(320, v.clientWidth || 1100);
+    const phone = vw < 640, NAME = phone ? 104 : 184;
+    const N = phone ? 5 : Math.max(7, Math.min(14, Math.floor((vw - NAME) / 76)));
+    const W = (vw - NAME - 2) / N;                         /* реальная ширина дня — для порогов текста */
+    const from = q ? new Date(q + 'T00:00:00') : D.add(D.day(), -1);
     const days = Array.from({ length: N }, (_, i) => D.add(from, i));
     const end = D.add(from, N);
     const hrefFor = (d) => `#/admin/calendar?d=${D.key(d)}`;
-    const st = Store.state;
+    const we = (d) => d.getDay() === 0 || d.getDay() === 6;
     const free = (r, d) => d >= D.day() && nightFree(r.id, d);
+    const pct = (x) => (x / (N * W)) * 100;
     const nightsTonight = CFG.resources.filter((r) => !nightFree(r.id, D.day())).length;
-    const revenue = sum(st.bookings.filter((b) => b.status !== 'cancelled' && new Date(b.start) >= from && new Date(b.start) < end), (b) => b.price);
+    const span = `${from.getDate()}${from.getMonth() !== D.add(end, -1).getMonth() ? ' ' + MONTHS_SHORT[from.getMonth()] : ''} — ${D.add(end, -1).getDate()} ${MONTHS_SHORT[D.add(end, -1).getMonth()]}`;
+    const short = (n) => (n / 1000).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + 'к';
+    const nn = (n) => `${n} ${plural(n, 'ночь', 'ночи', 'ночей')}`;
+    const paidOf = (b) => sum(st.payments.filter((p) => p.bookingId === b.id), (p) => p.amount);
+    const usedSources = new Set(), usedStates = new Set();
+
+    const stayBar = (b, r) => {
+      const c = Store.client(b.clientId), i0 = Math.round((D.day(b.start) - from) / 864e5);
+      const a = i0 * W + W / 2, z = (i0 + b.nights) * W + W / 2;
+      const cutL = a < 0, cutR = z > N * W;
+      const x0 = cutL ? 0 : a + 2, x1 = cutR ? N * W : z - 2, w = x1 - x0;
+      const paid = paidOf(b);
+      const state = b.status === 'noshow' ? 'noshow' : b.status === 'came' ? 'came' : paid > 0 || b.prepaid ? 'paid' : 'unpaid';
+      usedSources.add(b.source === 'avito' ? 'avito' : 'direct'); usedStates.add(state);
+      const room = w - 16 - (cutL ? 14 : 0) - (cutR ? 14 : 0);
+      const name = c?.name || 'Гость';
+      const text = room < 56 ? '' : room < 112 ? `<b>${esc(name.split(' ')[0])}</b>`
+        : `<b>${esc(room < 184 ? name.split(' ')[0] : name)}</b><span>${b.nights} н${room >= 120 ? ' · ' + money(b.price) : ''}</span>`;
+      const tip = [name, `${r.name} · ${SRC[b.source] || b.source || ''}`,
+        `${D.short(b.start)}, ${D.time(b.start)} → ${D.short(MyBookings.end(b))}, ${D.time(MyBookings.end(b))} · ${nn(b.nights)}`,
+        `${STATUS[b.status][0]}${b.source === 'avito' && !paid ? ' · оплата на Авито' : ''}`,
+        `Итого ${money(b.price)}${paid ? ` · внесено ${money(paid)}${b.price - paid > 0 ? ` · остаток ${money(b.price - paid)}` : ''}` : ''}`].join('\n');
+      return `<div class="sbar ${state}${b.source === 'avito' ? ' avito' : ''}${cutL ? ' cut-l' : ''}${cutR ? ' cut-r' : ''}${text ? '' : ' bare'}" data-booking="${b.id}" data-tip="${esc(tip)}" tabindex="0"
+        style="left:${pct(x0)}%;width:${pct(w)}%" aria-label="${esc(name)}, ${D.short(b.start)}, ${nn(b.nights)}">${cutL ? icon('chevron-left') : ''}<span class="sb-t">${text}</span>${cutR ? icon('chevron-right') : ''}</div>`;
+    };
+
+    const hourLane = (r) => {
+      const hrs = st.bookings.filter((b) => b.resourceId === r.id && b.status !== 'cancelled' && b.hours && new Date(b.start) >= from && new Date(b.start) < end)
+        .sort((x, y) => x.start.localeCompare(y.start));
+      if (hrs.length) usedSources.add('hours');
+      return `<div class="chess-hours">${days.map((d, i) => {
+        const list = hrs.filter((b) => sameDay(new Date(b.start), d));
+        if (!list.length) return '';
+        const tip = list.map((b) => { const s0 = new Date(b.start), c = Store.client(b.clientId);
+          return `${D.time(s0)}–${D.time(new Date(+s0 + b.hours * 36e5))} · ${c?.name || 'Гость'}${paidOf(b) ? ' · оплачено' : ''}`; }).join('\n');
+        const s0 = new Date(list[0].start), h0 = s0.getHours(), h1 = new Date(+s0 + list[0].hours * 36e5).getHours();
+        const label = W < 60 ? `${list.length}` : `${h0}–${h1}${list.length > 1 ? ` <em>+${list.length - 1}</em>` : ''}`;
+        return `<div class="hrsday${list.length > 1 ? ' many' : ''}" style="left:${pct(i * W)}%;width:${pct(W)}%" data-tip="${esc(`${r.name}\n${D.short(d)} · по часам\n` + tip)}" data-hours="${list.map((b) => b.id).join(',')}"
+          aria-label="${esc(`По часам, ${D.short(d)}: ` + tip.replace(/\n/g, '; '))}" tabindex="0"><span class="hchip">${icon('clock')}${label}</span></div>`; }).join('')}</div>`;
+    };
+
+    const head = days.map((d, i) => {
+      const firstOfMonth = d.getDate() === 1 && i > 0;
+      return `<div class="chess-hd${sameDay(d, D.day()) ? ' today' : ''}${we(d) ? ' we' : ''}${firstOfMonth ? ' mstart' : ''}"${isHolidayNight(d) ? ' data-tip="Праздничный тариф"' : ''}>
+        <small>${WD[d.getDay()]}${isHolidayNight(d) ? '<i class="hol-dot"></i>' : ''}</small><b>${d.getDate()}</b>${i === 0 || d.getDate() === 1 ? `<em>${MONTHS_SHORT[d.getMonth()]}</em>` : ''}</div>`;
+    }).join('');
+    const cols = days.map((d, i) => `<div class="ccol${sameDay(d, D.day()) ? ' today' : ''}${we(d) ? ' we' : ''}${d.getDate() === 1 && i > 0 ? ' mstart' : ''}"></div>`).join('');
+
+    const rows = CFG.resources.map((r, k) => {
+      const bks = st.bookings.filter((b) => b.resourceId === r.id && b.status !== 'cancelled' && b.nights && D.day(b.start) < end && D.add(D.day(b.start), b.nights) > from);
+      return `<div class="chess-name" title="${esc(r.name)}" style="grid-row:${k + 2}"><b>${esc(r.name)}</b>${HOURLY && r.hourPrice ? `<small class="lane-cap">${icon('clock')}по часам · ${money(r.hourPrice)}</small>` : ''}</div>
+        <div class="chess-row" style="grid-column:2 / span ${N};grid-row:${k + 2}">
+          ${days.map((d) => { const f = free(r, d);
+            return `<button class="chess-cell${f ? '' : ' na'}" data-res="${esc(r.id)}" data-d="${D.key(d)}" ${f ? `data-tip="${esc(`${r.name}\n${d.getDate()} → ${D.short(D.add(d, 1))} · ${money(nightPrice(r, d))} за ночь\nНажмите, чтобы записать гостя`)}"` : 'tabindex="-1"'} aria-label="${f ? `Новая бронь: ${esc(r.name)}, ${D.short(d)}` : 'Занято'}">
+              <span class="cell-plus">${f ? icon('plus') : ''}</span><span class="cell-price">${f ? short(nightPrice(r, d)) : ''}</span></button>`; }).join('')}
+          ${HOURLY ? hourLane(r) : ''}
+          ${bks.map((b) => stayBar(b, r)).join('')}
+        </div>`;
+    }).join('');
+    const totals = days.map((d) => { if (d < D.day()) return '<div class="chess-tot past">—</div>';
+      const n = CFG.resources.filter((r) => free(r, d)).length;
+      return `<div class="chess-tot${n === 0 ? ' zero' : n === 1 ? ' one' : ''}">${n}</div>`; }).join('');
+    const legend = [
+      ['paid', 'Прямая, предоплата внесена'], ['unpaid', 'Без предоплаты'],
+      usedSources.has('avito') && ['paid avito', 'Авито'], usedStates.has('came') && ['came', 'Гость заехал'],
+      usedStates.has('noshow') && ['noshow', 'Не приехал'], usedSources.has('hours') && ['hours', 'По часам'],
+    ].filter(Boolean).map(([k, t]) => `<span><i class="lg ${k}"></i>${t}</span>`).join('');
+
     v.innerHTML = `
-      <div class="page-head"><div><h1>Шахматка</h1><div class="sub">${D.short(from)} — ${D.short(D.add(end, -1))} · сегодня занято ${nightsTonight} из ${CFG.resources.length} · броней на ${money(revenue)}</div></div>
+      <div class="page-head"><div><h1>Шахматка</h1><div class="sub">${span} · сегодня занято ${nightsTonight} из ${CFG.resources.length}</div></div>
         <div class="actions"><a class="btn btn-ghost btn-sm" href="${hrefFor(D.add(from, -7))}" aria-label="Неделя назад">${icon('chevron-left')}</a>
-        <a class="btn btn-ghost btn-sm" href="${hrefFor(D.add(D.day(), -2))}">Сегодня</a>
+        <a class="btn btn-ghost btn-sm" href="${hrefFor(D.add(D.day(), -1))}">Сегодня</a>
         <a class="btn btn-ghost btn-sm" href="${hrefFor(D.add(from, 7))}" aria-label="Неделя вперёд">${icon('chevron-right')}</a>
-        <button class="btn btn-ghost btn-sm" data-ical>${icon('refresh-cw')}Авито и Суточно</button></div></div>
-      <div class="cal chess"><div class="chess-grid" style="grid-template-columns:160px repeat(${N},${W}px)">
-        <div class="chess-hd chess-corner">${esc(CFG.niche.resource.one)}</div>
-        ${days.map((d) => `<div class="chess-hd${sameDay(d, D.day()) ? ' today' : ''}${d.getDay() === 0 || d.getDay() === 6 ? ' we' : ''}${isHolidayNight(d) ? ' hol' : ''}"><small>${WD[d.getDay()]}</small><b>${d.getDate()}</b><small>${MONTHS_SHORT[d.getMonth()]}</small></div>`).join('')}
-        ${CFG.resources.map((r) => {
-          const bks = st.bookings.filter((b) => b.resourceId === r.id && b.status !== 'cancelled' && b.nights && D.day(b.start) < end && D.add(D.day(b.start), b.nights) >= from);
-          /* почасовые брони — короткая полоса внутри дня по реальному времени */
-          const hrs = st.bookings.filter((b) => b.resourceId === r.id && b.status !== 'cancelled' && b.hours && new Date(b.start) >= from && new Date(b.start) < end);
-          const hourBars = hrs.map((b) => { const c = Store.client(b.clientId), st0 = new Date(b.start), i = Math.round((D.day(st0) - from) / 864e5), m = st0.getHours() * 60 + st0.getMinutes();
-            return `<div class="sbar hourly ${b.status}" data-booking="${b.id}" style="left:${i * W + (m / 1440) * W}px;width:${Math.max(24, (b.hours * 60 / 1440) * W)}px" title="${esc(c?.name || '')}, ${D.time(st0)}, ${b.hours} ч"><b>${b.hours}ч</b></div>`; }).join('');
-          return `<div class="chess-name"><b>${esc(r.name)}</b><small>${money(r.price)} / ночь</small></div>
-            <div class="chess-row" style="grid-column:span ${N}">
-              ${days.map((d) => `<button class="chess-cell${free(r, d) ? '' : ' na'}${d.getDay() === 0 || d.getDay() === 6 ? ' we' : ''}" data-res="${esc(r.id)}" data-d="${D.key(d)}" ${free(r, d) ? '' : 'tabindex="-1"'} aria-label="Бронь: ${esc(r.name)}, ${D.short(d)}"><span>${free(r, d) ? (nightPrice(r, d) / 1000).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + 'к' : ''}</span></button>`).join('')}
-              ${bks.map((b) => { const c = Store.client(b.clientId); const i0 = Math.round((D.day(b.start) - from) / 864e5);
-                /* полоса — от середины дня заезда до середины дня выезда, обрезанная по краям сетки */
-                const x0 = Math.max(0, i0 * W + W / 2), x1 = Math.min(N * W, (i0 + b.nights) * W + W / 2);
-                return `<div class="sbar ${b.status}${b.source === 'avito' ? ' avito' : ''}" data-booking="${b.id}" style="left:${x0 + 2}px;width:${Math.max(8, x1 - x0 - 4)}px" title="${esc(c?.name || '')}, ${b.nights} ${plural(b.nights, 'ночь', 'ночи', 'ночей')}">${b.prepaid ? icon('credit-card') : ''}<b>${esc((c?.name || 'Гость').split(' ')[0])}</b><span>${b.nights}н · ${money(b.price)}</span></div>`; }).join('')}${hourBars}
-            </div>`;
-        }).join('')}
+        <button class="btn btn-ghost btn-sm" data-ical>${icon('refresh-cw')}${phone ? '' : 'Авито и Суточно'}</button></div></div>
+      <div class="cal chess${HOURLY ? ' has-hours' : ''}${phone ? ' is-phone' : ''}"><div class="chess-grid" style="grid-template-columns:${NAME}px repeat(${N},1fr)">
+        <div class="chess-hd chess-corner"></div>${head}
+        <div class="chess-cols" style="grid-column:2 / span ${N}; grid-row:2 / span ${CFG.resources.length + 1}; grid-template-columns:repeat(${N},1fr)">${cols}</div>
+        ${rows}
+        <div class="chess-name chess-tot-name" style="grid-row:${CFG.resources.length + 2}">Свободно на ночь</div>
+        <div class="chess-tots" style="grid-column:2 / span ${N};grid-row:${CFG.resources.length + 2};grid-template-columns:repeat(${N},1fr)">${totals}</div>
       </div></div>
-      <p class="muted small" style="margin-top:10px">Полоса — бронь от заезда (${STAY.in}:00) до выезда (${STAY.out}:00). Нажмите на свободный день, чтобы записать гостя по телефону, на полосу — чтобы отметить заезд, оплату или перенос. Оранжевые — брони с Авито.${HOURLY ? ' Короткие фиолетовые — почасовая аренда.' : ''}</p>`;
+      <div class="chess-legend">${legend}</div>
+      <div class="chess-tip" role="tooltip" hidden></div>`;
+
+    /* подсказка: 250 мс после наведения, у края окна — внутрь */
+    const tipEl = $('.chess-tip', v);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); timer = null; cur = null; tipEl.hidden = true; };
+    const show = (el) => {
+      const lines = el.dataset.tip.split('\n');
+      tipEl.innerHTML = `<b>${esc(lines[0])}</b>${lines.slice(1).map((l) => `<span>${esc(l)}</span>`).join('')}`;
+      tipEl.hidden = false;
+      const rr = el.getBoundingClientRect(), tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
+      const x = Math.min(Math.max(8, rr.left + rr.width / 2 - tw / 2), innerWidth - tw - 8);
+      let y = rr.top - th - 8; if (y < 8) y = rr.bottom + 8;
+      tipEl.style.left = `${x}px`; tipEl.style.top = `${y}px`;
+    };
+    v.onmouseover = (e) => {
+      const el = e.target.closest('[data-tip]');
+      if (el === cur) return;
+      hide(); if (!el || phone) return;
+      cur = el; timer = setTimeout(() => show(el), 250);
+    };
+    v.onmouseleave = hide;
+    v.onfocusin = (e) => { const el = e.target.closest('.sbar[data-tip]'); if (el) { cur = el; show(el); } };
+    v.onfocusout = hide;
+    v.onkeydown = (e) => { if (e.key === 'Escape') hide(); else if (e.key === 'Enter' && e.target.matches('.sbar')) e.target.click(); };
     v.onclick = (e) => {
+      hide();
       if (e.target.closest('[data-ical]')) return Ical.open();
+      const h = e.target.closest('.hrsday');
+      if (h) { /* несколько почасовых записей в дне — открываем ближайшую к месту клика */
+        const ids = h.dataset.hours.split(','); const rr = h.getBoundingClientRect(), at = (e.clientX - rr.left) / rr.width;
+        const pick = ids.map((id) => st.bookings.find((b) => b.id === id)).sort((a, b) => {
+          const mid = (x) => { const s0 = new Date(x.start); return (s0.getHours() * 60 + s0.getMinutes() + x.hours * 30) / 1440; };
+          return Math.abs(mid(a) - at) - Math.abs(mid(b) - at); })[0];
+        return pick && BookingCard.open(pick.id);
+      }
       const c = e.target.closest('button.chess-cell');
       if (c && !c.classList.contains('na')) QuickBook.open({ resourceId: c.dataset.res, day: new Date(c.dataset.d + 'T00:00:00') });
     };
-    const cal = $('.cal', v);
-    if (!q) cal.scrollLeft = 0;
+    /* при смене ширины окна пересчитываем число дней и подписи */
+    window.removeEventListener('resize', Views._chessResize || (() => {}));
+    let rt = 0; Views._chessResize = () => { clearTimeout(rt); rt = setTimeout(() => { if (v.isConnected && $('.chess', v) && Math.abs((v.clientWidth || 0) - vw) > 24) { Views.chess(v); refreshIcons(); } }, 150); };
+    window.addEventListener('resize', Views._chessResize);
   },
 
   calendar(v) {
@@ -2627,7 +3380,7 @@ const BookingCard = {
     openDrawer(`<div class="drawer-head"><span class="avatar">${initials(c?.name)}</span><div style="flex:1;min-width:0"><b>${esc(c?.name)}</b><div class="muted small">${esc(c?.phone)}</div></div>${statusBadge(b.status)}<button class="icon-btn" data-close aria-label="Закрыть">${icon('x')}</button></div>
       <div class="drawer-body">
         <div class="kv"><span>Услуга</span><b>${esc(s?.name)}</b><span>${esc(CFG.niche.resource.one)}</span><b>${esc(r?.name)}</b>
-          ${b.nights ? `<span>Даты</span><b>${D.short(b.start)} → ${D.short(D.add(D.day(b.start), b.nights))}</b><span>Ночей / гостей</span><b>${b.nights} / ${b.guests || '—'}</b>`
+          ${b.nights ? `<span>Заезд</span><b>${D.short(b.start)} ${D.time(b.start)}</b><span>Выезд</span><b>${D.short(MyBookings.end(b))} ${D.time(MyBookings.end(b))}</b><span>Ночей / гостей</span><b>${b.nights} / ${b.guests || '—'}</b>`
             : `<span>Когда</span><b>${D.full(b.start)}, ${D.time(b.start)}</b><span>Длительность</span><b>${dur(b.duration)}</b>`}
           <span>Стоимость</span><b>${money(b.price)}</b><span>Оплачено</span><b class="${paid ? 'up' : ''}">${money(paid)}${b.prepaid ? ' (предоплата онлайн)' : ''}</b>
           <span>Откуда</span><b>${esc(SRC[b.source] || b.source)}</b><span>Создана</span><b>${D.short(b.createdAt)}, ${D.time(b.createdAt)}</b>
