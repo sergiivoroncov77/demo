@@ -4335,7 +4335,7 @@ const Stay = {
           <label class="field"><span>Комментарий</span><input class="input" id="bk-comment" maxlength="500" value="${esc(s.comment)}" placeholder="Например: приедем к 16:00, с собакой"></label>
           ${paidBefore ? `<p class="muted small">${icon('check')} Уже оплачено: ${money(paidBefore)}. Сумма переносится на новые даты.</p>${excessNote(paidBefore, total())}` : ''}
           ${baseRulesHtml()}
-          ${CFG.prepay.enabled && !admin && prepaySum() > 0 ? `<label class="prepay-box"><input type="checkbox" id="bk-prepay" ${s.prepay ? 'checked' : ''} ${CFG.prepay.required ? 'disabled' : ''}><span><b>${paidBefore ? 'Доплатить' : `Внести предоплату ${CFG.prepay.percent}%`} — ${money(prepaySum())}</b><br><span class="muted small">Даты закрепляются за вами. Бесплатная отмена — за ${cancellationHours()} ч до заезда.</span></span></label>` : ''}
+          ${CFG.prepay.enabled && !admin && prepaySum() > 0 ? `<label class="prepay-box"><input type="checkbox" id="bk-prepay" ${s.prepay ? 'checked' : ''} ${CFG.prepay.required ? 'disabled' : ''}><span><b>${paidBefore ? 'Доплатить' : `Внести предоплату ${CFG.prepay.percent}%`} — ${money(prepaySum())}</b><br><span class="muted small">Даты закрепляются за вами. Бесплатная отмена — ${H() ? `за ${cancellationHours()} ч до начала` : 'до дня заезда'}.</span></span></label>` : ''}
           ${CFG.niche.deposit && !admin ? `<p class="muted small">${icon('shield')} Залог ${money(CFG.niche.deposit)} — берём при заезде и возвращаем после выезда.</p>` : ''}
           ${admin ? '' : `<label class="check"><input type="checkbox" id="bk-consent" ${s.consent ? 'checked' : ''}><span>Даю <a href="#" data-doc="consent">согласие на обработку персональных данных</a> в соответствии с <a href="#" data-doc="policy">политикой</a> (обязательно)</span></label>`}
           <div class="err" id="bk-err" role="alert" tabindex="-1"></div>`;
@@ -4572,7 +4572,22 @@ const MyBookings = {
   end(b) { return new Date(new Date(b.start).getTime() + b.duration * 6e4); },
   startUtc(b) { return new Date(b.startUtc || b.start); },
   endUtc(b) { return b.endUtc ? new Date(b.endUtc) : this.end(b); },
-  late(b) { return this.startUtc(b) - Date.now() < cancellationHours() * 36e5; },
+  /* Проживание (Правила № 1912, п. 16): до дня заезда отмена бесплатная, позже удерживаем не больше суток.
+     Аренда по часам и сеансы — срок из настроек. То же на сервере: is_late и night_fee в live/app/booking.php. */
+  late(b) { return b.nights ? D.day() >= D.day(b.start) : this.startUtc(b) - Date.now() < cancellationHours() * 36e5; },
+  nightFee(b) {
+    const r = CFG.resources.find((x) => x.id === b.resourceId), avg = Math.floor(Math.max(0, (b.price || 0) - (b.extras || []).reduce((a, x) => a + x.price, 0)) / b.nights);
+    return r ? Math.min(avg, nightPrice(r, b.start)) : avg;
+  },
+  /* сколько из предоплаты вернётся, если отменить сейчас */
+  refundNow(b) {
+    if (!b.prepaid || !this.late(b)) return b.prepaid || 0;
+    return b.nights ? Math.min(b.prepaid, Math.max(0, paidForTransfer(b) - this.nightFee(b))) : 0;
+  },
+  cancelNote(b, late) {
+    if (b.nights) return late ? `Сегодня день заезда: перенос недоступен${b.prepaid ? ', при отмене удержим не больше цены одной ночи' : ', отменить можно'}.` : 'Бесплатный перенос и отмена — до дня заезда.';
+    return late ? `До начала меньше ${cancellationHours()} ч: перенос недоступен${b.prepaid ? ', при отмене предоплата не возвращается' : ', отменить можно'}.` : `Бесплатный перенос и отмена — за ${cancellationHours()} ч до начала.`;
+  },
   groups(c) {
     const ids = Store.state.my?.ids, list = c ? Store.state.bookings.filter((b) => b.clientId === c.id && (LIVE || !ids || ids.includes(b.id))) : [];
     const now = Date.now();
@@ -4723,7 +4738,7 @@ const MyBookings = {
       ${b.status !== 'cancelled' ? excessNote(paidForTransfer(b), b.price) : ''}
       ${upcoming ? `<div class="guest-actions">${late || own ? '' : `<button class="btn btn-ghost btn-sm" data-move="${id}">Перенести</button>`}
         <button class="btn btn-ghost btn-sm" data-cancel="${id}">Отменить</button></div>
-        <div class="muted small">${late ? `До начала меньше ${cancellationHours()} ч: перенос недоступен${b.prepaid ? ', при отмене предоплата не возвращается' : ', отменить можно'}.` : `Бесплатный перенос и отмена — за ${cancellationHours()} ч до начала.${own ? ' Чтобы перенести, позвоните нам: время согласовано с вами отдельно.' : ''}`}</div>
+        <div class="muted small">${this.cancelNote(b, late)}${!late && own ? ' Чтобы перенести, позвоните нам: время согласовано с вами отдельно.' : ''}</div>
         ${this.rulesNote() ? `<p class="muted small">${this.rulesNote()}</p>` : ''}
         ${calendarButtons(b)}
         ${!LIVE && this.channels().length ? `<div class="cal-box"><div class="cal-cap">Напомнить за день и за 2 часа</div><div class="cal-tiles is-wide">${this.channels().map(([name]) => `<button type="button" class="cal-tile is-row" data-remind="${name}">${serviceIcon(name === 'MAX' ? 'max' : 'tg')}<span>Напоминание в ${name}</span></button>`).join('')}</div></div>` : ''}` : ''}
@@ -4783,19 +4798,20 @@ const MyBookings = {
         return Booking.open({ serviceId: b.serviceId, resourceId: b.resourceId, replaces: b.id, mode: b.hours ? 'hour' : 'night' });
       }
       if (t.dataset.cancel) {
-        const late = this.late(b);
+        const late = this.late(b), back = this.refundNow(b);
         const rules = this.rulesNote();
         const body = [rules, late && b.prepaid
-          ? `До начала меньше ${cancellationHours()} ч. Предоплата не возвращается.`
+          ? b.nights ? `Сегодня день заезда. ${back < b.prepaid ? `Удержим ${money(b.prepaid - back)}, это не больше цены одной ночи. ` : ''}${back ? L(`Вернём ${money(back)} тем же способом, которым вы платили.`, `Вернули бы ${money(back)}: в демо возврат только имитируется.`) : ''}`.trim()
+            : `До начала меньше ${cancellationHours()} ч. Предоплата не возвращается.`
           : b.prepaid ? L(`Предоплата ${money(b.prepaid)} вернётся тем же способом, которым вы платили.`, 'В демо возврат предоплаты только имитируется.') : L('Время снова станет свободным.', 'Тестовая запись исчезнет из активных.')]
           .filter(Boolean).join('\n');
         return confirmDemo({ title: 'Отменить запись?', body, label: 'Отменить запись', onConfirm: () => {
           if (b.status !== 'booked') return;
           if (LIVE) return Live.cancel(b);
           b.status = 'cancelled';
-          if (b.prepaid && !late) {
-            Store.state.payments.push({ id: uid(), bookingId: b.id, clientId: b.clientId, amount: -b.prepaid, method: 'online', kind: 'refund', date: new Date().toISOString() });
-            b.prepaid = 0;
+          if (back) {
+            Store.state.payments.push({ id: uid(), bookingId: b.id, clientId: b.clientId, amount: -back, method: 'online', kind: 'refund', date: new Date().toISOString() });
+            b.prepaid -= back;
           }
           Store.notify(`Клиент отменил запись: ${Store.client(b.clientId)?.name}, ${this.when(b)}`, 'cancel');
           Store.save(); toast('Запись отменена'); this.render(root);
@@ -4809,11 +4825,13 @@ const MyBookings = {
 const Legal = {
   open(kind) {
     const op = LIVE ? Live.operator() : `${CFG.brand.kind} «${CFG.brand.name}» (реквизиты оператора указываются в рабочей версии)`;
-    const cancelBefore = DATES ? HOURLY ? 'до заезда или начала почасовой аренды' : 'до заезда' : 'до начала сеанса';
+    const pre = CFG.prepay.enabled, byHours = (what, before) => `<p>${what} — не позднее чем за ${cancellationHours()} ч ${before}.${pre ? ' При более поздней отмене предоплата не возвращается.' : ''}</p>`;
+    const cancelRules = !DATES ? byHours('Бесплатная отмена или перенос', 'до начала сеанса')
+      : `<p>Проживание: бесплатная отмена или перенос — до дня заезда.${pre ? ' Предоплата возвращается полностью. Если отменить в день заезда или не приехать, удерживается не больше цены одной ночи, остальное возвращается.' : ''}</p>${HOURLY ? byHours('Аренда по часам: бесплатная отмена или перенос', 'до начала') : ''}`;
     const docs = {
       policy: ['Политика обработки персональных данных', `<p>Оператор — ${esc(op)}.</p><p><b>Какие данные:</b> имя, телефон, e-mail (если указан), история записей и оплат.</p><p><b>Зачем:</b> запись на услуги, напоминания о визите, исполнение договора, учёт оплат.</p><p><b>Где хранятся:</b> на серверах в Российской Федерации (152-ФЗ). Данные не передаются третьим лицам, кроме платёжного сервиса для проведения оплаты${LIVE && Live.hasBots() ? ' и мессенджера, если вы сами включили в нём напоминания' : ''}.</p><p><b>Сколько:</b> до отзыва согласия или 3 года с последнего визита. После этого имя, телефон и заметки стираем, записи об оплатах остаются без них. Из резервных копий данные уходят в течение 14 дней.</p><p><b>Ваши права:</b> узнать, какие данные хранятся, исправить их или удалить — по телефону ${esc(B.phone)}.</p>${L('<p><b>Cookie:</b> сайт использует только технические файлы, чтобы показать вам ваши брони. На странице есть карта Яндекса: она загружается с серверов Яндекса.</p>', '<p class="muted small">Демо: в этой версии данные хранятся только в вашем браузере и никуда не отправляются.</p>')}`],
       consent: ['Согласие на обработку персональных данных', `<p>Я даю согласие ${esc(op)} на обработку моих персональных данных (имя, телефон, e-mail) для записи на услуги, напоминаний о визите и учёта оплат.</p><p>Согласие оформлено отдельно от других документов (ч. 1 ст. 9 152-ФЗ в редакции с 01.09.2025), действует до его отзыва и может быть отозвано в любой момент.</p><p>Согласие на получение рекламы и новостей — отдельное и необязательное.</p>`],
-      offer: ['Правила бронирования и отмены', `${baseRulesHtml()}${LIVE ? CFG.prepay.enabled ? `<p>Предоплата — ${CFG.prepay.percent}% стоимости, остаток — на месте. ${CFG.prepay.required ? 'Бронь действует после внесения предоплаты.' : ''}</p>` : '' : `<p>В демо запись сохраняется только в этом браузере. ${CFG.prepay.enabled ? `Предоплата ${CFG.prepay.percent}% показана для примера; деньги не списываются.` : ''}</p>`}<p>Бесплатная отмена или перенос — не позднее чем за ${cancellationHours()} ч ${cancelBefore}.${CFG.prepay.enabled ? ' При более поздней отмене предоплата не возвращается.' : ''}</p>${DATES ? '' : '<p>Опоздание сокращает время сеанса.</p>'}`],
+      offer: ['Правила бронирования и отмены', `${baseRulesHtml()}${LIVE ? CFG.prepay.enabled ? `<p>Предоплата — ${CFG.prepay.percent}% стоимости, остаток — на месте. ${CFG.prepay.required ? 'Бронь действует после внесения предоплаты.' : ''}</p>` : '' : `<p>В демо запись сохраняется только в этом браузере. ${CFG.prepay.enabled ? `Предоплата ${CFG.prepay.percent}% показана для примера; деньги не списываются.` : ''}</p>`}${cancelRules}${DATES ? '' : '<p>Опоздание сокращает время сеанса.</p>'}`],
     };
     const [title, body] = docs[kind];
     (location.hash.startsWith('#/admin') ? openModal : openGuestModal)({ title, body, size: 'lg' });
@@ -7952,7 +7970,8 @@ const Settings = {
     return (DATES ? this.box('Заезд и выезд', this.g(this.f('Заезд с, час', 'd.niche.checkIn', { t: 'num' }), this.f('Выезд до, час', 'd.niche.checkOut', { t: 'num' }), this.f('Минимум ночей', 'd.niche.minNights', { t: 'num' }), this.f('Минимум ночей в праздники', 'd.niche.holidayMinNights', { t: 'num' }), this.f('Залог, ₽', 'd.niche.deposit', { t: 'num', hint: 'Берёте сами при заезде. 0 — без залога' })))
       + this.box('Аренда по часам', `<label class="check"><input type="checkbox" data-do="hourly" ${n.hourly ? 'checked' : ''}><span>Сдавать по часам</span></label>${n.hourly ? this.g(this.f('Минимум часов', 'd.niche.hourly.min', { t: 'num' }), this.f('Максимум часов', 'd.niche.hourly.max', { t: 'num' })) + '<p class="muted small">Цену за час укажите у каждого объекта.</p>' : ''}`) : '')
       + this.box('Перерыв между гостями', this.f('Минут на уборку', 'd.niche.buffer', { t: 'num', hint: 'Гости не смогут забронировать вплотную' }))
-      + this.box('Отмена', this.f('Бесплатная отмена и перенос не позднее, часов до начала', 'd.prepay.cancelHours', { t: 'num' }));
+      + this.box('Отмена', DATES ? `<p class="small">Проживание: до дня заезда отмена и перенос бесплатные, предоплата возвращается полностью. При отмене в день заезда сайт удерживает не больше цены одной ночи. Так требуют Правила № 1912 для гостиниц и других средств размещения.</p><p class="muted small">Гость не приехал — правило то же. Лишнее верните ему из карточки записи.</p>${n.hourly ? this.g(this.f('По часам: бесплатная отмена, часов до начала', 'd.prepay.cancelHours', { t: 'num' })) : ''}`
+        : this.f('Бесплатная отмена и перенос не позднее, часов до начала', 'd.prepay.cancelHours', { t: 'num' }));
   },
   texts() {
     const list = (k, title, a, b, add) => this.box(title, this.d[k].map((_, i) => `<div class="set-row"><div>${this.f(a[1], `d.${k}.${i}.${a[0]}`)}${this.area(b[1], `d.${k}.${i}.${b[0]}`, { rows: 2 })}</div>${this.rowTools('d.' + k, i)}</div>`).join('') + this.btn('Добавить', add));
