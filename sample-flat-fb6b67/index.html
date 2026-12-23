@@ -3570,7 +3570,7 @@ const Site = {
       .map((href) => ({ name: href.replace(/^https?:\/\//i, '').replace(/\/$/, ''), href }));
     const contactLinks = (ic, links, external = false) => links.length ? `<div class="contact-item">${icon(ic)}<div class="contact-values">${links.map(({ href, name }) => `<a href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(name)}</a>`).join('')}</div></div>` : '';
     const gis = safeUrl(B.url2gis);
-    const pricesNote = CFG.meta.sample ? 'Цены в демо приведены для примера.' : CFG.meta.pricesExample ? 'Цены примерные — в рабочей версии подставим ваш прайс.'
+    const pricesNote = CFG.meta.sample ? 'Цены в демо приведены для примера.' : CFG.meta.pricesExample ? 'Цены примерные — в рабочей версии подставим ваш прайс.' : CFG.meta.pricesNote ? CFG.meta.pricesNote
       : CFG.services.some((x) => x.from) ? 'Итоговая цена зависит от автомобиля и объёма работ — уточним при записи.'
       : 'Цены окончательные, без скрытых доплат. Бронь — онлайн за минуту.';
     const nf = DATES ? [] : nextFree();
@@ -3601,7 +3601,7 @@ const Site = {
     let secN = 0;
     const head = (title, hint, side = '') => `<div class="section-head bh"><div><span class="kicker">${String(++secN).padStart(2, '0')}</span><h2>${title}</h2></div>${side}</div>`;
     const showSched = BOARD, showReviews = !LIVE || !!B.rating || !!CFG.reviews?.length;
-    const rulesNote = CFG.meta.pricesExample ? `<p>${esc(pricesNote)}</p>` : '';
+    const rulesNote = CFG.meta.pricesExample || CFG.meta.pricesNote ? `<p>${esc(pricesNote)}</p>` : '';
     const quickActions = BOARD ? `${showHalls ? `<a href="#" data-scroll="halls">${icon(DATES ? 'house' : 'door-open')}${esc(RW.many)}</a>`
         : `<a href="#" data-scroll="schedule">${icon('list')}Расписание</a>`}
       <button type="button" data-book aria-label="${DATES ? 'Выбрать даты' : 'Выбрать время'}">${icon('calendar-days')}${DATES ? 'Даты' : 'Время'}</button>
